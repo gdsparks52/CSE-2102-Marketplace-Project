@@ -1,3 +1,3 @@
 # cse2102-fall25-Team21
 
-Yash Shrivastava yas22021
+Samarth Gupta sag21033
