@@ -1,7 +1,7 @@
 #Run this file, open localhost:5000 in browser, to see mock data type /items or /users endpoints
 """Main Flask API"""
 
-from flask import Flask, jsonify ###request  <-- Unused import 
+from flask import Flask, jsonify 
 from flask_cors import CORS
 from flasgger import Swagger
 import items
