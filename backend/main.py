@@ -23,7 +23,7 @@ def get_item_route(item_id):
 
 @app.route('/users', methods=['GET'])
 def get_users_route():
-    return jsonify(users.get_all_users())
+    return jsonify({"users": users.get_all_users()})
 
 @app.route('/users/<int:user_id>', methods=['GET'])
 def get_user_route(user_id):

@@ -1,12 +1,9 @@
-import pytest
-from main import app
+import requests
 
-@pytest.fixture
-def client():
-    app.testing = True
-    return app.test_client()
-
-def test_get_users(client):
-    response = client.get('/users')
+def test_get_users():
+    response = requests.get("http://127.0.0.1:5000/users")
     assert response.status_code == 200
-    assert "users" in response.get_json()
+    data = response.json()
+    assert "users" in data
+    assert isinstance(data["users"], list)
+
