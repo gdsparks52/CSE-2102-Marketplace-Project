@@ -8,4 +8,4 @@ pytest
 Flask>=2.2
 flasgger>=0.9.7
 pytest>=7.1
-pytest-flask>=1.4.0
+pytest-flask>=1.3.0
