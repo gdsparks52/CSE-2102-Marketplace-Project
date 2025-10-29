@@ -35,7 +35,7 @@ jobs:
 
     - name: Lint backend code
       run: |
-        pylint main.py items.py users.py test_api.py
+        pylint ./main.py ./items.py ./users.py ./test_api.py
 
     - name: Run pytest on backend
       env:
