@@ -8,26 +8,34 @@ on:
 
 jobs:
   build-and-test:
-    runs-on: self-hosted  # ← this is the key fix
+    runs-on: self-hosted
 
     defaults:
       run:
         working-directory: ./backend
 
+    strategy:
+      matrix:
+        python-version: ["3.10"]
+
     steps:
     - name: Checkout code
       uses: actions/checkout@v3
 
-    - name: Set up Python
+    - name: Set up Python ${{ matrix.python-version }}
       uses: actions/setup-python@v4
       with:
-        python-version: '3.10'
+        python-version: ${{ matrix.python-version }}
+
+    - name: Clear pip cache (optional but helpful)
+      run: pip cache purge
 
     - name: Install dependencies
       run: |
         python -m pip install --upgrade pip
         pip install -r requirements.txt
-        pip install pytest pylint
+        pip install --upgrade pytest pytest-flask Werkzeug
+        pip install pylint
 
     - name: Lint with pylint
       run: |
