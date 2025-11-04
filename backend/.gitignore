@@ -1,0 +1,11 @@
+__pycache__/
+*.pyc
+
+# Database
+backend/marketplace.db
+*.sqlite
+*.sqlite3
+
+# Environment
+.env
+venv/
