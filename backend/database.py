@@ -50,10 +50,12 @@ def initialize_database():
 
             conn.commit()
             print("Database initialized successfully.")
-        except Exception as e:
-            print(f"Error initializing database: {e}")
+        except sqlite3.Error as e:
+            print(f"SQLite error during initialization: {e}")
             if os.path.exists(DATABASE_FILE):
                 os.remove(DATABASE_FILE)
+        except OSError as e:
+            print(f"OS error: {e}")
         finally:
             if conn:
                 conn.close()

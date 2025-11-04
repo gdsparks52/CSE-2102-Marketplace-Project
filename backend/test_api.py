@@ -6,7 +6,7 @@ from main import app
 from database import DATABASE_FILE, get_db_connection, initialize_database
 
 @pytest.fixture
-def client():
+def test_client():
     """Sets up a test client with a fresh database for each test."""
     if os.path.exists(DATABASE_FILE):
         os.remove(DATABASE_FILE)

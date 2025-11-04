@@ -44,11 +44,11 @@ def get_items_route():
     # --- THIS IS THE CORRECT DATABASE LOGIC ---
     # This queries the database, not the old mock file.
     conn = db.get_db_connection()
-    items = conn.execute('SELECT * FROM Items').fetchall()
+    items_db = conn.execute('SELECT * FROM Items').fetchall()
     conn.close()
 
     # This converts the database rows into a JSON-friendly list
-    return jsonify([dict(item) for item in items])
+    return jsonify([dict(row) for row in items_db])
     # ----------------------------------------
 
 @app.route('/items/<int:item_id>', methods=['GET'])
