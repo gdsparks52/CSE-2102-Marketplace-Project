@@ -24,7 +24,10 @@ def get_items_route():
       200:
         description: A list of items available in the marketplace
         examples:
-          application/json: [{"id": 1, "name": "Laptop", "price": 1200}]
+          application/json:
+            [{"id": 1, "name": "Laptop", "price": 1200},
+             {"id": 2, "name": "Keyboard", "price": 75},
+             {"id": 3, "name": "Mouse", "price": 25}]
     """
     return jsonify(items.get_all_items())
 
@@ -67,16 +70,11 @@ def get_users_route():
         description: A list of registered users
         examples:
           application/json:
-            users:
-              - id: "gds22007"
-                name: "Garrett"
-                verified: "yes"
-              - id: "sag21033"
-                name: "Samarth"
-                verified: "no"
-              - id: "yas22021"
-                name: "Yash"
-                verified: "yes"
+            {"users": [
+              {"id": "gds22007", "name": "Garrett", "verified": "yes"},
+              {"id": "sag21033", "name": "Samarth", "verified": "no"},
+              {"id": "yas22021", "name": "Yash", "verified": "yes"}
+            ]}
     """
     return jsonify({"users": users.get_all_users()})
 
