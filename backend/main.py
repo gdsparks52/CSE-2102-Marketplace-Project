@@ -66,11 +66,21 @@ def get_users_route():
       200:
         description: A list of registered users
         examples:
-          application/json: {"users": [{"id": 1, "name": "Alice"}]}
+          application/json:
+            users:
+              - id: "gds22007"
+                name: "Garrett"
+                verified: "yes"
+              - id: "sag21033"
+                name: "Samarth"
+                verified: "no"
+              - id: "yas22021"
+                name: "Yash"
+                verified: "yes"
     """
     return jsonify({"users": users.get_all_users()})
 
-@app.route('/users/<int:user_id>', methods=['GET'])
+@app.route('/users/<string:user_id>', methods=['GET'])
 def get_user_route(user_id):
     """Get user by ID
     ---
@@ -79,14 +89,14 @@ def get_user_route(user_id):
     parameters:
       - name: user_id
         in: path
-        type: integer
+        type: string
         required: true
         description: ID of the user to retrieve
     responses:
       200:
         description: User details returned successfully
         examples:
-          application/json: {"id": 1, "name": "Alice"}
+          application/json: {"id": "yas22021", "name": "Yash", "verified": "yes"}
       404:
         description: User not found
         examples:
