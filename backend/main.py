@@ -46,7 +46,7 @@ def get_items_route():
     conn = db.get_db_connection()
     items = conn.execute('SELECT * FROM Items').fetchall()
     conn.close()
-    
+
     # This converts the database rows into a JSON-friendly list
     return jsonify([dict(item) for item in items])
     # ----------------------------------------
