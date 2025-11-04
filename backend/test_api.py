@@ -1,3 +1,4 @@
+# pylint: disable=redefined-outer-name
 """"Unit tests for the API endpoints of the marketplace application."""
 
 import os
@@ -6,7 +7,7 @@ from main import app
 from database import DATABASE_FILE, get_db_connection, initialize_database
 
 @pytest.fixture
-def test_client():
+def client():
     """Sets up a test client with a fresh database for each test."""
     if os.path.exists(DATABASE_FILE):
         os.remove(DATABASE_FILE)
