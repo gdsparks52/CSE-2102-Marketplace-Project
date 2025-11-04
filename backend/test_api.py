@@ -1,19 +1,51 @@
-"""test the api"""
+import pytest
+import os
+import sqlite3
+from main import app
+from database import DATABASE_FILE, get_db_connection, initialize_database
 
-import main
+@pytest.fixture
+def client():
+    if os.path.exists(DATABASE_FILE):
+        os.remove(DATABASE_FILE)
+    
+    initialize_database()
+    
+    with app.test_client() as client:
+        yield client
+    
+    if os.path.exists(DATABASE_FILE):
+        os.remove(DATABASE_FILE)
 
-def test_items():
-    """Test /items"""
-    client = main.app.test_client()
+def test_get_all_items(client):
     response = client.get('/items')
     assert response.status_code == 200
-    data = response.get_json()
-    assert isinstance(data, list)
-    assert len(data) > 0
+    json_data = response.get_json()
+    assert isinstance(json_data, list)
+    assert len(json_data) == 1
+    assert json_data[0]['name'] == 'Sample Item 1'
 
-def test_item_not_found():
-    """Test /items/<id> with invalid ID"""
-    client = main.app.test_client()
-    response = client.get('/items/9999')
+def test_create_item(client):
+    new_item = {
+        "name": "Test Item 2",
+        "description": "This is a test item.",
+        "price": 9.99,
+        "owner_id": 1
+    }
+    response = client.post('/items', json=new_item)
+    assert response.status_code == 201
+    
+    conn = get_db_connection()
+    item = conn.execute('SELECT * FROM Items WHERE name = ?', 
+                        ('Test Item 2',)).fetchone()
+    conn.close()
+    
+    assert item is not None
+    assert item['price'] == 9.99
+    assert item['owner_id'] == 1
+
+def test_get_nonexistent_item(client):
+    response = client.get('/items/999')
     assert response.status_code == 404
-    assert response.get_json() == {"error": "Item not found"}
+    json_data = response.get_json()
+    assert json_data['error'] == 'Item not found'
