@@ -1,66 +1,73 @@
-/* UNIVERSAL SCALING FIX */
+
 html, body {
   width: 100%;
   height: 100%;
   margin: 0;
   padding: 0;
-  zoom: 1; /* baseline scale for normal monitors */
   transform-origin: top left;
+  font-family: Arial, sans-serif;
+}
+
+:root {
+  --scale-factor: 1;
 }
 
 @media (min-resolution: 1.25dppx) and (max-resolution: 1.74dppx) {
-  body {
-    zoom: 0.8;
+  :root {
+    --scale-factor: 1.15;
   }
 }
 
 @media (min-resolution: 1.75dppx) {
-  body {
-    zoom: 0.67;
+  :root {
+    --scale-factor: 1.35;
   }
 }
 
 body, button, input, textarea {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
+  font-size: calc(16px * var(--scale-factor));
 }
 
-/* full page setup */
+button, .post-button, .icon-button {
+  transform: scale(var(--scale-factor));
+  transform-origin: center;
+}
+
 .home-page {
   background-color: white;
   color: black;
-  height: 100vh; /* fill the full screen height */
-  width: 100vw; /* fill the full screen width */
-  font-family: Arial, sans-serif;
-  position: relative; /* allows absolute positioning of all items */
-  overflow: hidden; /* hides scrollbars */
+  height: 100vh;
+  width: 100vw;
+  position: relative;
+  overflow: hidden;
 }
 
-/* content wrapper inside the page */
 .home-content {
   height: 100%;
   width: 100%;
-  position: relative; /* makes absolute positions relative to this container */
+  position: relative;
 }
+
 
 .recommended-title {
   position: absolute;
-  top: 7.5%; /* controls how far from top */
-  left: 3.8%; /* controls how far from left edge */
+  top: 7.5%;
+  left: 3.8%;
   font-weight: bold;
-  font-size: 1.1em;
+  font-size: calc(1.1em * var(--scale-factor));
   color: black;
   text-align: left;
-  z-index: 10; /* ensures it's visible above background */
+  z-index: 10;
 }
 
-/* gray box for recommended section */
 .recommended-box {
   position: absolute;
-  top: 12.7%; /* distance from top of page */
-  left: 3.8%; /* distance from left edge */
-  width: 92.4%; /* controls width of gray box */
-  height: 26%; /* controls box height */
+  top: 12.7%;
+  left: 3.8%;
+  width: 92.4%;
+  height: 26%;
   background-color: #e3e3e3;
   border: 0.15vw solid black;
   box-sizing: border-box;
@@ -70,38 +77,36 @@ body, button, input, textarea {
 
 .purchase-title {
   position: absolute;
-  top: 39.2%; /* adjust this to move vertically */
-  left: 3.8%; /* aligns with left edge of box */
+  top: 39.2%;
+  left: 3.8%;
   font-weight: bold;
-  font-size: 1.1em;
+  font-size: calc(1.1em * var(--scale-factor));
   color: black;
   z-index: 10;
 }
 
-/* gray box for purchase details */
 .purchase-box {
   position: absolute;
-  top: 45.2%; /* controls how far down */
-  left: 3.8%; /* horizontal position */
-  width: 47%; /* controls box width */
-  height: 41%; /* controls box height */
+  top: 45.2%;
+  left: 3.8%;
+  width: 47%;
+  height: 41%;
   background-color: #e3e3e3;
   border: 0.15vw solid black;
-  padding: 1.5%; /* inner padding */
+  padding: 1.5%;
   box-sizing: border-box;
   z-index: 5;
 }
 
-/* content inside purchase box */
 .purchase-card {
-  display: flex; /* image + text side by side */
+  display: flex;
   align-items: flex-start;
-  gap: 3%; /* spacing between image and text */
+  gap: 3%;
   height: 100%;
 }
 
 .purchase-image {
-  width: 40%; /* size of image placeholder */
+  width: 40%;
   aspect-ratio: 1.15 / 1;
   background-color: white;
   border: 0.1vw solid black;
@@ -110,27 +115,26 @@ body, button, input, textarea {
 .purchase-details {
   flex: 1;
   text-align: left;
-  font-size: 0.95em;
+  font-size: calc(0.95em * var(--scale-factor));
   line-height: 1.4;
 }
 
 .notifications-title {
   position: absolute;
-  top: 39.2%; /* aligns with purchase title */
-  right: 41.34%; /* shifts left slightly from right edge */
+  top: 39.2%;
+  right: 41.34%;
   font-weight: bold;
-  font-size: 1.1em;
+  font-size: calc(1.1em * var(--scale-factor));
   color: black;
   z-index: 10;
 }
 
-/* gray notifications box */
 .notifications-box {
   position: absolute;
-  top: 45.2%; /* how far down from top */
-  right: 3.8%; /* distance from right edge */
-  width: 43%; /* box width */
-  height: 18%; /* box height */
+  top: 45.2%;
+  right: 3.8%;
+  width: 43%;
+  height: 18%;
   background-color: #e3e3e3;
   border: 0.15vw solid black;
   padding: 1%;
@@ -150,33 +154,26 @@ body, button, input, textarea {
 .notification-content {
   flex: 1;
   text-align: left;
-  font-size: 1em;
+  font-size: calc(1em * var(--scale-factor));
 }
 
 .notification-date {
-  font-size: 0.8em;
+  font-size: calc(0.8em * var(--scale-factor));
   text-align: right;
   padding-right: 1.1%;
 }
 
 .post-box {
   position: absolute;
-  top: 67.21%; /* vertical position */
-  left: 53.2%; /* horizontal position */
-  width: 20.35%; /* box width */
-  height: 19%; /* box height */
+  top: 67.21%;
+  left: 53.2%;
+  width: 20.35%;
+  height: 19%;
   background-color: #e3e3e3;
   border: 0.15vw solid black;
   padding: 1.2%;
   box-sizing: border-box;
   z-index: 5;
-}
-
-.post-box h4 {
-  text-align: left;
-  font-weight: bold;
-  font-size: 1em;
-  margin-bottom: -12.1%;
 }
 
 .post-button {
@@ -189,7 +186,7 @@ body, button, input, textarea {
   transition: all 0.2s ease;
   color: black;
   width: 100%;
-  font-size: 1.15em;
+  font-size: calc(1.15em * var(--scale-factor));
 }
 
 .post-button:hover {
@@ -198,10 +195,10 @@ body, button, input, textarea {
 
 .request-box {
   position: absolute;
-  top: 67.21%; /* vertical position */
-  right: 3.8%; /* distance from right edge */
-  width: 20.35%; /* box width */
-  height: 19%; /* box height */
+  top: 67.21%;
+  right: 3.8%;
+  width: 20.35%;
+  height: 19%;
   background-color: #e3e3e3;
   border: 0.15vw solid black;
   padding: 1.2%;
@@ -209,14 +206,6 @@ body, button, input, textarea {
   z-index: 5;
 }
 
-.request-box h4 {
-  text-align: left;
-  font-weight: bold;
-  font-size: 1em;
-  margin-bottom: -12.2%;
-}
-
-/* reuses the same button style */
 .request-box .post-button {
   background-color: #cdb3b2;
   border: 0.15vw solid black;
@@ -227,7 +216,7 @@ body, button, input, textarea {
   transition: all 0.2s ease;
   color: black;
   width: 100%;
-  font-size: 1.15em;
+  font-size: calc(1.15em * var(--scale-factor));
 }
 
 .request-box .post-button:hover {
