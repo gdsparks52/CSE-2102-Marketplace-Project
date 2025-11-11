@@ -1,6 +1,7 @@
 import { useNavigate } from "react-router-dom";
 import "./Footer.css";
-import { FaHome, FaStore, FaShoppingCart, FaEnvelope, FaCog } from "react-icons/fa";
+import { FaHome, FaStore, FaShoppingCart, FaBell, FaCog } from "react-icons/fa";
+
 
 const Footer = () => {
   const navigate = useNavigate();
@@ -23,9 +24,9 @@ const Footer = () => {
           <span>Home</span>
         </button>
 
-        <button className="footer-btn" onClick={() => navigate("/messages")}>
-          <FaEnvelope />
-          <span>Messages</span>
+        <button className="footer-btn" onClick={() => navigate("/notifications")}>
+          <FaBell />
+          <span>Notifications</span>
         </button>
 
         <button className="footer-btn" onClick={() => navigate("/settings")}>

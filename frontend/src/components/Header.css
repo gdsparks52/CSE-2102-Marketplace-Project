@@ -1,40 +1,45 @@
+/* Overall header container */
 .header {
-    display: flex;
-    align-items: center;
-    justify-content: space-between;
-    background-color: #cdb3b2;
-    height: 60px;
-    width: 100%;
-    position: fixed;
-    top: 0;
-    left: 0;
-    padding: 0 20px;
-    z-index: 1000;
-    box-sizing: border-box;
-    color: black;
-  }
-  
-  .icon-button {
-    background: none;
-    border: none;
-    cursor: pointer;
-    padding: 4px;
-    color: black;
-  }
-  
-  /* ✅ Remove the outline highlight on click/focus */
-  .icon-button:focus,
-  .icon-button:active {
-    outline: none;
-    box-shadow: none;
-  }
-  
-  .header-title {
-    font-size: 1.5rem;
-    font-weight: bold;
-    margin: 0;
-    text-align: center;
-    flex-grow: 1;
-    color: black;
-  }
-  
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  background-color: #BE9A98;
+  height: 60px;
+  width: 100%;
+  position: fixed;
+  top: 0;
+  left: 0;
+  padding: 0 20px;
+  z-index: 1000;
+  box-sizing: border-box;
+  color: black;
+}
+
+.header-title {
+  position: fixed;          
+  top: 15px;                
+  left: 50%;                
+  transform: translateX(-50%);
+  font-size: 1.5rem;
+  font-weight: bold;
+  margin: 0;
+  text-align: center;
+  color: black;
+  pointer-events: none;    
+}
+
+.icon-button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  padding: 4px;
+  color: black;
+  outline: none;
+  z-index: 1001;           
+}
+
+.icon-button:focus,
+.icon-button:active {
+  outline: none;
+  box-shadow: none;
+}
