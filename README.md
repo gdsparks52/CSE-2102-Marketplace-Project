@@ -5,6 +5,7 @@ Trello link - https://trello.com/b/0JJemKAc/cse-2102-project-board
 
 Figma link - https://www.figma.com/proto/vacg7lTCRlB7nE0GfuNgzw/Milestone-3?node-id=4-6&p=f&t=7wf4FApUn9rPG8Pa-1&scaling=scale-down&content-scaling=fixed&page-id=4%3A2&starting-point-node-id=4%3A6
 
+
 **Docker Backend Instructions:**
 
 1. CD into the backend folder
@@ -41,3 +42,22 @@ Figma link - https://www.figma.com/proto/vacg7lTCRlB7nE0GfuNgzw/Milestone-3?node
 17. Enter the UConn netID of one of the group members to verify success and a fake netID to verify error
 18. Check **200 code** for success and **404 code** for error
 
+
+**Docker Frontend Instructions:**
+
+1. CD into the frontend folder
+2. Run the following command:
+> docker build -t name-of-image .
+Note: you may name the image whatever you would like.
+3. Once the image has been built, run the following command:
+> docker run -d -p 5173:5173 name-of-image
+4. Once the container is running, navigate to localhost:5173 in your browser.
+5. You may no freely navigate throughout the frontend.
+
+
+**Interaction between the frontend and backend**
+
+1. Please run both frontend and backend containers
+2. Naviagte to localhost:5173 and either press "Click here to post an item" or go to localhost:5173/postitem.
+3. Enter an item name, description, and price.  Click "Post Item" when done.
+4. Navigate to localhost:5000/items and your entry will be displayed.
