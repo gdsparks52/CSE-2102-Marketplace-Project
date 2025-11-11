@@ -30,7 +30,6 @@ const Footer = () => {
         </button>
 
         <button className="footer-btn" onClick={() => navigate("/settings")}>
-
           <FaCog />
           <span>Settings</span>
         </button>
