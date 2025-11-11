@@ -1,6 +1,7 @@
-import { useNavigate } from 'react-router-dom';
-import './Footer.css';
-import { FaHome, FaStore, FaShoppingCart, FaEnvelope, FaCog } from 'react-icons/fa';
+import { useNavigate } from "react-router-dom";
+import "./Footer.css";
+import { FaHome, FaStore, FaShoppingCart, FaEnvelope, FaCog } from "react-icons/fa";
+
 
 const Footer = () => {
   const navigate = useNavigate();
@@ -8,23 +9,28 @@ const Footer = () => {
   return (
     <footer className="footer">
       <nav className="footer-nav">
-        <button className="footer-btn" onClick={() => navigate('/cart')}>
+        <button className="footer-btn" onClick={() => navigate("/cart")}>
           <FaShoppingCart />
           <span>Cart</span>
         </button>
-        <button className="footer-btn" onClick={() => navigate('/store')}>
+
+        <button className="footer-btn" onClick={() => navigate("/store")}>
           <FaStore />
           <span>Store</span>
         </button>
-        <button className="footer-btn" onClick={() => navigate('/')}>
+
+        <button className="footer-btn" onClick={() => navigate("/")}>
           <FaHome />
           <span>Home</span>
         </button>
-        <button className="footer-btn" onClick={() => navigate('/messages')}>
+
+        <button className="footer-btn" onClick={() => navigate("/messages")}>
           <FaEnvelope />
           <span>Messages</span>
         </button>
-        <button className="footer-btn" onClick={() => navigate('/settings')}>
+
+        <button className="footer-btn" onClick={() => navigate("/settings")}>
+
           <FaCog />
           <span>Settings</span>
         </button>
