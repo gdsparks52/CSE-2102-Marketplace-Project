@@ -4,42 +4,23 @@ html, body {
   height: 100%;
   margin: 0;
   padding: 0;
-  transform-origin: top left;
   font-family: Arial, sans-serif;
+  background-color: white;
+  color: black;
+  overflow: hidden;
 }
 
-:root {
-  --scale-factor: 1;
-}
-
-@media (min-resolution: 1.25dppx) and (max-resolution: 1.74dppx) {
-  :root {
-    --scale-factor: 1.15;
-  }
-}
-
-@media (min-resolution: 1.75dppx) {
-  :root {
-    --scale-factor: 1.35;
-  }
-}
-
-body, button, input, textarea {
+body {
   -webkit-text-size-adjust: 100%;
   text-size-adjust: 100%;
-  font-size: calc(16px * var(--scale-factor));
-}
-
-button, .post-button, .icon-button {
-  transform: scale(var(--scale-factor));
-  transform-origin: center;
+  font-size: clamp(14px, 0.9vw + 0.5vh, 18px);
 }
 
 .home-page {
   background-color: white;
   color: black;
-  height: 100vh;
-  width: 100vw;
+  height: 100vh; /* full screen height */
+  width: 100vw;  /* full screen width */
   position: relative;
   overflow: hidden;
 }
@@ -50,13 +31,12 @@ button, .post-button, .icon-button {
   position: relative;
 }
 
-
 .recommended-title {
   position: absolute;
   top: 7.5%;
   left: 3.8%;
   font-weight: bold;
-  font-size: calc(1.1em * var(--scale-factor));
+  font-size: 1rem;
   color: black;
   text-align: left;
   z-index: 10;
@@ -80,7 +60,7 @@ button, .post-button, .icon-button {
   top: 39.2%;
   left: 3.8%;
   font-weight: bold;
-  font-size: calc(1.1em * var(--scale-factor));
+  font-size: 1rem;
   color: black;
   z-index: 10;
 }
@@ -107,7 +87,7 @@ button, .post-button, .icon-button {
 
 .purchase-image {
   width: 40%;
-  aspect-ratio: 1.15 / 1;
+  aspect-ratio: 1.08 / 1;
   background-color: white;
   border: 0.1vw solid black;
 }
@@ -115,16 +95,17 @@ button, .post-button, .icon-button {
 .purchase-details {
   flex: 1;
   text-align: left;
-  font-size: calc(0.95em * var(--scale-factor));
+  font-size: 0.95rem;
   line-height: 1.4;
 }
+
 
 .notifications-title {
   position: absolute;
   top: 39.2%;
-  right: 41.34%;
+  right: 40.6%;
   font-weight: bold;
-  font-size: calc(1.1em * var(--scale-factor));
+  font-size: 1rem;
   color: black;
   z-index: 10;
 }
@@ -145,7 +126,7 @@ button, .post-button, .icon-button {
 .notification-card {
   background-color: #d6d6d6;
   border: 0.1vw solid black;
-  padding: 1.7%;
+  padding: 2%;
   display: flex;
   justify-content: space-between;
   align-items: flex-start;
@@ -154,13 +135,13 @@ button, .post-button, .icon-button {
 .notification-content {
   flex: 1;
   text-align: left;
-  font-size: calc(1em * var(--scale-factor));
+  font-size: 0.75rem;
 }
 
 .notification-date {
-  font-size: calc(0.8em * var(--scale-factor));
+  font-size: 0.6rem;
   text-align: right;
-  padding-right: 1.1%;
+  padding-right: 1.2%;
 }
 
 .post-box {
@@ -176,23 +157,6 @@ button, .post-button, .icon-button {
   z-index: 5;
 }
 
-.post-button {
-  background-color: #cdb3b2;
-  border: 0.15vw solid black;
-  padding: 14% 0;
-  font-weight: bold;
-  cursor: pointer;
-  box-shadow: 0.3vw 0.3vw 0.4vw #888;
-  transition: all 0.2s ease;
-  color: black;
-  width: 100%;
-  font-size: calc(1.15em * var(--scale-factor));
-}
-
-.post-button:hover {
-  background-color: #b89e9d;
-}
-
 .request-box {
   position: absolute;
   top: 67.21%;
@@ -206,6 +170,7 @@ button, .post-button, .icon-button {
   z-index: 5;
 }
 
+.post-button,
 .request-box .post-button {
   background-color: #cdb3b2;
   border: 0.15vw solid black;
@@ -216,9 +181,26 @@ button, .post-button, .icon-button {
   transition: all 0.2s ease;
   color: black;
   width: 100%;
-  font-size: calc(1.15em * var(--scale-factor));
+  font-size: 1.15rem;
 }
 
+.post-button:hover,
 .request-box .post-button:hover {
   background-color: #b89e9d;
+}
+
+@media (max-width: 1400px) {
+  body {
+    font-size: clamp(13px, 0.8vw + 0.4vh, 17px);
+  }
+}
+
+@media (max-width: 900px) {
+  body {
+    font-size: clamp(12px, 0.7vw + 0.3vh, 15px);
+  }
+
+  .home-page {
+    overflow-y: auto;
+  }
 }
