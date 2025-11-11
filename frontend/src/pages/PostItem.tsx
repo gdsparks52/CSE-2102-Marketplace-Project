@@ -3,6 +3,7 @@ import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./PostItem.css";
+import { postItem } from "../api/postItem";
 
 const PostItem: React.FC = () => {
   const [name, setName] = useState("");
@@ -16,11 +17,7 @@ const PostItem: React.FC = () => {
     const itemData = { name, description, price: parseFloat(price) };
 
     try {
-      const response = await fetch("http://localhost:5000/items", {
-        method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify(itemData),
-      });
+      const response = await postItem(itemData);
 
       if (response.ok) {
         alert("Item posted successfully!");
