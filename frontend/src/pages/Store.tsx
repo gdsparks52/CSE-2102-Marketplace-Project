@@ -15,3 +15,4 @@ const Store: React.FC = () => {
 };
 
 export default Store;
+
