@@ -95,7 +95,7 @@ body {
 .purchase-details {
   flex: 1;
   text-align: left;
-  font-size: 0.95rem;
+  font-size: 1.05rem;
   line-height: 1.4;
 }
 
@@ -118,7 +118,7 @@ body {
   height: 18%;
   background-color: #e3e3e3;
   border: 0.15vw solid black;
-  padding: 1%;
+  padding: 0.6%;
   box-sizing: border-box;
   z-index: 5;
 }
@@ -135,7 +135,7 @@ body {
 .notification-content {
   flex: 1;
   text-align: left;
-  font-size: 0.75rem;
+  font-size: 14px;
 }
 
 .notification-date {
@@ -181,7 +181,7 @@ body {
   transition: all 0.2s ease;
   color: black;
   width: 100%;
-  font-size: 1.15rem;
+  font-size: 1rem;
 }
 
 .post-button:hover,
