@@ -7,9 +7,10 @@ import PostItem from "./PostItem";
 // ✅ Top-level mocks
 const mockNavigate = vi.fn();
 vi.mock("react-router-dom", async (importOriginal) => {
-  const actual = await importOriginal();
-  return { ...actual, useNavigate: () => mockNavigate };
+  const actualModule = (await importOriginal()) as Record<string, unknown>;
+  return { ...actualModule, useNavigate: () => mockNavigate };
 });
+
 
 describe("PostItem Page", () => {
   // Reset mocks before each test
