@@ -1,0 +1,82 @@
+.request-page {
+  padding-top: 60px;
+  padding-bottom: 60px;
+  min-height: 100vh;
+  box-sizing: border-box;
+}
+
+.request-content {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 30px;
+  padding: 20px;
+  justify-content: center;
+}
+
+.image-upload {
+  flex: 1 1 250px;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+}
+
+.image-placeholder {
+  width: 100%;
+  max-width: 250px;
+  aspect-ratio: 1 / 1;
+  background-color: #ddd;
+  border: 2px dashed #aaa;
+  font-size: 3rem;
+  color: #666;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  cursor: pointer;
+}
+
+.form-fields {
+  flex: 2 1 300px;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+  min-width: 250px;
+}
+
+input[type="text"],
+input[type="range"] {
+  width: 100%;
+  padding: 8px;
+  margin-top: 4px;
+  box-sizing: border-box;
+}
+
+.pickup-toggle {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+}
+
+.tag-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 8px;
+}
+
+.tag-bubble {
+  background-color: #BE9A98;
+  color: white;
+  padding: 6px 10px;
+  border-radius: 20px;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.tag-bubble button {
+  background: none;
+  border: none;
+  color: white;
+  font-size: 1rem;
+  cursor: pointer;
+}

@@ -5,8 +5,9 @@ import Profile from "./pages/Profile";
 import PostItem from "./pages/PostItem";
 import Cart from "./pages/Cart";
 import Store from "./pages/Store";
-import Messages from "./pages/Messages";
+import Notifications from "./pages/Notifications";
 import Settings from "./pages/Settings";
+import RequestItem from "./pages/RequestItem";
 
 function App() {
   return (
@@ -17,8 +18,9 @@ function App() {
         <Route path="/postitem" element={<PostItem />} />
         <Route path="/cart" element={<Cart />} />
         <Route path="/store" element={<Store />} />
-        <Route path="/messages" element={<Messages />} />
+        <Route path="/notifications" element={<Notifications />} />
         <Route path="/settings" element={<Settings />} />
+        <Route path="/requestitem" element={<RequestItem />} />
       </Routes>
     </Router>
   );
