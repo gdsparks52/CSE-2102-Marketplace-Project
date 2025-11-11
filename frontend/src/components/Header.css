@@ -1,7 +1,8 @@
+/* Overall header container */
 .header {
   display: flex;
   align-items: center;
-  justify-content:space-between;
+  justify-content: space-between;
   background-color: #BE9A98;
   height: 60px;
   width: 100%;
@@ -15,12 +16,16 @@
 }
 
 .header-title {
+  position: fixed;          
+  top: 15px;                
+  left: 50%;                
+  transform: translateX(-50%);
   font-size: 1.5rem;
   font-weight: bold;
   margin: 0;
   text-align: center;
-  flex-grow: 1;
   color: black;
+  pointer-events: none;    
 }
 
 .icon-button {
@@ -30,6 +35,7 @@
   padding: 4px;
   color: black;
   outline: none;
+  z-index: 1001;           
 }
 
 .icon-button:focus,

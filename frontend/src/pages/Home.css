@@ -1,215 +1,206 @@
-/* full page setup */
+
+html, body {
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: Arial, sans-serif;
+  background-color: white;
+  color: black;
+  overflow: hidden;
+}
+
+body {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  font-size: clamp(14px, 0.9vw + 0.5vh, 18px);
+}
+
 .home-page {
-    background-color: white;
-    color: black;
-    height: 100vh; /* fill the full screen height */
-    width: 100vw; /* fill the full screen width */
-    font-family: Arial, sans-serif;
-    position: relative; /* allows absolute positioning of all items */
-    overflow: hidden; /* hides scrollbars */
-  }
-  
-  /* content wrapper inside the page */
-  .home-content {
-    height: 100%;
-    width: 100%;
-    position: relative; /* makes absolute positions relative to this container */
-  }
-  
-  /* ----------------------------------------------------- */
-  /*  RECOMMENDED TEXT (now its own label, not inside box) */
-  /* ----------------------------------------------------- */
-  .recommended-title {
-    position: absolute;
-    top: 7.5%; /* controls how far from top */
-    left: 3.8%; /* controls how far from left edge */
-    font-weight: bold;
-    font-size: 1.1em;
-    color: black;
-    text-align: left;
-    z-index: 10; /* ensures it's visible above background */
-  }
-  
-  /* gray box for recommended section */
-  .recommended-box {
-    position: absolute;
-    top: 12.7%; /* distance from top of page */
-    left: 3.8%; /* distance from left edge */
-    width: 92.4%; /* controls width of gray box */
-    height: 26%; /* controls box height */
-    background-color: #e3e3e3;
-    border: 0.15vw solid black;
-    box-sizing: border-box;
-    padding: 1%;
-    z-index: 5;
-  }
-  
+  background-color: white;
+  color: black;
+  height: 100vh; /* full screen height */
+  width: 100vw;  /* full screen width */
+  position: relative;
+  overflow: hidden;
+}
 
-  .purchase-title {
-    position: absolute;
-    top: 39.2%; /* adjust this to move vertically */
-    left: 3.8%; /* aligns with left edge of box */
-    font-weight: bold;
-    font-size: 1.1em;
-    color: black;
-    z-index: 10;
-  }
-  
-  /* gray box for purchase details */
-  .purchase-box {
-    position: absolute;
-    top: 45.2%; /* controls how far down */
-    left: 3.8%; /* horizontal position */
-    width: 47%; /* controls box width */
-    height:41%; /* controls box height */
-    background-color: #e3e3e3;
-    border: 0.15vw solid black;
-    padding: 1.5%; /* inner padding */
-    box-sizing: border-box;
-    z-index: 5;
-  }
-  
-  /* content inside purchase box */
-  .purchase-card {
-    display: flex; /* image + text side by side */
-    align-items: flex-start;
-    gap: 3%; /* spacing between image and text */
-    height: 100%;
-  }
-  
-  .purchase-image {
-    width: 40%; /* size of image placeholder */
-    aspect-ratio: 1.15 / 1;
-    background-color: white;
-    border: 0.1vw solid black;
-  }
-  
-  .purchase-details {
-    flex: 1;
-    text-align: left;
-    font-size: 0.95em;
-    line-height: 1.4;
-  }
-  
-  .notifications-title {
-    position: absolute;
-    top: 39.2%; /* aligns with purchase title */
-    right: 41.34%; /* shifts left slightly from right edge */
-    font-weight: bold;
-    font-size: 1.1em;
-    color: black;
-    z-index: 10;
-  }
-  
-  /* gray notifications box */
-  .notifications-box {
-    position: absolute;
-    top: 45.2%; /* how far down from top */
-    right: 3.8%; /* distance from right edge */
-    width: 43%; /* box width */
-    height: 18%; /* box height */
-    background-color: #e3e3e3;
-    border: 0.15vw solid black;
-    padding: 1%;
-    box-sizing: border-box;
-    z-index: 5;
-  }
-  
-  .notification-card {
-    background-color: #d6d6d6;
-    border: 0.1vw solid black;
-    padding: 1.7%;
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-start;
-  }
-  
-  .notification-content {
-    flex: 1;
-    text-align: left;
-    font-size: 1em;
-  }
-  
-  .notification-date {
-    font-size: 0.8em;
-    text-align: right;
-    padding-right: 1.1%;
-  }
-  
-  
-  .post-box {
-    position: absolute;
-    top: 67.21%; /* vertical position */
-    left: 53.2%; /* horizontal position */
-    width: 20.35%; /* box width */
-    height: 19%; /* box height */
-    background-color: #e3e3e3;
-    border: 0.15vw solid black;
-    padding: 1.2%;
-    box-sizing: border-box;
-    z-index: 5;
-  }
-  
-  .post-box h4 {
-    text-align: left;
-    font-weight: bold;
-    font-size: 1em;
-    margin-bottom: -12.1%;
-  }
-  
-  .post-button {
-    background-color: #cdb3b2;
-    border: 0.15vw solid black;
-    padding:14% 0;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0.3vw 0.3vw 0.4vw #888;
-    transition: all 0.2s ease;
-    color: black;
-    width: 100%;
-    font-size: 1.15em;
-  }
-  
-  .post-button:hover {
-    background-color: #b89e9d;
-  }
-  
+.home-content {
+  height: 100%;
+  width: 100%;
+  position: relative;
+}
 
-  .request-box {
-    position: absolute;
-    top: 67.21%; /* vertical position */
-    right: 3.8%; /* distance from right edge */
-    width: 20.35%; /* box width */
-    height: 19%; /* box height */
-    background-color: #e3e3e3;
-    border: 0.15vw solid black;
-    padding: 1.2%;
-    box-sizing: border-box;
-    z-index: 5;
+.recommended-title {
+  position: absolute;
+  top: 7.5%;
+  left: 3.8%;
+  font-weight: bold;
+  font-size: 1rem;
+  color: black;
+  text-align: left;
+  z-index: 10;
+}
+
+.recommended-box {
+  position: absolute;
+  top: 12.7%;
+  left: 3.8%;
+  width: 92.4%;
+  height: 26%;
+  background-color: #e3e3e3;
+  border: 0.15vw solid black;
+  box-sizing: border-box;
+  padding: 1%;
+  z-index: 5;
+}
+
+.purchase-title {
+  position: absolute;
+  top: 39.2%;
+  left: 3.8%;
+  font-weight: bold;
+  font-size: 1rem;
+  color: black;
+  z-index: 10;
+}
+
+.purchase-box {
+  position: absolute;
+  top: 45.2%;
+  left: 3.8%;
+  width: 47%;
+  height: 41%;
+  background-color: #e3e3e3;
+  border: 0.15vw solid black;
+  padding: 1.5%;
+  box-sizing: border-box;
+  z-index: 5;
+}
+
+.purchase-card {
+  display: flex;
+  align-items: flex-start;
+  gap: 3%;
+  height: 100%;
+}
+
+.purchase-image {
+  width: 40%;
+  aspect-ratio: 1.08 / 1;
+  background-color: white;
+  border: 0.1vw solid black;
+}
+
+.purchase-details {
+  flex: 1;
+  text-align: left;
+  font-size: 1.05rem;
+  line-height: 1.4;
+}
+
+
+.notifications-title {
+  position: absolute;
+  top: 39.2%;
+  right: 40.6%;
+  font-weight: bold;
+  font-size: 1rem;
+  color: black;
+  z-index: 10;
+}
+
+.notifications-box {
+  position: absolute;
+  top: 45.2%;
+  right: 3.8%;
+  width: 43%;
+  height: 18%;
+  background-color: #e3e3e3;
+  border: 0.15vw solid black;
+  padding: 0.6%;
+  box-sizing: border-box;
+  z-index: 5;
+}
+
+.notification-card {
+  background-color: #d6d6d6;
+  border: 0.1vw solid black;
+  padding: 2%;
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+}
+
+.notification-content {
+  flex: 1;
+  text-align: left;
+  font-size: 14px;
+}
+
+.notification-date {
+  font-size: 0.6rem;
+  text-align: right;
+  padding-right: 1.2%;
+}
+
+.post-box {
+  position: absolute;
+  top: 67.21%;
+  left: 53.2%;
+  width: 20.35%;
+  height: 19%;
+  background-color: #e3e3e3;
+  border: 0.15vw solid black;
+  padding: 1.2%;
+  box-sizing: border-box;
+  z-index: 5;
+}
+
+.request-box {
+  position: absolute;
+  top: 67.21%;
+  right: 3.8%;
+  width: 20.35%;
+  height: 19%;
+  background-color: #e3e3e3;
+  border: 0.15vw solid black;
+  padding: 1.2%;
+  box-sizing: border-box;
+  z-index: 5;
+}
+
+.post-button,
+.request-box .post-button {
+  background-color: #cdb3b2;
+  border: 0.15vw solid black;
+  padding: 14% 0;
+  font-weight: bold;
+  cursor: pointer;
+  box-shadow: 0.3vw 0.3vw 0.4vw #888;
+  transition: all 0.2s ease;
+  color: black;
+  width: 100%;
+  font-size: 1rem;
+}
+
+.post-button:hover,
+.request-box .post-button:hover {
+  background-color: #b89e9d;
+}
+
+@media (max-width: 1400px) {
+  body {
+    font-size: clamp(13px, 0.8vw + 0.4vh, 17px);
   }
-  
-  .request-box h4 {
-    text-align: left;
-    font-weight: bold;
-    font-size: 1em;
-    margin-bottom: -12.2%;
+}
+
+@media (max-width: 900px) {
+  body {
+    font-size: clamp(12px, 0.7vw + 0.3vh, 15px);
   }
-  
-  /* reuses the same button style */
-  .request-box .post-button {
-    background-color: #cdb3b2;
-    border: 0.15vw solid black;
-    padding: 14% 0;
-    font-weight: bold;
-    cursor: pointer;
-    box-shadow: 0.3vw 0.3vw 0.4vw #888;
-    transition: all 0.2s ease;
-    color: black;
-    width: 100%;
-    font-size: 1.15em;
+
+  .home-page {
+    overflow-y: auto;
   }
-  
-  .request-box .post-button:hover {
-    background-color: #b89e9d;
-  }
-  
+}
