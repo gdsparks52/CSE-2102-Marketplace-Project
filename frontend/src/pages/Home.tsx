@@ -75,7 +75,12 @@ const Home: React.FC = () => {
 
           <div className="post-card">
             <h4>Request an item</h4>
-            <button className="post-button">Click here →</button>
+            <button
+              className="request-button"
+              onClick={() => navigate("/requestitem")}
+            >
+              Click here →
+            </button>
           </div>
         </div>
       </main>
