@@ -1,13 +1,17 @@
 import React from "react";
-import Header from "../components/Header"; // adjust path if needed
+import Header from "../components/Header";
+import Footer from "../components/Footer"; // import the Footer component
 
 const Profile: React.FC = () => {
   return (
-    <div>
+    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <Header title="Profile" />
-      <div style={{ padding: "20px" }}>
+      
+      <div style={{ flex: 1, padding: "20px", marginTop: "70px" }}>
         <p>This is the Profile page.</p>
       </div>
+      
+      <Footer />
     </div>
   );
 };

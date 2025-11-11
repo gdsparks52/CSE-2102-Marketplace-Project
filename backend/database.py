@@ -5,11 +5,13 @@ import os
 
 DATABASE_FILE = 'marketplace.db'
 
+
 def get_db_connection():
     """Establishes and returns a connection to the SQLite database."""
     conn = sqlite3.connect(DATABASE_FILE)
     conn.row_factory = sqlite3.Row
     return conn
+
 
 def initialize_database():
     """Initializes the database with required tables and seed data."""
@@ -19,6 +21,7 @@ def initialize_database():
             conn = get_db_connection()
             cursor = conn.cursor()
 
+            # Create Users table
             cursor.execute('''
             CREATE TABLE Users (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -28,6 +31,7 @@ def initialize_database():
             );
             ''')
 
+            # Create Items table
             cursor.execute('''
             CREATE TABLE Items (
                 id INTEGER PRIMARY KEY AUTOINCREMENT,
@@ -39,8 +43,9 @@ def initialize_database():
             );
             ''')
 
+            # Seed sample data
             cursor.execute(
-                "INSERT INTO Users (username, email, password) VALUES (?, ?, ?)", 
+                "INSERT INTO Users (username, email, password) VALUES (?, ?, ?)",
                 ('admin', 'admin@example.com', 'admin_pass')
             )
             cursor.execute(
@@ -61,3 +66,37 @@ def initialize_database():
                 conn.close()
     else:
         print("Database already exists. Skipping initialization.")
+
+
+def insert_item(name: str, description: str, price: float, owner_id: int = None):
+    """Inserts a new item into the Items table."""
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute(
+            "INSERT INTO Items (name, description, price, owner_id) VALUES (?, ?, ?, ?)",
+            (name, description, price, owner_id)
+        )
+        conn.commit()
+        print(f"Item '{name}' added successfully.")
+    except sqlite3.Error as e:
+        print(f"SQLite insert error: {e}")
+    finally:
+        if conn:
+            conn.close()
+
+
+def get_all_items():
+    """Fetches all items from the database."""
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute("SELECT id, name, description, price, owner_id FROM Items")
+        items = cursor.fetchall()
+        return [dict(item) for item in items]
+    except sqlite3.Error as e:
+        print(f"SQLite fetch error: {e}")
+        return []
+    finally:
+        if conn:
+            conn.close()
