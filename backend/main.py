@@ -6,7 +6,6 @@ Use the /items or /users endpoints.
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from flasgger import Swagger
-import items
 import users
 import database as db
 
@@ -176,7 +175,7 @@ def create_item():
         conn.commit()
         conn.close()
         return jsonify({'id': new_id, 'message': 'Item created successfully'}), 201
-    except Exception as e:
+    except Exception as e: # pylint: disable=broad-exception-caught
         print(f"Error inserting item: {e}")
         return jsonify({"error": "Failed to create item"}), 500
 
