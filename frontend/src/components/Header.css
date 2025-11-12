@@ -15,16 +15,16 @@
 }
 
 .header-title {
-  position: fixed;          
-  top: 15px;                
-  left: 50%;                
+  position: fixed;
+  top: 15px;
+  left: 50%;
   transform: translateX(-50%);
   font-size: 1.5rem;
   font-weight: bold;
   margin: 0;
   text-align: center;
   color: black;
-  pointer-events: none;    
+  pointer-events: none;
 }
 
 .icon-button {
@@ -34,11 +34,17 @@
   padding: 4px;
   color: black;
   outline: none;
-  z-index: 1001;           
+  z-index: 1001;
 }
 
 .icon-button:focus,
 .icon-button:active {
   outline: none;
   box-shadow: none;
+}
+
+.header-right {
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }
