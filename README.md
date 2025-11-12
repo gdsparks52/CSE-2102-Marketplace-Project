@@ -51,13 +51,13 @@ Figma link - https://www.figma.com/proto/vacg7lTCRlB7nE0GfuNgzw/Milestone-3?node
 Note: you may name the image whatever you would like.
 3. Once the image has been built, run the following command:
 > docker run -d -p 5173:5173 name-of-image
-4. Once the container is running, navigate to localhost:5173 in your browser.
-5. You may no freely navigate throughout the frontend.
+4. Once the container is running, open localhost:5173 in your browser.
+5. You can now freely navigate throughout the frontend.
 
 
 **Interaction between the frontend and backend**
 
-1. Please run both frontend and backend containers
-2. Naviagte to localhost:5173 and either press "Click here to post an item" or go to localhost:5173/postitem.
-3. Enter an item name, description, and price.  Click "Post Item" when done.
-4. Navigate to localhost:5000/items and your entry will be displayed.
+1. Run both the frontend and backend containers using the steps mentioned above.
+2. Open localhost:5173 in your browser and do one of the following: 1. Press "Click here to post an item" or 2. Go to localhost:5173/postitem.
+4. Enter an item name, description, and price.  Click "Post Item" when done.
+5. Open localhost:5000/items in your browser and verify that the item you added is displayed.
