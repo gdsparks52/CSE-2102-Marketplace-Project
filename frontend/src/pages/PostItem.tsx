@@ -1,8 +1,9 @@
-// frontend/src/pages/PostItem.tsx
 import React, { useState, useEffect } from "react";
+import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./PostItem.css";
+import { postItem } from "../api/postItem";
 
 interface Item {
   id: number;
@@ -19,6 +20,8 @@ const PostItem: React.FC = () => {
   const [items, setItems] = useState<Item[]>([]);
   const [loading, setLoading] = useState(false);
 
+  const navigate = useNavigate();
+
   // Fetch all items on component mount
   useEffect(() => {
     const fetchItems = async () => {
@@ -30,13 +33,14 @@ const PostItem: React.FC = () => {
         console.error("Error fetching items:", err);
       }
     };
-
     fetchItems();
   }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
+
+    const itemData = { name, description, price: parseFloat(price) };
 
     try {
       const response = await fetch("http://localhost:5000/items", {
@@ -46,7 +50,6 @@ const PostItem: React.FC = () => {
           name,
           description,
           price: parseFloat(price),
-          owner_id: 1, // optional; assign a user ID if needed
         }),
       });
 
@@ -55,22 +58,22 @@ const PostItem: React.FC = () => {
         setLoading(false);
         return;
       }
-
       alert("Item posted successfully!");
+      navigate("/");
 
       // Fetch updated items
       const res = await fetch("http://localhost:5000/items");
       const allItems = await res.json();
       setItems(allItems);
-
       // Clear form
       setName("");
       setDescription("");
       setPrice("");
+
     } catch (err) {
       console.error("Error posting item:", err);
       alert("Server error");
-    } finally {
+    }finally{
       setLoading(false);
     }
   };
@@ -83,6 +86,7 @@ const PostItem: React.FC = () => {
         <div className="image-upload-box">
           <div className="plus-symbol">+</div>
         </div>
+
         <form className="item-form" onSubmit={handleSubmit}>
           <label>
             Name:
@@ -100,6 +104,7 @@ const PostItem: React.FC = () => {
               type="text"
               value={description}
               onChange={(e) => setDescription(e.target.value)}
+              required
             />
           </label>
 
@@ -114,11 +119,12 @@ const PostItem: React.FC = () => {
             />
           </label>
 
-          <button type="submit" disabled={loading}>
+          <button type="submit" className="submit-button" disabled={loading}>
             {loading ? "Posting..." : "Post Item"}
           </button>
         </form>
       </div>
+
       <Footer />
     </div>
   );

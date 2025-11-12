@@ -2,15 +2,13 @@ name: Frontend CI/CD Pipeline
 
 on:
   push:
-    branches:
-      - main
-      - develop
-      - feature-m7
+    branches: [main, develop, feature-m7]
+    paths:
+      - 'frontend/**'
   pull_request:
-    branches:
-      - main
-      - develop
-      - feature-m7
+    branches: [main, develop, feature-m7]
+    paths:
+      - 'frontend/**'
 
 jobs:
   frontend:
