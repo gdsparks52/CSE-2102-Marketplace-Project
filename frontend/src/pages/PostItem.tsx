@@ -1,39 +1,83 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./PostItem.css";
-import { postItem } from "../api/postItem";
+
+interface Item {
+  id: number;
+  name: string;
+  description: string;
+  price: number;
+  owner_id?: number;
+}
 
 const PostItem: React.FC = () => {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
+  const [, setItems] = useState<Item[]>([]);
+  const [loading, setLoading] = useState(false);
+
   const navigate = useNavigate();
+
+  // Fetch all items on component mount
+  useEffect(() => {
+    const fetchItems = async () => {
+      try {
+        const res = await fetch("http://localhost:5000/items");
+        const data = await res.json();
+        setItems(data);
+      } catch (err) {
+        console.error("Error fetching items:", err);
+      }
+    };
+    fetchItems();
+  }, []);
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-
-    const itemData = { name, description, price: parseFloat(price) };
+    setLoading(true);
 
     try {
-      const response = await postItem(itemData);
+      const response = await fetch("http://localhost:5000/items", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({
+          name,
+          description,
+          price: parseFloat(price),
+        }),
+      });
 
-      if (response.ok) {
-        alert("Item posted successfully!");
-        navigate("/home");
-      } else {
+      if (!response.ok) {
         alert("Failed to post item");
+        setLoading(false);
+        return;
       }
+      alert("Item posted successfully!");
+      navigate("/");
+
+      // Fetch updated items
+      const res = await fetch("http://localhost:5000/items");
+      const allItems = await res.json();
+      setItems(allItems);
+      // Clear form
+      setName("");
+      setDescription("");
+      setPrice("");
+
     } catch (err) {
       console.error("Error posting item:", err);
       alert("Server error");
+    }finally{
+      setLoading(false);
     }
   };
 
   return (
     <div className="post-item-page">
-      <Header title="Post an item" />
+      <Header title="Post an Item" />
 
       <div className="post-item-container">
         <div className="image-upload-box">
@@ -72,8 +116,8 @@ const PostItem: React.FC = () => {
             />
           </label>
 
-          <button type="submit" className="submit-button">
-            Post Item
+          <button type="submit" className="submit-button" disabled={loading}>
+            {loading ? "Posting..." : "Post Item"}
           </button>
         </form>
       </div>
