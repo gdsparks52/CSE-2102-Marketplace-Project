@@ -1,4 +1,3 @@
-# Stage 1: Build the React app
 FROM node:20
 WORKDIR /app
 COPY package.json .

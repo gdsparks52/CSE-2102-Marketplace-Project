@@ -12,7 +12,7 @@ Figma link - https://www.figma.com/proto/vacg7lTCRlB7nE0GfuNgzw/Milestone-3?node
 2. Run the following command
 > docker build -t team21 .
 3. Run the following command after building the image 
-> docker run -p 5000:5000
+> docker run -p 5000:5000 team21
 4. After running the container, open the localhost url in your browser and go to the following endpoints 
 >/items, /users, /apidocs
 5. To test API connection from the backend, run either of the following commands in the terminal
@@ -48,7 +48,9 @@ Figma link - https://www.figma.com/proto/vacg7lTCRlB7nE0GfuNgzw/Milestone-3?node
 1. CD into the frontend folder
 2. Run the following command:
 > docker build -t name-of-image .
+
 Note: you may name the image whatever you would like.
+
 3. Once the image has been built, run the following command:
 > docker run -d -p 5173:5173 name-of-image
 4. Once the container is running, open localhost:5173 in your browser.

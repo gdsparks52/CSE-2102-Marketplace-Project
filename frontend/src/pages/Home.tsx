@@ -12,15 +12,12 @@ const Home: React.FC = () => {
       <Header title="Home" />
 
       <main className="home-content">
-        {/* Independent titles */}
         <h3 className="recommended-title">Recommended</h3>
         <h4 className="purchase-title">Your Last Purchase</h4>
         <h4 className="notifications-title">Notifications</h4>
 
-        {/* Recommended Box */}
         <div className="recommended-box"></div>
 
-        {/* Your Last Purchase Box */}
         <div className="purchase-box">
           <div className="purchase-card">
             <div className="purchase-image"></div>
@@ -45,7 +42,6 @@ const Home: React.FC = () => {
           </div>
         </div>
 
-        {/* Notifications Box */}
         <div className="notifications-box">
           <div className="notification-card">
             <div className="notification-content">
@@ -58,7 +54,6 @@ const Home: React.FC = () => {
           </div>
         </div>
 
-        {/* Post / Request Item Boxes */}
         <div className="post-box">
           <button
             className="post-button"

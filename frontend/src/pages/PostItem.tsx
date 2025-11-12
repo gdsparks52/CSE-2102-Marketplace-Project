@@ -21,7 +21,6 @@ const PostItem: React.FC = () => {
 
   const navigate = useNavigate();
 
-  // Fetch all items on component mount
   useEffect(() => {
     const fetchItems = async () => {
       try {
@@ -58,11 +57,10 @@ const PostItem: React.FC = () => {
       alert("Item posted successfully!");
       navigate("/");
 
-      // Fetch updated items
       const res = await fetch("http://localhost:5000/items");
       const allItems = await res.json();
       setItems(allItems);
-      // Clear form
+      
       setName("");
       setDescription("");
       setPrice("");

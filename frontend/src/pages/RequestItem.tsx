@@ -30,7 +30,6 @@ const RequestItem: React.FC = () => {
       <Header title="Request an item" />
 
       <main className="request-content">
-        {/* Left: Image Upload */}
         <div className="image-upload">
           <label className="image-placeholder">
             +
@@ -38,7 +37,6 @@ const RequestItem: React.FC = () => {
           </label>
         </div>
 
-        {/* Right: Form */}
         <div className="form-fields">
           <label>
             Name:

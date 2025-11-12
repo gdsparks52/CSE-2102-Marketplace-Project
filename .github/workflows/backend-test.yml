@@ -25,14 +25,9 @@ jobs:
         pip install -r backend/requirements.txt
 
     - name: Lint with pylint
-      # Meets  and 
-      # Runs pylint ONLY on the ./backend path
       run: |
         pylint backend/
 
     - name: Test with pytest
-      # Meets [cite: 38, 39] and 
-      # Runs pytest ONLY on the ./backend path
-      # This will run all tests, including your new database tests
       run: |
         pytest backend/

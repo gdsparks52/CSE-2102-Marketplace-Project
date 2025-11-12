@@ -6,7 +6,6 @@ import PostItem from "./PostItem";
 
 const mockNavigate = vi.fn();
 
-// ✅ Correct, TS-safe mock of react-router-dom
 vi.mock("react-router-dom", async () => {
   const actual: any = await vi.importActual<typeof import("react-router-dom")>(
     "react-router-dom"
@@ -24,9 +23,8 @@ describe("PostItem page", () => {
   });
 
   it("posts an item successfully and navigates home", async () => {
-    // Mock fetch: first POST, then GET
     const mockFetch = vi.fn()
-      .mockResolvedValueOnce({ ok: true }) // POST
+      .mockResolvedValueOnce({ ok: true })
       .mockResolvedValueOnce({
         ok: true,
         json: async () => [
@@ -35,28 +33,23 @@ describe("PostItem page", () => {
       });
     globalThis.fetch = mockFetch as any;
 
-    // Render component
     render(
       <MemoryRouter>
         <PostItem />
       </MemoryRouter>
     );
 
-    // Fill form
     fireEvent.change(screen.getByLabelText(/Name/i), { target: { value: "Test Chair" } });
     fireEvent.change(screen.getByLabelText(/Description/i), { target: { value: "Wooden chair" } });
     fireEvent.change(screen.getByLabelText(/Price/i), { target: { value: "25.5" } });
 
-    // Submit form
     fireEvent.click(screen.getByRole("button", { name: /Post Item/i }));
 
-    // Wait for alert + navigation
     await waitFor(() => {
       expect(globalThis.alert).toHaveBeenCalledWith("Item posted successfully!");
       expect(mockNavigate).toHaveBeenCalledWith("/");
     });
 
-    // Verify correct POST call
     expect(mockFetch).toHaveBeenCalledWith(
       "http://localhost:5000/items",
       expect.objectContaining({

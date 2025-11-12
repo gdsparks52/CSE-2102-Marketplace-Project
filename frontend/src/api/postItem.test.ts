@@ -1,4 +1,3 @@
-// src/api/postItem.test.ts
 import { describe, it, expect, vi } from "vitest";
 import { postItem } from "./postItem";
 
