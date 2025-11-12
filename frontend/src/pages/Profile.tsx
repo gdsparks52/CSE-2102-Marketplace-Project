@@ -1,16 +1,78 @@
-import React from "react";
+import React, { useState } from "react";
+import type { ChangeEvent } from "react";
+import { ShoppingCart, Tag, ShieldCheck } from "lucide-react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import "./Profile.css";
 
 const Profile: React.FC = () => {
+  const [profilePic, setProfilePic] = useState<string | null>(null);
+
+  const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      const imageUrl = URL.createObjectURL(file);
+      setProfilePic(imageUrl);
+    }
+  };
+
   return (
-    <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
+    <div className="profile-container">
+      {/* Profile section */}
       <Header title="Profile" />
-      
-      <div style={{ flex: 1, padding: "20px", marginTop: "70px" }}>
-        <p>This is the Profile page.</p>
+      <div className="profile-left">
+        <div className="profile-pic-wrapper">
+          {profilePic ? (
+            <img src={profilePic} alt="Profile" className="profile-pic" />
+          ) : (
+            <div className="profile-placeholder">
+              <svg
+                xmlns="http://www.w3.org/2000/svg"
+                className="profile-svg"
+                fill="none"
+                viewBox="0 0 24 24"
+                stroke="currentColor"
+              >
+                <path
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  strokeWidth={2}
+                  d="M12 14c-3.866 0-7 3.134-7 7h14c0-3.866-3.134-7-7-7zm0-10a4 4 0 110 8 4 4 0 010-8z"
+                />
+              </svg>
+            </div>
+          )}
+        </div>
+
+        <label htmlFor="file-upload" className="upload-label">
+          Change Photo
+        </label>
+        <input
+          id="file-upload"
+          type="file"
+          accept="image/*"
+          onChange={handleImageUpload}
+          className="file-input"
+        />
       </div>
-      
+
+      {/* Buttons section */}
+      <div className="profile-right">
+        <button className="profile-button">
+          <span>My Purchases</span>
+          <ShoppingCart className="icon" />
+        </button>
+
+        <button className="profile-button">
+          <span>My Sales</span>
+          <Tag className="icon" />
+        </button>
+
+        <button className="profile-button">
+          <span>Enter UConn email to verify account</span>
+          <ShieldCheck className="icon" />
+        </button>
+      </div>
       <Footer />
     </div>
   );
