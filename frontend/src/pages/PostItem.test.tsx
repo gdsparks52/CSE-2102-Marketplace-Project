@@ -4,16 +4,18 @@ import { describe, it, expect, vi, beforeEach } from "vitest";
 import { MemoryRouter } from "react-router-dom";
 import PostItem from "./PostItem";
 
-// Mock useNavigate from react-router-dom
-vi.mock("react-router-dom", async (importOriginal) => {
-  const actual = await importOriginal();
+const mockNavigate = vi.fn();
+
+// ✅ Correct, TS-safe mock of react-router-dom
+vi.mock("react-router-dom", async () => {
+  const actual: any = await vi.importActual<typeof import("react-router-dom")>(
+    "react-router-dom"
+  );
   return {
     ...actual,
     useNavigate: () => mockNavigate,
   };
 });
-
-const mockNavigate = vi.fn();
 
 describe("PostItem page", () => {
   beforeEach(() => {
@@ -40,7 +42,7 @@ describe("PostItem page", () => {
       </MemoryRouter>
     );
 
-    // Fill out the form
+    // Fill form
     fireEvent.change(screen.getByLabelText(/Name/i), { target: { value: "Test Chair" } });
     fireEvent.change(screen.getByLabelText(/Description/i), { target: { value: "Wooden chair" } });
     fireEvent.change(screen.getByLabelText(/Price/i), { target: { value: "25.5" } });
@@ -54,7 +56,7 @@ describe("PostItem page", () => {
       expect(mockNavigate).toHaveBeenCalledWith("/");
     });
 
-    // Verify fetch was called with correct arguments
+    // Verify correct POST call
     expect(mockFetch).toHaveBeenCalledWith(
       "http://localhost:5000/items",
       expect.objectContaining({

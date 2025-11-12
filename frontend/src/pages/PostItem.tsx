@@ -3,7 +3,6 @@ import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./PostItem.css";
-import { postItem } from "../api/postItem";
 
 interface Item {
   id: number;
@@ -39,8 +38,6 @@ const PostItem: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
-
-    const itemData = { name, description, price: parseFloat(price) };
 
     try {
       const response = await fetch("http://localhost:5000/items", {
