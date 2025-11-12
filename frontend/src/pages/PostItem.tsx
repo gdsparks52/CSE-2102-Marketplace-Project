@@ -16,7 +16,7 @@ const PostItem: React.FC = () => {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
-  const [items, setItems] = useState<Item[]>([]);
+  const [, setItems] = useState<Item[]>([]);
   const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
