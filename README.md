@@ -5,13 +5,14 @@ Trello link - https://trello.com/b/0JJemKAc/cse-2102-project-board
 
 Figma link - https://www.figma.com/proto/vacg7lTCRlB7nE0GfuNgzw/Milestone-3?node-id=4-6&p=f&t=7wf4FApUn9rPG8Pa-1&scaling=scale-down&content-scaling=fixed&page-id=4%3A2&starting-point-node-id=4%3A6
 
+
 **Docker Backend Instructions:**
 
 1. CD into the backend folder
 2. Run the following command
 > docker build -t team21 .
 3. Run the following command after building the image 
-> docker run -p 5000:5000
+> docker run -p 5000:5000 team21
 4. After running the container, open the localhost url in your browser and go to the following endpoints 
 >/items, /users, /apidocs
 5. To test API connection from the backend, run either of the following commands in the terminal
@@ -41,3 +42,24 @@ Figma link - https://www.figma.com/proto/vacg7lTCRlB7nE0GfuNgzw/Milestone-3?node
 17. Enter the UConn netID of one of the group members to verify success and a fake netID to verify error
 18. Check **200 code** for success and **404 code** for error
 
+
+**Docker Frontend Instructions:**
+
+1. CD into the frontend folder
+2. Run the following command:
+> docker build -t name-of-image .
+
+Note: you may name the image whatever you would like.
+
+3. Once the image has been built, run the following command:
+> docker run -d -p 5173:5173 name-of-image
+4. Once the container is running, open localhost:5173 in your browser.
+5. You can now freely navigate throughout the frontend.
+
+
+**Interaction between the frontend and backend**
+
+1. Run both the frontend and backend containers using the steps mentioned above.
+2. Open localhost:5173 in your browser and do one of the following: 1. Press "Click here to post an item" or 2. Go to localhost:5173/postitem.
+4. Enter an item name, description, and price.  Click "Post Item" when done.
+5. Open localhost:5000/items in your browser and verify that the item you added is displayed.

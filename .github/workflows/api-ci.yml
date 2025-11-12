@@ -8,7 +8,7 @@ on:
 
 jobs:
   build-and-test:
-    runs-on: self-hosted   # use GitHub's runner, not self-hosted
+    runs-on: self-hosted
 
     defaults:
       run:
