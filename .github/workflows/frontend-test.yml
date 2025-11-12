@@ -1,0 +1,41 @@
+name: Frontend CI/CD Pipeline
+
+on:
+  push:
+    branches: [main, develop, feature-m7]
+    paths:
+      - 'frontend/**'
+  pull_request:
+    branches: [main, develop, feature-m7]
+    paths:
+      - 'frontend/**'
+
+jobs:
+  frontend:
+    name: Frontend Build & Test
+    runs-on: self-hosted
+
+    steps:
+      - name: Checkout repo
+        uses: actions/checkout@v3
+
+      - name: Use Node.js
+        uses: actions/setup-node@v3
+        with:
+          node-version: 20
+
+      - name: Install dependencies
+        working-directory: frontend
+        run: npm install
+
+      - name: Run lint
+        working-directory: frontend
+        run: npm run lint || echo "skip if you don't have lint"
+
+      - name: Run tests
+        working-directory: frontend
+        run: npx vitest run --coverage
+
+      - name: Build
+        working-directory: frontend
+        run: npm run build

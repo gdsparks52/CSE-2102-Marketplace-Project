@@ -1,0 +1,63 @@
+.post-item-page {
+    padding-top: 70px;
+    background-color: #f5f5f5;
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+  }
+  
+  .post-item-container {
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    gap: 40px;
+    padding: 40px;
+  }
+  
+  .image-upload-box {
+    width: 200px;
+    height: 250px;
+    border: 2px solid #000;
+    background-color: #fff;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .plus-symbol {
+    font-size: 3rem;
+    font-weight: bold;
+    color: #000
+  }
+  
+  .item-form {
+    background-color: #ddd;
+    padding: 20px;
+    border: 1px solid #aaa;
+    width: 400px;
+  }
+  
+  .item-form label {
+    display: block;
+    font-weight: bold;
+    margin-bottom: 10px;
+  }
+  
+  .item-form input {
+    width: 100%;
+    margin-bottom: 15px;
+    padding: 5px;
+    border: 1px solid #888;
+    border-radius: 3px;
+  }
+  
+  .submit-button {
+    background-color: #cdb3b2;
+    border: 1px solid #000;
+    padding: 10px 20px;
+    font-weight: bold;
+    cursor: pointer;
+    box-shadow: 2px 2px 3px #888;
+  }
+  

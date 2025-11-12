@@ -6,7 +6,6 @@ Use the /items or /users endpoints.
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from flasgger import Swagger
-import items
 import users
 import database as db
 
@@ -14,6 +13,7 @@ app = Flask(__name__)
 db.initialize_database()
 CORS(app)
 swagger = Swagger(app)
+
 
 @app.route('/items', methods=['GET'])
 def get_items_route():
@@ -41,15 +41,11 @@ def get_items_route():
               owner_id:
                 type: integer
     """
-    # --- THIS IS THE CORRECT DATABASE LOGIC ---
-    # This queries the database, not the old mock file.
     conn = db.get_db_connection()
     items_db = conn.execute('SELECT * FROM Items').fetchall()
     conn.close()
-
-    # This converts the database rows into a JSON-friendly list
     return jsonify([dict(row) for row in items_db])
-    # ----------------------------------------
+
 
 @app.route('/items/<int:item_id>', methods=['GET'])
 def get_item_route(item_id):
@@ -73,10 +69,13 @@ def get_item_route(item_id):
         examples:
           application/json: {"error": "Item not found"}
     """
-    item = items.get_item(item_id)
+    conn = db.get_db_connection()
+    item = conn.execute('SELECT * FROM Items WHERE id = ?', (item_id,)).fetchone()
+    conn.close()
     if item:
-        return jsonify(item)
+        return jsonify(dict(item))
     return jsonify({"error": "Item not found"}), 404
+
 
 @app.route('/users', methods=['GET'])
 def get_users_route():
@@ -97,6 +96,7 @@ def get_users_route():
             ]}
     """
     return jsonify({"users": users.get_all_users()})
+
 
 @app.route('/users/<string:user_id>', methods=['GET'])
 def get_user_route(user_id):
@@ -125,6 +125,7 @@ def get_user_route(user_id):
         return jsonify(user)
     return jsonify({"error": "User not found"}), 404
 
+
 @app.route('/items', methods=['POST'])
 def create_item():
     """
@@ -141,7 +142,6 @@ def create_item():
           required:
             - name
             - price
-            - owner_id
           properties:
             name:
               type: string
@@ -161,17 +161,24 @@ def create_item():
     price = data.get('price')
     owner_id = data.get('owner_id')
 
-    conn = db.get_db_connection()
-    cursor = conn.cursor()
-    cursor.execute(
-        'INSERT INTO Items (name, description, price, owner_id) VALUES (?, ?, ?, ?)',
-        (name, description, price, owner_id)
-    )
-    new_id = cursor.lastrowid
-    conn.commit()
-    conn.close()
+    if not name or description is None or price is None:
+        return jsonify({"error": "Missing required fields"}), 400
 
-    return jsonify({'id': new_id, 'message': 'Item created successfully'}), 201
+    try:
+        conn = db.get_db_connection()
+        cursor = conn.cursor()
+        cursor.execute(
+            'INSERT INTO Items (name, description, price, owner_id) VALUES (?, ?, ?, ?)',
+            (name, description, price, owner_id)
+        )
+        new_id = cursor.lastrowid
+        conn.commit()
+        conn.close()
+        return jsonify({'id': new_id, 'message': 'Item created successfully'}), 201
+    except Exception as e: # pylint: disable=broad-exception-caught
+        print(f"Error inserting item: {e}")
+        return jsonify({"error": "Failed to create item"}), 500
+
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
