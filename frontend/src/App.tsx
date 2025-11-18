@@ -8,6 +8,7 @@ import Cart from "./pages/Cart";
 import Store from "./pages/Store";
 import RequestItem from "./pages/RequestItem";
 import Notifications from "./pages/Notifications";
+import CreateAccount from "./pages/CreateAccount";
 
 function App() {
   return (
@@ -21,6 +22,7 @@ function App() {
         <Route path="/store" element={<Store />} />
         <Route path="/notifications" element={<Notifications />} />
         <Route path="/requestitem" element={<RequestItem />} />
+        <Route path="/createaccount" element={<CreateAccount />} />s
       </Routes>
     </Router>
   );

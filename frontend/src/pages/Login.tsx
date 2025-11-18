@@ -6,6 +6,7 @@ const Login: React.FC = () => {
     <div>
       <div className="header"></div>
       <h1 className="header-title">Marketplace</h1>
+
       <div className="login-container">
         <div className="login-box">
           <h2>Login</h2>
@@ -15,7 +16,7 @@ const Login: React.FC = () => {
             <button type="submit">Sign In</button>
           </form>
           <p className="signup-text">
-            New here? <a href="#">Create an account here!</a>
+            New here? <a href="/createaccount">Create an account here!</a>
           </p>
         </div>
       </div>
