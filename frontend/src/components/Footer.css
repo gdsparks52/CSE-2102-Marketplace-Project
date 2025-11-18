@@ -2,42 +2,43 @@
   position: fixed;
   bottom: 0;
   left: 0;
-  right: 0;
   width: 100%;
   height: 60px;
   background-color: #BE9A98;
-  box-shadow: 0 -1px 5px rgba(0, 0, 0, 0.1);
-  z-index: 1000;
   box-sizing: border-box;
+  z-index: 1000;
 }
 
 .footer-nav {
   display: flex;
-  justify-content: space-around;
+  justify-content: space-between;
   align-items: center;
   height: 100%;
-  padding: 0;
+  padding: 0 16px;
+  width: 100%;
+}
+
+.footer-nav,
+.footer {
+  text-align: left;
 }
 
 .footer-btn {
-  background: none;
-  border: none;
-  color: #000000;
+  flex: 1;
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: center;
-  font-size: 12px;
+  background: none;
+  border: none;
+  color: #000;
   cursor: pointer;
-  text-align: center;
   height: 100%;
+  width: 80px;
+  gap: 2px;
+  text-align: center;
 }
 
 .footer-btn svg {
   font-size: 20px;
-  margin-bottom: 2px;
-}
-
-.footer-btn:focus {
-  outline: none;
 }
