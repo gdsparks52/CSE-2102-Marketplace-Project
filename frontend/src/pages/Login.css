@@ -133,6 +133,7 @@
 }
 
 .signup-text a:hover {
+  color: #BE9A98;
   text-decoration: underline;
 }
 
