@@ -36,12 +36,18 @@
   text-align: center;
   padding: 4px 6px;
   height: auto;
-}
-
-.footer-btn:focus {
-  outline: none;
+  transition: all 0.3s ease;
 }
 
 .footer-btn svg {
   font-size: 20px;
+}
+.footer-btn:focus {
+  outline: none;
+}
+.footer-btn:hover span {
+  text-shadow: 0 0 10px #E3E3E3;
+}
+.footer-btn:hover svg {
+  filter: drop-shadow(0 0 10px #E3E3E3);
 }

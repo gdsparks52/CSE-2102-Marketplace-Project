@@ -35,8 +35,14 @@
   color: black;
   outline: none;
   z-index: 1001;
+  transition: all 0.3s ease;
 }
-
+.icon-button:hover {
+  text-shadow: 0 0 8px #E3E3E3;
+}
+.icon-button:hover svg {
+  filter: drop-shadow(0 0 6px #E3E3E3);
+}
 .icon-button:focus,
 .icon-button:active {
   outline: none;
