@@ -15,7 +15,7 @@ const Footer = () => {
           <span>Store</span>
         </button>
 
-        <button className="footer-btn" onClick={() => navigate("/")}>
+        <button className="footer-btn" onClick={() => navigate("/home")}>
           <FaHome />
           <span>Home</span>
         </button>
