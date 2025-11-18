@@ -1,16 +1,29 @@
 import React from "react";
-// import { useNavigate } from "react-router-dom";
-// import Header from "../components/Header";
-// import Footer from "../components/Footer";
-import "./Home.css";
+import "./Login.css";
 
 const Login: React.FC = () => {
-    return (
-        <div>
-            <h1>Login Page</h1>
-            {/* Add your login form or content here */}
+  return (
+    <div>
+      <div className="header"></div>
+      <h1 className="header-title">Marketplace</h1>
+      <div className="login-container">
+        <div className="login-box">
+          <h2>Login</h2>
+          <form>
+            <input type="text" placeholder="Username" required />
+            <input type="password" placeholder="Password" required />
+            <button type="submit">Sign In</button>
+          </form>
+          <p className="signup-text">
+            New here? <a href="#">Create an account here!</a>
+          </p>
         </div>
-    );
+      </div>
+      <div className="footer">
+        <h2 className="footer-title">CSE 2102 Fall 2025 Team 21</h2>
+      </div>
+    </div>
+  );
 };
 
 export default Login;
