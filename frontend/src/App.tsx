@@ -1,6 +1,7 @@
 //imports all necessary modules and components from pages folder
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./App.css";
+import { CartProvider } from "./context/CartContext";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
 import Profile from "./pages/Profile";
@@ -15,8 +16,9 @@ import MySales from "./pages/MySales";
 //Main App component that sets up routing for the application. All used routes are defined below.
 function App() {
   return (
-    <Router>
-      <Routes>
+    <CartProvider>
+      <Router>
+        <Routes>
         <Route path="/" element={<Login />} />
         <Route path="/home" element={<Home />} />
         <Route path="/profile" element={<Profile />} />
@@ -27,8 +29,9 @@ function App() {
         <Route path="/requestitem" element={<RequestItem />} />
         <Route path="/createaccount" element={<CreateAccount />} />
         <Route path="/mysales" element={<MySales />} />
-      </Routes>
-    </Router>
+        </Routes>
+      </Router>
+    </CartProvider>
   );
 }
 
