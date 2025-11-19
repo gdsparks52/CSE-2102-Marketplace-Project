@@ -1,41 +1,45 @@
 import React from "react";
-import { useNavigate, useLocation } from "react-router-dom";
-import { ArrowLeft, User } from "lucide-react";
+import { useNavigate, useLocation } from "react-router-dom"; //Importing necessary routes
+import { ArrowLeft, User } from "lucide-react"; //Importing Lucide icons
 import "./Header.css";
+import { FaBell } from "react-icons/fa"; //Importing bell icon
 
-interface HeaderProps {
-  title: string;
-}
+interface HeaderProps { //Header component props
+  title: string;}
 
-const Header: React.FC<HeaderProps> = ({ title }) => {
+const Header: React.FC<HeaderProps> = ({ title }) => { //Header component
   const navigate = useNavigate();
   const location = useLocation();
 
-  const handleBack = () => {
+  const handleBack = () => { //Handle back button click
     if (
       location.pathname === "/login" ||
-      location.pathname === "/createaccount"
-    ) {
-      return;
-    }
-    navigate(-1);
-  };
+      location.pathname === "/createaccount")
+      {return;}
+    navigate(-1);};
 
-  const handleProfile = () => {
-    navigate("/profile");
-  };
+  const handleProfile = () => { //Handle profile button click
+    navigate("/profile");};
+
+  const handleNotifications = () => { //Handle notifications button click
+    navigate("/notifications");};
 
   return (
     <header className="header">
-      <button className="icon-button" onClick={handleBack} aria-label="Go Back">
-        <ArrowLeft size={26} strokeWidth={2.5} />
+      <button className="icon-button" onClick={handleBack} aria-label="Go Back"> {/*Back button*/}
+        <ArrowLeft size={26} strokeWidth={2.5} /> {/*Back arrow icon*/}
       </button>
 
       <h1 className="header-title">{title}</h1>
 
-      <button className="icon-button" onClick={handleProfile} aria-label="Profile">
-        <User size={24} strokeWidth={2} />
-      </button>
+      <div className="header-right"> {/*Right side icons container*/}
+        <button className="icon-button" onClick={handleNotifications} aria-label="Notifications"> {/*Notifications button*/}
+          <FaBell size={20} /> {/*Bell icon*/}
+        </button>
+        <button className="icon-button" onClick={handleProfile} aria-label="Profile"> {/*Profile button*/}
+          <User size={24} strokeWidth={2} /> {/*User icon*/}
+        </button>
+      </div>
     </header>
   );
 };
