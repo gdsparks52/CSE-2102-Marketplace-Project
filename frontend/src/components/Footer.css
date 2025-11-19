@@ -1,4 +1,4 @@
-.footer {
+.footer { /*Footer style*/
   position: fixed;
   bottom: 0;
   left: 0;
@@ -9,7 +9,7 @@
   z-index: 1000;
 }
 
-.footer-nav {
+.footer-nav { /*Footer navigation style*/
   display: flex;
   justify-content: space-evenly;
   align-items: center;
@@ -19,11 +19,10 @@
 }
 
 .footer-nav,
-.footer {
-  text-align: left;
-}
+.footer { /*Footer nav and footer shared style*/
+  text-align: left;}
 
-.footer-btn {
+.footer-btn { /*Footer button style*/
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -39,15 +38,11 @@
   transition: all 0.3s ease;
 }
 
-.footer-btn svg {
-  font-size: 20px;
-}
-.footer-btn:focus {
-  outline: none;
-}
-.footer-btn:hover span {
-  text-shadow: 0 0 10px #E3E3E3;
-}
-.footer-btn:hover svg {
-  filter: drop-shadow(0 0 10px #E3E3E3);
-}
+.footer-btn svg { /*Footer button SVG style*/
+  font-size: 20px;}
+.footer-btn:focus { /*Footer button focus style*/
+  outline: none;}
+.footer-btn:hover span { /*Footer button hover span style*/
+  text-shadow: 0 0 10px #E3E3E3;}
+.footer-btn:hover svg { /*Footer button hover SVG style*/
+  filter: drop-shadow(0 0 10px #E3E3E3);}

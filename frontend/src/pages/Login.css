@@ -1,4 +1,4 @@
-.header {
+.header { /*Header style*/
   background-color: #BE9A98;
   height: 60px;
   width: 100%;
@@ -8,7 +8,7 @@
   z-index: 1000;
 }
 
-.header-title {
+.header-title { /*Header title style*/
   position: fixed;
   top: 15px;
   left: 50%;
@@ -22,7 +22,7 @@
   z-index: 2000;
 }
 
-.footer {
+.footer { /*Footer style*/
   position: fixed;
   bottom: 0;
   left: 0;
@@ -37,7 +37,7 @@
   box-sizing: border-box;
 }
 
-.footer-title {
+.footer-title { /*Footer title style*/
   font-size: 12px;
   font-weight: bold;
   margin: 0;
@@ -46,7 +46,7 @@
   pointer-events: none;
 }
 
-.login-container {
+.login-container { /*Login container style, a container to center the login box*/
   display: flex;
   justify-content: center;
   align-items: center;
@@ -56,29 +56,26 @@
   box-sizing: border-box;
 }
 
-.login-box {
+.login-box { /*Login box style*/
   background: #fff;
   padding: 40px;
   border-radius: 12px;
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
   width: 320px;
   text-align: center;
-  transition: box-shadow 0.3s ease, border 0.3s ease;
-}
+  transition: box-shadow 0.3s ease, border 0.3s ease;}
 
-.login-box:hover {
+.login-box:hover { /*Hover effect for login box*/
   box-shadow: 0 0 12px 2px #BE9A98;
-  border: 1px solid #BE9A98;
-}
+  border: 1px solid #BE9A98;}
 
-.login-box h2 {
+.login-box h2 { /*Login box header style*/
   font-size: 2rem;
   font-weight: 600;
   margin-bottom: 24px;
-  color: #333;
-}
-
-.login-box input {
+  color: #333;}
+  
+.login-box input { /*Input box/field style*/
   width: 100%;
   height: 44px;
   padding: 0 12px;
@@ -90,19 +87,16 @@
   font-size: 14px;
   box-sizing: border-box;
   line-height: normal;
-  appearance: none;  
-}
+  appearance: none;  }
 
-.login-box input::placeholder {
-  color: rgba(0, 0, 0, 0.6);
-}
+.login-box input::placeholder { /*Placeholder text style*/
+  color: rgba(0, 0, 0, 0.6);}
 
-.login-box input:focus {
+.login-box input:focus { /*Input box focus style*/
   outline: none;
-  box-shadow: 0 0 0 2px rgba(190, 154, 152, 0.4);
-}
+  box-shadow: 0 0 0 2px rgba(190, 154, 152, 0.4);}
 
-.login-box button {
+.login-box button { /*Login box button style*/
   width: 100%;
   padding: 12px;
   margin-top: 15px;
@@ -113,27 +107,19 @@
   font-weight: bold;
   font-size: 15px;
   cursor: pointer;
-  transition: background-color 0.3s ease;
-}
+  transition: background-color 0.3s ease;}
+.login-box button:hover { /*Login box button hover effect*/
+  background-color: #a87f7d;}
 
-.login-box button:hover {
-  background-color: #a87f7d;
-}
-
-.signup-text {
+.signup-text { /*Signup text style*/
   margin-top: 20px;
   font-size: 13px;
-  color: #555;
-}
-
-.signup-text a {
+  color: #555;}
+.signup-text a { /*Signup link style*/
   color: #BE9A98;
   font-weight: bold;
-  text-decoration: none;
-}
-
-.signup-text a:hover {
+  text-decoration: none;}
+.signup-text a:hover { /*Signup link hover style*/
   color: #BE9A98;
-  text-decoration: underline;
-}
+  text-decoration: underline;}
 

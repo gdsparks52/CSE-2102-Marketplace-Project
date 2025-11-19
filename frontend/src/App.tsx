@@ -1,3 +1,4 @@
+//imports all necessary modules and components from pages folder
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./App.css";
 import Home from "./pages/Home";
@@ -11,6 +12,7 @@ import Notifications from "./pages/Notifications";
 import CreateAccount from "./pages/CreateAccount";
 import MySales from "./pages/MySales";
 
+//Main App component that sets up routing for the application. All used routes are defined below.
 function App() {
   return (
     <Router>
