@@ -39,6 +39,10 @@ def initialize_database():
                 description TEXT,
                 price REAL NOT NULL,
                 owner_id INTEGER,
+                image_path TEXT,
+                status TEXT DEFAULT 'available',
+                created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
+                updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
                 FOREIGN KEY (owner_id) REFERENCES Users (id)
             );
             ''')
@@ -65,17 +69,51 @@ def initialize_database():
             if conn:
                 conn.close()
     else:
-        print("Database already exists. Skipping initialization.")
+        print("Database already exists. Checking for schema updates...")
+        # Migrate existing database to add new columns if they don't exist
+        migrate_database()
 
 
-def insert_item(name: str, description: str, price: float, owner_id: int = None):
+def migrate_database():
+    """Adds new columns to existing database tables if they don't exist."""
+    try:
+        conn = get_db_connection()
+        cursor = conn.cursor()
+        
+        # Check and add new columns to Items table
+        cursor.execute("PRAGMA table_info(Items)")
+        columns = [column[1] for column in cursor.fetchall()]
+        
+        if 'image_path' not in columns:
+            cursor.execute('ALTER TABLE Items ADD COLUMN image_path TEXT')
+            print("Added image_path column to Items table.")
+        
+        if 'status' not in columns:
+            cursor.execute('ALTER TABLE Items ADD COLUMN status TEXT DEFAULT "available"')
+            print("Added status column to Items table.")
+        
+        if 'created_at' not in columns:
+            cursor.execute('ALTER TABLE Items ADD COLUMN created_at DATETIME DEFAULT CURRENT_TIMESTAMP')
+            print("Added created_at column to Items table.")
+        
+        if 'updated_at' not in columns:
+            cursor.execute('ALTER TABLE Items ADD COLUMN updated_at DATETIME DEFAULT CURRENT_TIMESTAMP')
+            print("Added updated_at column to Items table.")
+        
+        conn.commit()
+        conn.close()
+    except sqlite3.Error as e:
+        print(f"Migration error: {e}")
+
+
+def insert_item(name: str, description: str, price: float, owner_id: int = None, image_path: str = None):
     """Inserts a new item into the Items table."""
     try:
         conn = get_db_connection()
         cursor = conn.cursor()
         cursor.execute(
-            "INSERT INTO Items (name, description, price, owner_id) VALUES (?, ?, ?, ?)",
-            (name, description, price, owner_id)
+            "INSERT INTO Items (name, description, price, owner_id, image_path) VALUES (?, ?, ?, ?, ?)",
+            (name, description, price, owner_id, image_path)
         )
         conn.commit()
         print(f"Item '{name}' added successfully.")
@@ -91,7 +129,7 @@ def get_all_items():
     try:
         conn = get_db_connection()
         cursor = conn.cursor()
-        cursor.execute("SELECT id, name, description, price, owner_id FROM Items")
+        cursor.execute("SELECT * FROM Items")
         items = cursor.fetchall()
         return [dict(item) for item in items]
     except sqlite3.Error as e:

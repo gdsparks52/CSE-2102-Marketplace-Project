@@ -9,3 +9,11 @@ backend/marketplace.db
 # Environment
 .env
 venv/
+
+# Uploads
+uploads/
+*.jpg
+*.jpeg
+*.png
+*.gif
+*.webp
