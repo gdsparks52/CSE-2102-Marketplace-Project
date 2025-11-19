@@ -10,12 +10,15 @@ interface Item {
   description: string;
   price: number;
   owner_id?: number;
+  image_path?: string;
 }
 
 const PostItem: React.FC = () => {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
+  const [image, setImage] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
   const [, setItems] = useState<Item[]>([]);
   const [loading, setLoading] = useState(false);
 
@@ -34,36 +37,58 @@ const PostItem: React.FC = () => {
     fetchItems();
   }, []);
 
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setImage(file);
+      // Create preview URL
+      const reader = new FileReader();
+      reader.onloadend = () => {
+        setImagePreview(reader.result as string);
+      };
+      reader.readAsDataURL(file);
+    }
+  };
+
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
     setLoading(true);
 
     try {
+      // Use FormData to handle file upload
+      const formData = new FormData();
+      formData.append("name", name);
+      formData.append("description", description);
+      formData.append("price", parseFloat(price).toString());
+      
+      if (image) {
+        formData.append("image", image);
+      }
+
       const response = await fetch("http://localhost:5000/items", {
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name,
-          description,
-          price: parseFloat(price),
-        }),
+        body: formData,
       });
 
       if (!response.ok) {
-        alert("Failed to post item");
+        const errorData = await response.json();
+        alert(errorData.error || "Failed to post item");
         setLoading(false);
         return;
       }
       alert("Item posted successfully!");
-      navigate("/");
+      navigate("/home");
 
       const res = await fetch("http://localhost:5000/items");
       const allItems = await res.json();
       setItems(allItems);
       
+      // Reset form
       setName("");
       setDescription("");
       setPrice("");
+      setImage(null);
+      setImagePreview(null);
 
     } catch (err) {
       console.error("Error posting item:", err);
@@ -79,7 +104,35 @@ const PostItem: React.FC = () => {
 
       <div className="post-item-container">
         <div className="image-upload-box">
-          <div className="plus-symbol">+</div>
+          {imagePreview ? (
+            <img 
+              src={imagePreview} 
+              alt="Preview" 
+              style={{ 
+                width: "100%", 
+                height: "100%", 
+                objectFit: "cover",
+                borderRadius: "8px"
+              }} 
+            />
+          ) : (
+            <div className="plus-symbol">+</div>
+          )}
+          <input
+            type="file"
+            accept="image/*"
+            onChange={handleImageChange}
+            style={{
+              position: "absolute",
+              top: 0,
+              left: 0,
+              width: "100%",
+              height: "100%",
+              opacity: 0,
+              cursor: "pointer",
+            }}
+            id="image-upload-input"
+          />
         </div>
 
         <form className="item-form" onSubmit={handleSubmit}>

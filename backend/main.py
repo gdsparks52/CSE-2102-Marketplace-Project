@@ -6,13 +6,27 @@ Use the /items or /users endpoints.
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from flasgger import Swagger
+from werkzeug.utils import secure_filename
+import os
 import users
 import database as db
 
 app = Flask(__name__)
+app.config['UPLOAD_FOLDER'] = 'uploads'
+app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max file size
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'webp'}
+
+# Create uploads directory if it doesn't exist
+os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
+
 db.initialize_database()
 CORS(app)
 swagger = Swagger(app)
+
+
+def allowed_file(filename):
+    """Check if the uploaded file has an allowed extension."""
+    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
 
 @app.route('/items', methods=['GET'])
@@ -77,6 +91,13 @@ def get_item_route(item_id):
     return jsonify({"error": "Item not found"}), 404
 
 
+@app.route('/uploads/<filename>')
+def uploaded_file(filename):
+    """Serve uploaded image files."""
+    from flask import send_from_directory
+    return send_from_directory(app.config['UPLOAD_FOLDER'], filename)
+
+
 @app.route('/users', methods=['GET'])
 def get_users_route():
     """Get all users
@@ -129,52 +150,96 @@ def get_user_route(user_id):
 @app.route('/items', methods=['POST'])
 def create_item():
     """
-    Create a new item in the marketplace.
+    Create a new item in the marketplace with optional image upload.
     ---
     tags:
       - Items
+    consumes:
+      - multipart/form-data
     parameters:
-      - name: body
-        in: body
+      - in: formData
+        name: name
+        type: string
         required: true
-        schema:
-          type: object
-          required:
-            - name
-            - price
-          properties:
-            name:
-              type: string
-            description:
-              type: string
-            price:
-              type: number
-            owner_id:
-              type: integer
+        description: Item name
+      - in: formData
+        name: description
+        type: string
+        required: false
+        description: Item description
+      - in: formData
+        name: price
+        type: number
+        required: true
+        description: Item price
+      - in: formData
+        name: owner_id
+        type: integer
+        required: false
+        description: Owner user ID
+      - in: formData
+        name: image
+        type: file
+        required: false
+        description: Item image file
     responses:
       201:
         description: Item created successfully.
+      400:
+        description: Missing required fields or invalid file.
     """
-    data = request.get_json()
-    name = data.get('name')
-    description = data.get('description')
-    price = data.get('price')
-    owner_id = data.get('owner_id')
+    # Handle both JSON (for backward compatibility) and form-data (for file uploads)
+    if request.content_type and 'application/json' in request.content_type:
+        # JSON request (backward compatibility)
+        data = request.get_json()
+        name = data.get('name')
+        description = data.get('description')
+        price = data.get('price')
+        owner_id = data.get('owner_id')
+        image_path = None
+    else:
+        # Form-data request (with file upload)
+        name = request.form.get('name')
+        description = request.form.get('description')
+        price_str = request.form.get('price')
+        owner_id_str = request.form.get('owner_id')
+        owner_id = int(owner_id_str) if owner_id_str else None
+        
+        try:
+            price = float(price_str) if price_str else None
+        except (ValueError, TypeError):
+            price = None
+        
+        # Handle image upload
+        image_path = None
+        if 'image' in request.files:
+            file = request.files['image']
+            if file and file.filename and allowed_file(file.filename):
+                filename = secure_filename(file.filename)
+                # Add timestamp to make filename unique
+                import time
+                timestamp = int(time.time())
+                filename = f"{timestamp}_{filename}"
+                filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+                file.save(filepath)
+                image_path = filepath
+            elif file and file.filename:
+                return jsonify({"error": "Invalid file type. Allowed types: png, jpg, jpeg, gif, webp"}), 400
 
-    if not name or description is None or price is None:
-        return jsonify({"error": "Missing required fields"}), 400
+    if not name or price is None:
+        return jsonify({"error": "Missing required fields: name and price are required"}), 400
 
     try:
         conn = db.get_db_connection()
         cursor = conn.cursor()
         cursor.execute(
-            'INSERT INTO Items (name, description, price, owner_id) VALUES (?, ?, ?, ?)',
-            (name, description, price, owner_id)
+            'INSERT INTO Items (name, description, price, owner_id, image_path) VALUES (?, ?, ?, ?, ?)',
+            (name, description, price, owner_id, image_path)
         )
         new_id = cursor.lastrowid
         conn.commit()
         conn.close()
-        return jsonify({'id': new_id, 'message': 'Item created successfully'}), 201
+        return jsonify({'id': new_id, 'message': 'Item created successfully', 'image_path': image_path}), 201
     except Exception as e: # pylint: disable=broad-exception-caught
         print(f"Error inserting item: {e}")
         return jsonify({"error": "Failed to create item"}), 500

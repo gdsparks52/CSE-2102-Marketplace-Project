@@ -23,6 +23,14 @@
     display: flex;
     justify-content: center;
     align-items: center;
+    position: relative;
+    border-radius: 8px;
+    overflow: hidden;
+    cursor: pointer;
+  }
+  
+  .image-upload-box:hover {
+    border-color: #cdb3b2;
   }
   
   .plus-symbol {
