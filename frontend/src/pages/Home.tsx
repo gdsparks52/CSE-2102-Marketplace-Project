@@ -1,8 +1,8 @@
 import React from "react";
-import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./Home.css";
+import { useNavigate } from "react-router-dom";
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
@@ -11,66 +11,78 @@ const Home: React.FC = () => {
     <div className="home-page">
       <Header title="Home" />
 
-      <main className="home-content">
-        <h3 className="recommended-title">Recommended</h3>
-        <h4 className="purchase-title">Your Last Purchase</h4>
-        <h4 className="notifications-title">Notifications</h4>
+      <main className="home-body">
 
-        <div className="recommended-box"></div>
+        {/* TOP SECTION */}
+        <div className="home-recommended-section">
+          <p className="recommended-label">Recommended Listings For You:</p>
+          <div className="recommended-grey-box"></div>
+        </div>
 
-        <div className="purchase-box">
-          <div className="purchase-card">
-            <div className="purchase-image"></div>
-            <div className="purchase-details">
-              <p>
-                <strong>Seller:</strong> Jxlia
-              </p>
-              <p>
-                <strong>Listing:</strong> #23342
-              </p>
-              <p>
-                <strong>Date:</strong> Mon, Sept 28
-              </p>
-              <p>
-                <strong>Status:</strong> Delivered
-              </p>
-              <p className="small-text">
-                Click for more details and to schedule meet-ups for pick up
-                orders.
-              </p>
+        {/* BOTTOM SECTION */}
+        <div className="home-other-section">
+
+          {/* LEFT COLUMN — Last Purchase */}
+          <div className="home-last-purchase">
+            <p className="last-purchase-label">Your Last Purchase:</p>
+
+            <div className="last-purchase-split">
+              <div className="last-purchase-image-box">
+                <p className="last-purchase-image-text">Image</p>
+              </div>
+
+              <div className="last-purchase-details-box">
+                <p className="last-purchase-details-text">Item details go here</p>
+              </div>
             </div>
           </div>
-        </div>
 
-        <div className="notifications-box">
-          <div className="notification-card">
-            <div className="notification-content">
-              <p style={{ fontWeight: "bold" }}>
-                Unread message from Liamprt
-              </p>
-              <p>Hey! I can’t do 45, can you do 35?</p>
+          {/* RIGHT COLUMN — Notifications */}
+          <div className="home-notifications">
+
+            <p className="notifications-label">Notifications:</p>
+
+            <div className="notifications-top-half">
+
+              {/* CLICKABLE PINK BOX */}
+              <div
+                className="notifications-pink-box"
+                onClick={() => navigate("/notifications")}
+                style={{ cursor: "pointer" }}
+              >
+                <p className="notifications-first-line">From: Liamprt</p>
+
+                <p className="notifications-second-line">
+                  Your item has been shipped. Estimated Delivery: 10 Oct 2025
+                </p>
+              </div>
+
             </div>
-            <div className="notification-date">Fri, Oct 1</div>
+
+            <div className="notifications-bottom-half">
+
+              <div
+                className="notifications-bottom-left"
+                onClick={() => navigate("/requestitem")}
+                style={{ cursor: "pointer" }}
+              >
+                <p className="notif-bottom-text">Click here to request an item</p>
+              </div>
+
+              <div
+                className="notifications-bottom-right"
+                onClick={() => navigate("/postitem")}
+                style={{ cursor: "pointer" }}
+              >
+                <p className="notif-bottom-text">Click here to post an item</p>
+              </div>
+
+            </div>
+
           </div>
+
         </div>
 
-        <div className="post-box">
-          <button
-            className="post-button"
-            onClick={() => navigate("/postitem")}
-          >
-            Click here to post an item
-          </button>
-        </div>
-
-        <div className="request-box">
-          <button
-            className="post-button"
-            onClick={() => navigate("/requestitem")}
-          >
-            Click here to request an item
-          </button>
-        </div>
       </main>
 
       <Footer />
