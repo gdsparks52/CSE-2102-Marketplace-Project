@@ -2,23 +2,126 @@
     flex: 1;
     padding: 20px;
     margin-top: 70px;      /* keeps spacing below the header */
-    background-color: white;
+    background-color: #f8f9fa; /* Lighter background */
     box-sizing: border-box;
-  }
-  
-  /* container holding both vertical columns */
-  .store-columns {
+}
+
+/* container holding both vertical columns */
+.store-columns {
     display: flex;
     width: 100%;
+    max-width: 1200px;
+    margin: 0 auto;
     gap: 20px;             /* space between left and right columns */
-    height: 100%;
     box-sizing: border-box;
-  }
-  
-  /* each vertical column */
-  .store-column {
+}
+
+/* each vertical column */
+.store-column {
     flex: 1;               /* 50% width each */
     display: flex;
     flex-direction: column;
-  }
-  
+    gap: 20px;
+}
+
+/* --- Item Card Styles (New) --- */
+.item-card {
+    background-color: white;
+    border-radius: 10px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    display: flex;
+    padding: 15px;
+    transition: transform 0.2s;
+}
+
+.item-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+.item-card-image {
+    width: 100px;
+    height: 100px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-right: 15px;
+    flex-shrink: 0; /* Prevents image from shrinking */
+}
+
+.item-card-content {
+    flex-grow: 1;
+}
+
+.item-card-title {
+    font-size: 1.2rem;
+    color: #007bff;
+    margin: 0 0 5px 0;
+}
+
+.item-card-price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: #28a745;
+    margin: 0 0 10px 0;
+}
+
+.item-card-description {
+    font-size: 0.9rem;
+    color: #6c757d;
+    margin-bottom: 10px;
+}
+
+.item-card-actions {
+    display: flex;
+    gap: 10px;
+    margin-top: 5px;
+}
+
+.add-to-cart-button,
+.buy-now-button {
+    padding: 8px 15px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+    transition: background-color 0.2s;
+}
+
+.add-to-cart-button {
+    background-color: #ffc107; /* Yellowish for cart */
+    color: #343a40;
+}
+
+.add-to-cart-button:hover {
+    background-color: #e0a800;
+}
+
+.buy-now-button {
+    background-color: #007bff; /* Blue for direct purchase */
+    color: white;
+}
+
+.buy-now-button:hover {
+    background-color: #0056b3;
+}
+
+/* Mobile adjustments */
+@media (max-width: 768px) {
+    .store-columns {
+        flex-direction: column;
+    }
+    .item-card {
+        flex-direction: column;
+        align-items: center;
+        text-align: center;
+    }
+    .item-card-image {
+        margin-right: 0;
+        margin-bottom: 15px;
+    }
+    .item-card-actions {
+        justify-content: center;
+    }
+}

@@ -15,6 +15,9 @@ const PostItem: React.FC = () => {
 
   const navigate = useNavigate();
 
+  // NOTE: HARDCODED USER ID FOR TESTING
+  const CURRENT_USER_ID = 1;
+
   /* TAG LOGIC */
   const handleTagKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && tagInput.trim()) {
@@ -56,16 +59,24 @@ const PostItem: React.FC = () => {
     formData.append("price", price);
     formData.append("description", description);
     formData.append("tags", JSON.stringify(tags));
+    // ADDED: Pass the hardcoded owner_id (seller ID) to the backend
+    formData.append("owner_id", CURRENT_USER_ID.toString());
     if (image) formData.append("image", image);
 
     try {
+      // NOTE: Remove the alert() and use custom UI for messages instead
+      // but keeping it here as it was in your original code.
+
       const res = await fetch("http://localhost:5000/items", {
         method: "POST",
         body: formData,
       });
 
       if (!res.ok) {
-        alert("Failed to post item");
+        // Attempt to parse the error message from the backend
+        const errorText = await res.text();
+        console.error("Failed to post item:", errorText);
+        alert(`Failed to post item. Error: ${errorText.substring(0, 50)}...`);
         return;
       }
 
