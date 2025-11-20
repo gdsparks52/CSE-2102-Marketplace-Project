@@ -34,7 +34,7 @@ function App() {
         <Route path="/store" element={<ProtectedRoute><Store /></ProtectedRoute>} />
         <Route path="/notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
         <Route path="/requestitem" element={<ProtectedRoute><RequestItem /></ProtectedRoute>} />
-        <Route path="/mysales" element={<ProtectedRoute><MySales /></ProtectedRoute>} />
+        <Route path="/mylistings" element={<ProtectedRoute><MyListings /></ProtectedRoute>} />
         <Route path="/mypurchases" element={<ProtectedRoute><MyPurchases /></ProtectedRoute>} />
 
         </Routes>

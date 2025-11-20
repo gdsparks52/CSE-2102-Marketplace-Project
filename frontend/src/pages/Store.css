@@ -1,37 +1,40 @@
 .store-body {
     flex: 1;
     padding: 20px;
-    margin-top: 70px;      /* keeps spacing below the header */
-    background-color: #f8f9fa; /* Lighter background */
+    margin-top: 80px;
+    background-color: #f8f9fa;
     box-sizing: border-box;
 }
 
-/* container holding both vertical columns */
 .store-columns {
     display: flex;
+    flex: 1;
     width: 100%;
-    max-width: 1200px;
+    max-width: clamp(800px, 1400px, 1600px);
     margin: 0 auto;
-    gap: 20px;             /* space between left and right columns */
+    gap: 20px;
     box-sizing: border-box;
 }
 
-/* each vertical column */
 .store-column {
-    flex: 1;               /* 50% width each */
+    flex: 1;
     display: flex;
     flex-direction: column;
     gap: 20px;
 }
 
-/* --- Item Card Styles (New) --- */
+/* MAIN CARD LAYOUT */
 .item-card {
     background-color: white;
     border-radius: 10px;
+    border: 1px solid #b5b5b5;
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    overflow: hidden;
+
     display: flex;
+    flex-direction: row;              /* horizontal layout */
+    align-items: center;              /* vertical centering */
     padding: 15px;
+
     transition: transform 0.2s;
 }
 
@@ -41,16 +44,21 @@
 }
 
 .item-card-image {
-    width: 100px;
-    height: 100px;
+    width: 130px;
+    height: 130px;
     object-fit: cover;
     border-radius: 8px;
-    margin-right: 15px;
-    flex-shrink: 0; /* Prevents image from shrinking */
+    margin-right: 20px;
+    flex-shrink: 0;
+    margin-top: 5px;
+    margin-left: 5px;
 }
 
+/* MIDDLE CONTENT */
 .item-card-content {
     flex-grow: 1;
+    display: flex;
+    flex-direction: column;
 }
 
 .item-card-title {
@@ -62,66 +70,78 @@
 .item-card-price {
     font-size: 1.1rem;
     font-weight: 700;
-    color: #28a745;
+    color: rgb(54, 54, 54);
     margin: 0 0 10px 0;
 }
 
 .item-card-description {
     font-size: 0.9rem;
-    color: #6c757d;
+    color: rgb(54, 54, 54);
     margin-bottom: 10px;
 }
 
-.item-card-actions {
+/* RIGHT BUTTON COLUMN */
+.item-card-buttons {
     display: flex;
+    flex-direction: column;      /* vertical stack */
+    justify-content: center;     /* vertical center in card */
+    align-items: flex-end;       /* right align */
     gap: 10px;
-    margin-top: 5px;
+    margin-right: 10px;
 }
 
+/* make both buttons same size */
 .add-to-cart-button,
 .buy-now-button {
-    padding: 8px 15px;
+    width: 110px;               /* set fixed width */
+    height: 30px;               /* set fixed height */
+    display: flex;              /* enable flex centering */
+    justify-content: center;    /* center text horizontally */
+    align-items: center;        /* center text vertically */
+
+    padding: 0;                 /* remove natural padding */
     border: none;
     border-radius: 5px;
     cursor: pointer;
     font-size: 0.9rem;
     font-weight: 600;
-    transition: background-color 0.2s;
 }
 
+/* cart button */
 .add-to-cart-button {
-    background-color: #ffc107; /* Yellowish for cart */
-    color: #343a40;
+    background-color: #ddb8b4;
+    color: rgb(0, 0, 0);
 }
 
 .add-to-cart-button:hover {
-    background-color: #e0a800;
+    background-color: #c4a29f;
 }
 
+/* buy now button */
 .buy-now-button {
-    background-color: #007bff; /* Blue for direct purchase */
-    color: white;
+    background-color: rgba(13, 119, 30, 0.514);
+    color: rgb(0, 0, 0);
 }
 
 .buy-now-button:hover {
-    background-color: #0056b3;
+    background-color: rgba(3, 114, 3, 0.63);
 }
 
-/* Mobile adjustments */
 @media (max-width: 768px) {
     .store-columns {
         flex-direction: column;
     }
+
     .item-card {
         flex-direction: column;
-        align-items: center;
         text-align: center;
+        align-items: center;
     }
-    .item-card-image {
-        margin-right: 0;
-        margin-bottom: 15px;
-    }
-    .item-card-actions {
+
+    .item-card-buttons {
+        flex-direction: row;
         justify-content: center;
+        margin-left: 0;
+        margin-top: 10px;
     }
 }
