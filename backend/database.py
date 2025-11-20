@@ -52,10 +52,6 @@ def initialize_database():
                 "INSERT INTO Users (username, email, password) VALUES (?, ?, ?)",
                 ('admin', 'admin@example.com', 'admin_pass')
             )
-            cursor.execute(
-                "INSERT INTO Items (name, description, price, owner_id) VALUES (?, ?, ?, ?)",
-                ('Sample Item 1', 'This is a sample item.', 19.99, 1)
-            )
 
             conn.commit()
             print("Database initialized successfully.")
@@ -99,6 +95,10 @@ def migrate_database():
         if 'updated_at' not in columns:
             cursor.execute('ALTER TABLE Items ADD COLUMN updated_at DATETIME DEFAULT CURRENT_TIMESTAMP')
             print("Added updated_at column to Items table.")
+        
+        if 'buyer_id' not in columns:
+            cursor.execute('ALTER TABLE Items ADD COLUMN buyer_id INTEGER')
+            print("Added buyer_id column to Items table.")
         
         conn.commit()
         conn.close()
