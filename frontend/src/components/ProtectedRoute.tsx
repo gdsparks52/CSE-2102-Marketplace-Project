@@ -5,7 +5,7 @@ interface ProtectedRouteProps {
   children: React.ReactNode;}
 
 const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
-  const loggedIn = !!localStorage.getItem("user"); //store user object instead of just "true"
+  const loggedIn = !!sessionStorage.getItem("user"); //store user object instead of just "true"
 
   if (!loggedIn) {
     return <Navigate to="/" replace />;}

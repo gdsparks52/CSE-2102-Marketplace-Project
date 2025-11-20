@@ -19,8 +19,8 @@ const handleSubmit = async (e: React.FormEvent) => {
     const data = await res.json();
 
     if (res.ok) {
-      // no popup, just log in
-      localStorage.setItem("user", JSON.stringify({ username: usernameOrEmail }));
+      //no popup, just log in, unlike the create account page.
+      sessionStorage.setItem("user", JSON.stringify({ username: usernameOrEmail }));      navigate("/home"); // or window.location.href = "/home"
       navigate("/home"); // or window.location.href = "/home"
     } else {
       alert(data.error || "Login failed"); // keep error alerts
