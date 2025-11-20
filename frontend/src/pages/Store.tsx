@@ -2,37 +2,47 @@ import React from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Itemcard from "../components/Itemcard";
-import "./Store.css"; // make sure this file exists
+import "./Store.css"; 
 
 const Store: React.FC = () => {
-  // temporary sample data
+  // Mock data for items in the store, now including IDs and numeric price
+  // NOTE: Items 101 and 102 are marked as being owned by Seller ID 2 for realism
   const sampleItemsLeft = [
     {
-      imageUrl: "https://via.placeholder.com/80",
+      id: 101, // Unique ID for store item
+      imageUrl: "https://placehold.co/150x150/007bff/FFFFFF?text=Backpack",
       title: "Blue Backpack",
-      price: "$25",
-      description: "Used once, great condition."
+      price: 25.00,
+      description: "Used once, great condition. Perfect for books.",
+      owner_id: 2,
     },
     {
-      imageUrl: "https://via.placeholder.com/80",
+      id: 102,
+      imageUrl: "https://placehold.co/150x150/28a745/FFFFFF?text=Calculator",
       title: "Graphing Calculator",
-      price: "$60",
-      description: "TI-84 Plus, works perfectly."
+      price: 60.50,
+      description: "TI-84 Plus, works perfectly. Includes cover.",
+      owner_id: 2,
     }
   ];
 
+  // NOTE: Items 103 and 104 are marked as being owned by Seller ID 3
   const sampleItemsRight = [
     {
-      imageUrl: "https://via.placeholder.com/80",
+      id: 103,
+      imageUrl: "https://placehold.co/150x150/ffc107/000000?text=Lamp",
       title: "Desk Lamp",
-      price: "$10",
-      description: "LED lamp, white color."
+      price: 10.00,
+      description: "LED lamp, white color. Adjustable neck.",
+      owner_id: 3,
     },
     {
-      imageUrl: "https://via.placeholder.com/80",
+      id: 104,
+      imageUrl: "https://placehold.co/150x150/6f42c1/FFFFFF?text=Hoodie",
       title: "UConn Hoodie",
-      price: "$15",
-      description: "Size M, lightly worn."
+      price: 15.00,
+      description: "Size M, lightly worn. Go Huskies!",
+      owner_id: 3,
     }
   ];
 
@@ -47,26 +57,30 @@ const Store: React.FC = () => {
 
           {/* LEFT SIDE COLUMN */}
           <div className="store-column">
-            {sampleItemsLeft.map((item, index) => (
+            {sampleItemsLeft.map((item) => (
               <Itemcard
-                key={index}
+                key={item.id}
+                id={item.id}
                 imageUrl={item.imageUrl}
                 title={item.title}
                 price={item.price}
                 description={item.description}
+                owner_id={item.owner_id}
               />
             ))}
           </div>
 
           {/* RIGHT SIDE COLUMN */}
           <div className="store-column">
-            {sampleItemsRight.map((item, index) => (
+            {sampleItemsRight.map((item) => (
               <Itemcard
-                key={index}
+                key={item.id}
+                id={item.id}
                 imageUrl={item.imageUrl}
                 title={item.title}
                 price={item.price}
                 description={item.description}
+                owner_id={item.owner_id}
               />
             ))}
           </div>
