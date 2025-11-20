@@ -138,3 +138,26 @@ def get_all_items():
     finally:
         if conn:
             conn.close()
+
+def add_user(username: str, email: str, password: str):
+    """Insert a new user into the Users table."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "INSERT INTO Users (username, email, password) VALUES (?, ?, ?)",
+        (username, email, password)
+    )
+    conn.commit()
+    conn.close()
+
+def validate_user(username_or_email: str, password: str) -> bool:
+    """Check if a user exists with given username/email and password."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "SELECT * FROM Users WHERE (username=? OR email=?) AND password=?",
+        (username_or_email, username_or_email, password)
+    )
+    user = cursor.fetchone()
+    conn.close()
+    return user is not None

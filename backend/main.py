@@ -116,7 +116,12 @@ def get_users_route():
               {"id": "yas22021", "name": "Yash", "verified": "yes"}
             ]}
     """
-    return jsonify({"users": users.get_all_users()})
+    conn = db.get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT id, username, email FROM Users")
+    users = cursor.fetchall()
+    conn.close()
+    return jsonify([dict(user) for user in users])
 
 
 @app.route('/users/<string:user_id>', methods=['GET'])
@@ -313,6 +318,35 @@ def get_user_purchases_simplified():
     items_db = conn.execute('SELECT * FROM Items WHERE buyer_id = ? AND status = "sold"', (user_id,)).fetchall()
     conn.close()
     return jsonify([dict(row) for row in items_db])
+
+@app.route('/create-account', methods=['POST'])
+def create_account():
+    data = request.get_json()
+    username = data.get("username")
+    email = data.get("email")
+    password = data.get("password")
+
+    if not username or not email or not password:
+        return jsonify({"error": "Missing required fields"}), 400
+
+    try:
+        db.add_user(username, email, password)
+        return jsonify({"message": "Account created successfully"}), 201
+    except Exception:
+        return jsonify({"error": "User already exists"}), 400
+
+
+@app.route('/login', methods=['POST'])
+def login():
+    data = request.get_json()
+    username_or_email = data.get("username_or_email")
+    password = data.get("password")
+
+    if db.validate_user(username_or_email, password):
+        return jsonify({"message": "Login successful"}), 200
+    else:
+        return jsonify({"error": "Invalid credentials"}), 401
+
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
