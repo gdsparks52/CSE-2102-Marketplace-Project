@@ -11,7 +11,7 @@ import Store from "./pages/Store";
 import RequestItem from "./pages/RequestItem";
 import Notifications from "./pages/Notifications";
 import CreateAccount from "./pages/CreateAccount";
-import MySales from "./pages/MySales";
+import MyListings from "./pages/MyListings";
 import MyPurchases from "./pages/MyPurchases";
 import ProtectedRoute from "./components/ProtectedRoute";
 
@@ -36,6 +36,7 @@ function App() {
         <Route path="/requestitem" element={<ProtectedRoute><RequestItem /></ProtectedRoute>} />
         <Route path="/mysales" element={<ProtectedRoute><MySales /></ProtectedRoute>} />
         <Route path="/mypurchases" element={<ProtectedRoute><MyPurchases /></ProtectedRoute>} />
+
         </Routes>
       </Router>
     </CartProvider>
