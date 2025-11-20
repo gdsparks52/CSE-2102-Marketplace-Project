@@ -1,66 +1,25 @@
-import React, { useState } from "react";
-import { useNavigate } from "react-router-dom";
+import React from "react";
 import "./Login.css";
 
-const Login: React.FC = () => {
-  const [usernameOrEmail, setUsernameOrEmail] = useState("");
-  const [password, setPassword] = useState("");
-
-const navigate = useNavigate();
-
-const handleSubmit = async (e: React.FormEvent) => {
-  e.preventDefault();
-  try {
-    const res = await fetch("http://localhost:5000/login", {
-      method: "POST",
-      headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username_or_email: usernameOrEmail, password }),
-    });
-    const data = await res.json();
-
-    if (res.ok) {
-      // no popup, just log in
-      localStorage.setItem("user", JSON.stringify({ username: usernameOrEmail }));
-      navigate("/home"); // or window.location.href = "/home"
-    } else {
-      alert(data.error || "Login failed"); // keep error alerts
-    }
-  } catch {
-    alert("Network error, please try again");
-  }
-};
-
+const Login: React.FC = () => { //Login page component
   return (
     <div>
-      <div className="header"></div>
-      <h1 className="header-title">Marketplace</h1>
+      <div className="header"></div> {/*Header div for styling*/}
+      <h1 className="header-title">Marketplace</h1> {/*Header title*/}
 
       <div className="login-container">
         <div className="login-box">
           <h2>Login</h2>
-          <form onSubmit={handleSubmit}>
-            <input
-              type="text"
-              placeholder="Username or Email"
-              required
-              value={usernameOrEmail}
-              onChange={(e) => setUsernameOrEmail(e.target.value)}
-            />
-            <input
-              type="password"
-              placeholder="Password"
-              required
-              value={password}
-              onChange={(e) => setPassword(e.target.value)}
-            />
-            <button type="submit">Sign In</button>
+          <form>
+            <input type="text" placeholder="Username" required /> {/*Username input field*/}
+            <input type="password" placeholder="Password" required /> {/*Password input field*/}
+            <button type="submit">Sign In</button> {/*Sign In button*/}
           </form>
           <p className="signup-text">
-            New here? <a href="/createaccount">Create an account here!</a>
+            New here? <a href="/createaccount">Create an account here!</a> {/*Signup link*/}
           </p>
         </div>
       </div>
-
       <div className="footer">
         <h2 className="footer-title">CSE 2102 Fall 2025 Team 21</h2>
       </div>

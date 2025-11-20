@@ -1,15 +1,11 @@
 import React from "react";
-import { Navigate } from "react-router-dom";
+import { Navigate, Outlet } from "react-router-dom";
 
-interface ProtectedRouteProps {
-  children: React.ReactNode;}
+const ProtectedRoute: React.FC = () => {
+  const isAuthenticated = !!localStorage.getItem("authToken"); 
+  // Replace with your real auth check (context, Redux, etc.)
 
-const ProtectedRoute: React.FC<ProtectedRouteProps> = ({ children }) => {
-  const loggedIn = !!localStorage.getItem("user"); //store user object instead of just "true"
-
-  if (!loggedIn) {
-    return <Navigate to="/" replace />;}
-
-  return <>{children}</>;};
+  return isAuthenticated ? <Outlet /> : <Navigate to="/" replace />;
+};
 
 export default ProtectedRoute;

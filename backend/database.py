@@ -52,6 +52,10 @@ def initialize_database():
                 "INSERT INTO Users (username, email, password) VALUES (?, ?, ?)",
                 ('admin', 'admin@example.com', 'admin_pass')
             )
+            cursor.execute(
+                "INSERT INTO Items (name, description, price, owner_id) VALUES (?, ?, ?, ?)",
+                ('Sample Item 1', 'This is a sample item.', 19.99, 1)
+            )
 
             conn.commit()
             print("Database initialized successfully.")
@@ -96,10 +100,6 @@ def migrate_database():
             cursor.execute('ALTER TABLE Items ADD COLUMN updated_at DATETIME DEFAULT CURRENT_TIMESTAMP')
             print("Added updated_at column to Items table.")
         
-        if 'buyer_id' not in columns:
-            cursor.execute('ALTER TABLE Items ADD COLUMN buyer_id INTEGER')
-            print("Added buyer_id column to Items table.")
-        
         conn.commit()
         conn.close()
     except sqlite3.Error as e:
@@ -138,26 +138,3 @@ def get_all_items():
     finally:
         if conn:
             conn.close()
-
-def add_user(username: str, email: str, password: str):
-    """Insert a new user into the Users table."""
-    conn = get_db_connection()
-    cursor = conn.cursor()
-    cursor.execute(
-        "INSERT INTO Users (username, email, password) VALUES (?, ?, ?)",
-        (username, email, password)
-    )
-    conn.commit()
-    conn.close()
-
-def validate_user(username_or_email: str, password: str) -> bool:
-    """Check if a user exists with given username/email and password."""
-    conn = get_db_connection()
-    cursor = conn.cursor()
-    cursor.execute(
-        "SELECT * FROM Users WHERE (username=? OR email=?) AND password=?",
-        (username_or_email, username_or_email, password)
-    )
-    user = cursor.fetchone()
-    conn.close()
-    return user is not None
