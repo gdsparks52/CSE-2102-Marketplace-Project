@@ -36,12 +36,15 @@
 
 /* ---------- HOMEPAGE ITEM CARD (ONLY FOR RECOMMENDED SECTION) ---------- */
 .home-recommended-section .homepage-item {
+  width: 690px;
+  height: 150px;
   background-color:white ;
   border-radius: 10px;
   border: 1px solid rgb(54, 54, 54);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 
   display: flex;
+  flex: 1;
   flex-direction: row;
   align-items: center;
   padding: 15px;
@@ -58,7 +61,7 @@
 }
 
 .home-recommended-section .homepage-item-image {
-  width: 240px;
+  width: 130px;
   height: 130px;
   object-fit: cover;
   border-radius: 8px;
