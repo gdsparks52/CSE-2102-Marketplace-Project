@@ -8,17 +8,23 @@ import "./Cart.css";
 
 const Cart: React.FC = () => {
   const navigate = useNavigate();
-  const { cart, removeFromCart, updateQuantity, clearCart, getTotal, getItemCount } = useCart();
+  const { cart, removeFromCart, updateQuantity, clearCart, getTotal, getItemCount, buyItems } = useCart(); // ADDED buyItems
 
-  const handleCheckout = () => {
+  const handleCheckout = async () => {
     if (cart.length === 0) {
-      alert("Your cart is empty!");
+      console.log("Your cart is empty!");
       return;
     }
-    // TODO: Implement checkout logic
-    alert(`Proceeding to checkout for ${getItemCount()} item(s) totaling $${getTotal().toFixed(2)}`);
-    // After checkout, you might want to clear the cart
-    // clearCart();
+
+    const success = await buyItems();
+
+    if (success) {
+      alert("Checkout successful! Items marked as sold.");
+      // Navigate to My Purchases to see the result
+      navigate("/my-purchases");
+    } else {
+      alert("Checkout failed. Please try again.");
+    }
   };
 
   if (cart.length === 0) {
@@ -53,7 +59,8 @@ const Cart: React.FC = () => {
 
         <div className="cart-items">
           {cart.map((item) => (
-            <div key={item.item_id} className="cart-item">
+            // NOTE: Using item.id as key if it's unique across all store items
+            <div key={item.id} className="cart-item"> 
               <div className="cart-item-info">
                 <h3 className="cart-item-name">{item.name}</h3>
                 {item.description && (
@@ -66,7 +73,7 @@ const Cart: React.FC = () => {
                 <div className="quantity-controls">
                   <button
                     className="quantity-button"
-                    onClick={() => updateQuantity(item.item_id, item.quantity - 1)}
+                    onClick={() => updateQuantity(item.id, item.quantity - 1)}
                     aria-label="Decrease quantity"
                   >
                     <Minus size={16} />
@@ -74,7 +81,7 @@ const Cart: React.FC = () => {
                   <span className="quantity-display">{item.quantity}</span>
                   <button
                     className="quantity-button"
-                    onClick={() => updateQuantity(item.item_id, item.quantity + 1)}
+                    onClick={() => updateQuantity(item.id, item.quantity + 1)}
                     aria-label="Increase quantity"
                   >
                     <Plus size={16} />
@@ -87,7 +94,7 @@ const Cart: React.FC = () => {
 
                 <button
                   className="remove-button"
-                  onClick={() => removeFromCart(item.item_id)}
+                  onClick={() => removeFromCart(item.id)}
                   aria-label="Remove item"
                 >
                   <Trash2 size={18} />

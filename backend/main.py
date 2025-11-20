@@ -116,7 +116,12 @@ def get_users_route():
               {"id": "yas22021", "name": "Yash", "verified": "yes"}
             ]}
     """
-    return jsonify({"users": users.get_all_users()})
+    conn = db.get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT id, username, email FROM Users")
+    users = cursor.fetchall()
+    conn.close()
+    return jsonify([dict(user) for user in users])
 
 
 @app.route('/users/<string:user_id>', methods=['GET'])
@@ -243,6 +248,104 @@ def create_item():
     except Exception as e: # pylint: disable=broad-exception-caught
         print(f"Error inserting item: {e}")
         return jsonify({"error": "Failed to create item"}), 500
+
+@app.route('/MyListings', methods=['POST'])
+def get_user_listings():
+    """Get all items posted for sale by the current user (My Sales)
+    ---
+    tags:
+      - Items
+    summary: Retrieve all items a user has posted for sale (Seller = owner_id)
+    parameters:
+      - in: body
+        name: body
+        schema:
+          type: object
+          required: [user_id]
+          properties:
+            user_id:
+              type: integer
+              description: ID of the user whose sales to retrieve (The Seller ID)
+    responses:
+      200:
+        description: A list of items posted by the user
+      400:
+        description: Missing required fields
+    """
+    data = request.get_json()
+    user_id = data.get('user_id')
+    
+    if not user_id:
+        return jsonify({"error": "Missing required field: user_id"}), 400
+
+    conn = db.get_db_connection()
+    # Fetch all items where the owner_id (Seller) matches the user_id
+    items_db = conn.execute('SELECT * FROM Items WHERE owner_id = ?', (user_id,)).fetchall()
+    conn.close()
+    return jsonify([dict(row) for row in items_db])
+
+@app.route('/MyPurchases', methods=['POST'])
+def get_user_purchases_simplified():
+    """Get all items purchased by the current user (My Purchases)
+    ---
+    tags:
+      - Items
+    summary: Retrieve all items a user has purchased (Buyer = buyer_id)
+    parameters:
+      - in: body
+        name: body
+        schema:
+          type: object
+          required: [user_id]
+          properties:
+            user_id:
+              type: integer
+              description: ID of the user whose purchases to retrieve (The Buyer ID)
+    responses:
+      200:
+        description: A list of items purchased by the user
+      400:
+        description: Missing required fields
+    """
+    data = request.get_json()
+    user_id = data.get('user_id')
+    
+    if not user_id:
+        return jsonify({"error": "Missing required field: user_id"}), 400
+
+    conn = db.get_db_connection()
+    # Fetch all items where the buyer_id matches the user_id and the item is sold
+    items_db = conn.execute('SELECT * FROM Items WHERE buyer_id = ? AND status = "sold"', (user_id,)).fetchall()
+    conn.close()
+    return jsonify([dict(row) for row in items_db])
+
+@app.route('/create-account', methods=['POST'])
+def create_account():
+    data = request.get_json()
+    username = data.get("username")
+    email = data.get("email")
+    password = data.get("password")
+
+    if not username or not email or not password:
+        return jsonify({"error": "Missing required fields"}), 400
+
+    try:
+        db.add_user(username, email, password)
+        return jsonify({"message": "Account created successfully"}), 201
+    except Exception:
+        return jsonify({"error": "User already exists"}), 400
+
+
+@app.route('/login', methods=['POST'])
+def login():
+    data = request.get_json()
+    username_or_email = data.get("username_or_email")
+    password = data.get("password")
+
+    if db.validate_user(username_or_email, password):
+        return jsonify({"message": "Login successful"}), 200
+    else:
+        return jsonify({"error": "Invalid credentials"}), 401
 
 
 if __name__ == '__main__':
