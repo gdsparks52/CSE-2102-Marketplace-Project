@@ -12,6 +12,9 @@ import RequestItem from "./pages/RequestItem";
 import Notifications from "./pages/Notifications";
 import CreateAccount from "./pages/CreateAccount";
 import MySales from "./pages/MySales";
+import MyPurchases from "./pages/MyPurchases";
+// import ProtectedRoute from "./components/ProtectedRoute";
+
 
 //Main App component that sets up routing for the application. All used routes are defined below.
 function App() {
@@ -19,7 +22,15 @@ function App() {
     <CartProvider>
       <Router>
         <Routes>
+
+        {/*Public Routes*/}
         <Route path="/" element={<Login />} />
+        <Route path="/createaccount" element={<CreateAccount />} />
+
+        {/*Protected Routes - need to login*/}
+
+        {/* <Route element={<ProtectedRoute />}> */}
+
         <Route path="/home" element={<Home />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/postitem" element={<PostItem />} />
@@ -27,8 +38,8 @@ function App() {
         <Route path="/store" element={<Store />} />
         <Route path="/notifications" element={<Notifications />} />
         <Route path="/requestitem" element={<RequestItem />} />
-        <Route path="/createaccount" element={<CreateAccount />} />
         <Route path="/mysales" element={<MySales />} />
+        <Route path="/mypurchases" element={<MyPurchases />} />
         </Routes>
       </Router>
     </CartProvider>

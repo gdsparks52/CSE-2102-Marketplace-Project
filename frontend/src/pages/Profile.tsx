@@ -4,9 +4,11 @@ import { ShoppingCart, Tag, ShieldCheck } from "lucide-react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./Profile.css";
+import { useNavigate } from "react-router-dom";
 
 const Profile: React.FC = () => {
   const [profilePic, setProfilePic] = useState<string | null>(null);
+  const navigate = useNavigate();
 
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
@@ -61,17 +63,17 @@ const Profile: React.FC = () => {
             />
           </div>
 
-          {/* Buttons */}
-          <div className="profile-right">
-            <button className="profile-button">
-              <span>My Purchases</span>
-              <ShoppingCart className="icon" />
-            </button>
+      {/* Buttons section */}
+      <div className="profile-right">
+        <button className="profile-button" onClick={() => navigate("/MyPurchases")}> {/*My Purchases Button*/}
+          <span>My Purchases</span>
+          <ShoppingCart className="icon" />
+        </button>
 
-            <button className="profile-button">
-              <span>My Sales</span>
-              <Tag className="icon" />
-            </button>
+        <button className="profile-button" onClick={() => navigate("/MySales")}> {/*My Sales Button*/}
+          <span>My Sales</span>
+          <Tag className="icon" />
+        </button>
 
             <button className="profile-button">
               <span>Enter UConn email to verify account</span>
