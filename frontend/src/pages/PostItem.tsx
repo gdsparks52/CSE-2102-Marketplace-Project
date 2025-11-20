@@ -1,100 +1,78 @@
-import React, { useState, useEffect } from "react";
+import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./PostItem.css";
 
-interface Item {
-  id: number;
-  name: string;
-  description: string;
-  price: number;
-  owner_id?: number;
-  image_path?: string;
-}
-
 const PostItem: React.FC = () => {
   const [name, setName] = useState("");
-  const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
+  const [description, setDescription] = useState("");
+  const [tagInput, setTagInput] = useState("");
+  const [tags, setTags] = useState<string[]>([]);
   const [image, setImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
-  const [, setItems] = useState<Item[]>([]);
-  const [loading, setLoading] = useState(false);
 
   const navigate = useNavigate();
 
-  useEffect(() => {
-    const fetchItems = async () => {
-      try {
-        const res = await fetch("http://localhost:5000/items");
-        const data = await res.json();
-        setItems(data);
-      } catch (err) {
-        console.error("Error fetching items:", err);
-      }
-    };
-    fetchItems();
-  }, []);
+  /* TAG LOGIC */
+  const handleTagKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter" && tagInput.trim()) {
+      e.preventDefault();
 
+      if (tagInput.length > 20) return;
+      if (tags.length >= 5) return;
+
+      if (!tags.includes(tagInput.trim())) {
+        setTags([...tags, tagInput.trim()]);
+      }
+
+      setTagInput("");
+    }
+  };
+
+  const removeTag = (tag: string) => {
+    setTags(tags.filter((t) => t !== tag));
+  };
+
+  /* IMAGE LOGIC */
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
       setImage(file);
-      // Create preview URL
+
       const reader = new FileReader();
-      reader.onloadend = () => {
-        setImagePreview(reader.result as string);
-      };
+      reader.onloadend = () => setImagePreview(reader.result as string);
       reader.readAsDataURL(file);
     }
   };
 
+  /* SUBMIT */
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    setLoading(true);
+
+    const formData = new FormData();
+    formData.append("name", name);
+    formData.append("price", price);
+    formData.append("description", description);
+    formData.append("tags", JSON.stringify(tags));
+    if (image) formData.append("image", image);
 
     try {
-      // Use FormData to handle file upload
-      const formData = new FormData();
-      formData.append("name", name);
-      formData.append("description", description);
-      formData.append("price", parseFloat(price).toString());
-      
-      if (image) {
-        formData.append("image", image);
-      }
-
-      const response = await fetch("http://localhost:5000/items", {
+      const res = await fetch("http://localhost:5000/items", {
         method: "POST",
         body: formData,
       });
 
-      if (!response.ok) {
-        const errorData = await response.json();
-        alert(errorData.error || "Failed to post item");
-        setLoading(false);
+      if (!res.ok) {
+        alert("Failed to post item");
         return;
       }
-      alert("Item posted successfully!");
+
+      alert("Item posted!");
       navigate("/home");
-
-      const res = await fetch("http://localhost:5000/items");
-      const allItems = await res.json();
-      setItems(allItems);
-      
-      // Reset form
-      setName("");
-      setDescription("");
-      setPrice("");
-      setImage(null);
-      setImagePreview(null);
-
     } catch (err) {
-      console.error("Error posting item:", err);
       alert("Server error");
-    }finally{
-      setLoading(false);
     }
   };
 
@@ -102,76 +80,107 @@ const PostItem: React.FC = () => {
     <div className="post-item-page">
       <Header title="Post an Item" />
 
-      <div className="post-item-container">
-        <div className="image-upload-box">
-          {imagePreview ? (
-            <img 
-              src={imagePreview} 
-              alt="Preview" 
-              style={{ 
-                width: "100%", 
-                height: "100%", 
-                objectFit: "cover",
-                borderRadius: "8px"
-              }} 
+      <main className="post-item-content">
+        
+        {/* IMAGE UPLOAD */}
+        <div className="image-upload">
+          <label className="image-placeholder">
+            {imagePreview ? (
+              <img src={imagePreview} alt="Preview" className="image-preview" />
+            ) : (
+              "+"
+            )}
+            <input
+              type="file"
+              accept="image/*"
+              onChange={handleImageChange}
+              style={{ display: "none" }}
             />
-          ) : (
-            <div className="plus-symbol">+</div>
-          )}
-          <input
-            type="file"
-            accept="image/*"
-            onChange={handleImageChange}
-            style={{
-              position: "absolute",
-              top: 0,
-              left: 0,
-              width: "100%",
-              height: "100%",
-              opacity: 0,
-              cursor: "pointer",
-            }}
-            id="image-upload-input"
-          />
+          </label>
         </div>
 
-        <form className="item-form" onSubmit={handleSubmit}>
+        {/* RIGHT SIDE */}
+        <form className="post-form" onSubmit={handleSubmit}>
+
+          {/* NAME + PRICE */}
+          <div className="row-two">
+            <label className="half-field">
+              Name:
+              <input
+                type="text"
+                className="text-input"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Enter item name..."
+              />
+            </label>
+
+            <label className="half-field">
+              Price:
+              <input
+                type="text"
+                className="text-input"
+                value={price}
+                onChange={(e) => setPrice(e.target.value)}
+                placeholder="Enter a price..."
+              />
+            </label>
+          </div>
+
+          {/* DESCRIPTION */}
+          <div className="description-wrapper">
+            <label>
+              Description:
+              <textarea
+                className="text-area"
+                value={description}
+                onChange={(e) => {
+                  if (e.target.value.length <= 500) {
+                    setDescription(e.target.value);
+                  }
+                }}
+                placeholder="Enter item description..."
+              />
+            </label>
+
+            <span className="char-count">{description.length} / 500</span>
+          </div>
+
+          {/* TAG INPUT */}
           <label>
-            Name:
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              required
-            />
+            Tags:
+            <div className="tag-input-wrapper">
+              <input
+                type="text"
+                className="tag-input"
+                value={tagInput}
+                onChange={(e) => {
+                  if (e.target.value.length <= 20) {
+                    setTagInput(e.target.value);
+                  }
+                }}
+                onKeyDown={handleTagKeyDown}
+                placeholder="Type and press Enter..."
+              />
+              <span className="tag-limit-text">(Max tags: 5)</span>
+            </div>
           </label>
 
-          <label>
-            Description:
-            <input
-              type="text"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              required
-            />
-          </label>
+          {/* TAG LIST BOX */}
+          <div className="tag-list-box">
+            {tags.map((tag) => (
+              <span key={tag} className="tag-bubble">
+                {tag}
+                <button onClick={() => removeTag(tag)}>&times;</button>
+              </span>
+            ))}
+          </div>
 
-          <label>
-            Price:
-            <input
-              type="number"
-              step="0.01"
-              value={price}
-              onChange={(e) => setPrice(e.target.value)}
-              required
-            />
-          </label>
+          {/* SUBMIT BUTTON */}
+          <button className="submit-button">Post Item</button>
 
-          <button type="submit" className="submit-button" disabled={loading}>
-            {loading ? "Posting..." : "Post Item"}
-          </button>
         </form>
-      </div>
+      </main>
 
       <Footer />
     </div>
