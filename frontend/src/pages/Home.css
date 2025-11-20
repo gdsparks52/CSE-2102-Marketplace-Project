@@ -186,7 +186,7 @@
 .notifications-bottom-left,
 .notifications-bottom-right {
   flex: 0.5;
-  background-color: #e3e3e3;
+  background-color: rgba(13, 119, 30, 0.514);
   border: 2px solid rgb(149, 149, 149);
   border-radius: 6px;
   display: flex;
