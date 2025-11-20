@@ -63,3 +63,13 @@ Note: you may name the image whatever you would like, we chose "frontend."
 2. Open localhost:5173 in your browser and do one of the following: 1. Press "Click here to post an item" or 2. Go to localhost:5173/postitem.
 4. Enter an item name, description, and price.  Click "Post Item" when done.
 5. Open localhost:5000/items in your browser and verify that the item you added is displayed.
+
+
+Colors for coding: 
+Light pink - #ddb8b4;
+Light pink button hover - #c4a29f;
+Header / Footer pink – #BE9A98;
+Dark grey – rgb(54, 54, 54);
+Light grey – #b5b5b5;
+Button green - rgba(13, 119, 30, 0.514);
+Green button hover - rgba(3, 114, 3, 0.63);
