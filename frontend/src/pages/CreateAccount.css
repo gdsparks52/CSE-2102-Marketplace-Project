@@ -16,6 +16,7 @@
     width: 340px;
     text-align: center;
     transition: box-shadow 0.3s ease, border 0.3s ease;
+    border: 1px solid rgb(149, 149, 149)
 }
 
 .create-box:hover {
@@ -35,7 +36,7 @@
     height: 44px;
     padding: 0 12px;
     margin-bottom: 16px;
-    background-color: #BE9A98;
+    background-color: #b5b5b5;
     color: black;
     border: none;
     border-radius: 6px;
