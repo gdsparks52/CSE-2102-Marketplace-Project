@@ -63,7 +63,9 @@
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
   width: 320px;
   text-align: center;
-  transition: box-shadow 0.3s ease, border 0.3s ease;}
+  transition: box-shadow 0.3s ease, border 0.3s ease;
+  border: 1px solid rgb(149, 149, 149)
+}
 
 .login-box:hover { /*Hover effect for login box*/
   box-shadow: 0 0 12px 2px #BE9A98;
@@ -80,7 +82,7 @@
   height: 44px;
   padding: 0 12px;
   margin-bottom: 16px;
-  background-color: #BE9A98;
+  background-color: #b5b5b5;
   color: black; 
   border: none;
   border-radius: 6px;

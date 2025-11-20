@@ -1,0 +1,24 @@
+.store-body {
+    flex: 1;
+    padding: 20px;
+    margin-top: 70px;      /* keeps spacing below the header */
+    background-color: white;
+    box-sizing: border-box;
+  }
+  
+  /* container holding both vertical columns */
+  .store-columns {
+    display: flex;
+    width: 100%;
+    gap: 20px;             /* space between left and right columns */
+    height: 100%;
+    box-sizing: border-box;
+  }
+  
+  /* each vertical column */
+  .store-column {
+    flex: 1;               /* 50% width each */
+    display: flex;
+    flex-direction: column;
+  }
+  
