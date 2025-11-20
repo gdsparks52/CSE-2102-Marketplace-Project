@@ -52,19 +52,19 @@
 }
 
 .empty-cart-icon {
-  color: #ccc;
+  color: rgb(149, 149, 149);
   margin-bottom: 20px;
 }
 
 .empty-cart h2 {
   margin: 0 0 10px 0;
-  color: #333;
+  color: rgb(54, 54, 54);;
   font-size: 1.5rem;
 }
 
 .empty-cart p {
   margin: 0 0 30px 0;
-  color: #666;
+  color: rgb(149, 149, 149);
 }
 
 .shop-button {

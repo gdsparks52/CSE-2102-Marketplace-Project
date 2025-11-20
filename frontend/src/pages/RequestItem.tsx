@@ -6,17 +6,20 @@ import Footer from "../components/Footer";
 const RequestItem: React.FC = () => {
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
-  const [price, setPrice] = useState(25);
-  const [pickup, setPickup] = useState(true);
+  const [price, setPrice] = useState("");
   const [tagInput, setTagInput] = useState("");
   const [tags, setTags] = useState<string[]>([]);
 
   const handleTagKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && tagInput.trim()) {
       e.preventDefault();
+
+      if (tagInput.length > 20) return;
+      if (tags.length >= 5) return;
       if (!tags.includes(tagInput.trim())) {
         setTags([...tags, tagInput.trim()]);
       }
+
       setTagInput("");
     }
   };
@@ -30,6 +33,8 @@ const RequestItem: React.FC = () => {
       <Header title="Request an item" />
 
       <main className="request-content">
+        
+        {/* IMAGE UPLOAD */}
         <div className="image-upload">
           <label className="image-placeholder">
             +
@@ -37,59 +42,75 @@ const RequestItem: React.FC = () => {
           </label>
         </div>
 
+        {/* RIGHT SIDE */}
         <div className="form-fields">
-          <label>
-            Name:
-            <input
-              type="text"
-              value={name}
-              onChange={(e) => setName(e.target.value)}
-              placeholder="Enter item name"
-            />
-          </label>
 
-          <label>
-            Description:
-            <input
-              type="text"
-              value={description}
-              onChange={(e) => setDescription(e.target.value)}
-              placeholder="Enter item description"
-            />
-          </label>
+          {/* NAME + PRICE */}
+          <div className="row-two">
+            <label className="half-field">
+              Name:
+              <input
+                type="text"
+                className="text-input"
+                value={name}
+                onChange={(e) => setName(e.target.value)}
+                placeholder="Enter item name..."
+              />
+            </label>
 
-          <label>
-            Price: ${price}
-            <input
-              type="range"
-              min="0"
-              max="100"
-              value={price}
-              onChange={(e) => setPrice(Number(e.target.value))}
-            />
-          </label>
+            <label className="half-field">
+              Price:
+              <input
+                type="text"
+                className="text-input"
+                value={price}
+                onChange={(e) => setPrice(e.target.value)}
+                placeholder="Enter a price..."
+              />
+            </label>
+          </div>
 
-          <label className="pickup-toggle">
-            Pickup:
-            <input
-              type="checkbox"
-              checked={pickup}
-              onChange={() => setPickup(!pickup)}
-            />
-          </label>
+          {/* DESCRIPTION */}
+          <div className="description-wrapper">
+            <label>
+              Description:
+              <textarea
+                className="text-area"
+                value={description}
+                onChange={(e) => {
+                  if (e.target.value.length <= 500) {
+                    setDescription(e.target.value);
+                  }
+                }}
+                placeholder="Enter item description..."
+              />
+            </label>
 
+            <span className="char-count">{description.length} / 500</span>
+          </div>
+
+          {/* TAG INPUT */}
           <label>
             Tags:
-            <input
-              type="text"
-              value={tagInput}
-              onChange={(e) => setTagInput(e.target.value)}
-              onKeyDown={handleTagKeyDown}
-              placeholder="Type and press Enter"
-            />
+            <div className="tag-input-wrapper">
+              <input
+                type="text"
+                className="tag-input"
+                value={tagInput}
+                onChange={(e) => {
+                  if (e.target.value.length <= 20) {
+                    setTagInput(e.target.value);
+                  }
+                }}
+                onKeyDown={handleTagKeyDown}
+                placeholder="Type and press Enter..."
+              />
+              <span className="tag-limit-text">(Max tags: 5)</span>
+            </div>
           </label>
 
-          <div className="tag-list">
+          {/* TAG LIST BOX */}
+          <div className="tag-list-box">
             {tags.map((tag) => (
               <span key={tag} className="tag-bubble">
                 {tag}
@@ -97,6 +118,10 @@ const RequestItem: React.FC = () => {
               </span>
             ))}
           </div>
+
+          {/* REQUEST BUTTON */}
+          <button className="request-button">Request Item</button>
+
         </div>
       </main>
 
