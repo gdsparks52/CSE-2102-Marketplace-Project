@@ -1,11 +1,31 @@
 .profile-container {
   display: flex;
-  align-items: flex-start;
-  justify-content: center;
-  gap: 40px;
-  padding: 200px 40px;
+  flex-direction: column;
+  align-items: center;
+  justify-content: flex-start;
+
   background-color: white;
-  min-height: 100vh;
+
+  /* Fix: fill full page area under header & above footer */
+  min-height: calc(100vh - 120px);
+
+  /* Normal padding */
+  padding: 40px;
+}
+
+
+/* NEW WRAPPER — controls position of icon + buttons */
+.profile-content-wrapper {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  width: 100%;
+
+  /* Move the whole content up/down */
+  margin-top: 110px;      
+
+  /* Space between icon and buttons */
+  gap: 40px;              
 }
 
 /* Left: Profile picture */
@@ -17,11 +37,11 @@
 }
 
 .profile-pic-wrapper {
-  width: 120px;
-  height: 120px;
+  width: 200px;
+  height: 200px;
   border-radius: 50%;
   overflow: hidden;
-  border: 4px solid #9ca3af;
+  border: 4px solid #b5b5b5;
   display: flex;
   justify-content: center;
   align-items: center;
@@ -77,8 +97,8 @@
   display: flex;
   justify-content: space-between;
   align-items: center;
-  background-color: #d9d9d9;
-  color: #4b5563;
+  background-color: #b5b5b5;
+  color: rgb(54, 54, 54);
   border: none;
   border-radius: 8px;
   padding: 16px 24px;
