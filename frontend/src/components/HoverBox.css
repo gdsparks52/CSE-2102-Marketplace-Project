@@ -1,0 +1,216 @@
+:root {
+    /* Overlay dim control */
+    --overlay-opacity: 0.45;
+  
+    /* Box sizing */
+    --box-width: 1000px;
+    --box-height: 488px;
+    --margin-top: 90px;
+  
+    /* Box style */
+    --box-padding: 30px;
+    --box-radius: 20px;
+    --box-shadow-blur: 70px;
+    --box-shadow-alpha: 0.2;
+  
+    /* Close button */
+    --close-top: 15px;
+    --close-right: 15px;
+  
+    /* IMAGE CONTROL */
+    --hover-img-width: 488px;
+    --hover-img-height: 488px;
+    --hover-img-margin-left: 0px;
+    --hover-img-margin-top: 0px;
+  
+    /* TEXT BLOCK CONTROL */
+    --hover-text-margin-left: 30px;
+    --hover-text-margin-top: 5px;
+    --hover-text-width: 380px;
+  
+    /* TEXT LINE spacing */
+    --line-spacing: 6px;
+  
+    /* DESCRIPTION BOX CONTROL */
+    --description-box-width: 360px;
+    --description-box-height: 150px;
+    --description-box-padding: 10px;
+    --description-box-margin-top: 6px;
+    --description-box-border-width: 2px;
+    --description-box-border-radius: 10px;
+  
+    /* BUTTON ROW CONTROL */
+    --hover-buttons-margin-top: 20px;
+    --hover-buttons-gap: 20px;
+    --hover-buttons-justify: flex-start; /* center | flex-start | flex-end */
+}
+  
+/* =============================== */
+/* OVERLAY                         */
+/* =============================== */
+  
+.hover-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, var(--overlay-opacity));
+    backdrop-filter: blur(2px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: var(--margin-top);
+    overflow: hidden;
+    z-index: 3000;
+}
+  
+/* =============================== */
+/* MAIN HOVER BOX                  */
+/* =============================== */
+  
+.hover-box {
+    width: var(--box-width);
+    height: var(--box-height);
+    background: white;
+    border-radius: var(--box-radius);
+    padding: var(--box-padding);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px var(--box-shadow-blur)
+        rgba(0, 0, 0, var(--box-shadow-alpha));
+}
+  
+/* =============================== */
+/* CLOSE BUTTON                    */
+/* =============================== */
+  
+.hover-close-btn {
+    position: absolute;
+    color: black;
+    top: var(--close-top);
+    right: var(--close-right);
+    background: none;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+  
+.hover-close-btn:hover {
+    background: #b5b5b5;
+}
+  
+/* =============================== */
+/* INNER CONTENT LAYOUT            */
+/* =============================== */
+  
+.hover-box-content {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+}
+  
+/* LEFT IMAGE */
+.hover-box-image {
+    width: var(--hover-img-width);
+    height: var(--hover-img-height);
+    object-fit: cover;
+    border-radius: 12px;
+    margin-left: var(--hover-img-margin-left);
+    margin-top: var(--hover-img-margin-top);
+}
+  
+/* RIGHT TEXT BLOCK */
+.hover-box-text {
+    display: flex;
+    flex-direction: column;
+    margin-left: var(--hover-text-margin-left);
+    margin-top: var(--hover-text-margin-top);
+    width: var(--hover-text-width);
+}
+  
+/* Standard text line */
+.hover-line {
+    font-size: 1rem;
+    color: rgb(54, 54, 54);
+    margin-bottom: var(--line-spacing);
+}
+  
+/* Bold labels */
+.hover-line b {
+    font-weight: 700;
+}
+  
+/* SPECIAL: ITEM NAME VALUE — blue + bold */
+.hover-value-blue {
+    color: #007bff;
+    font-weight: 700;
+}
+  
+/* SPECIAL: PRICE VALUE — bold */
+.hover-value-bold {
+    font-weight: 700;
+    color: rgb(31, 141, 21);
+}
+  
+/* =============================== */
+/* DESCRIPTION BOX                 */
+/* =============================== */
+  
+.hover-description-box {
+    width: var(--description-box-width);
+    height: var(--description-box-height);
+  
+    padding: var(--description-box-padding);
+    margin-top: var(--description-box-margin-top);
+  
+    border: var(--description-box-border-width) solid rgb(54, 54, 54);
+    border-radius: var(--description-box-border-radius);
+  
+    color: rgb(54, 54, 54);
+    font-size: 1rem;
+  
+    overflow-y: auto;
+}
+  
+/* =============================== */
+/* BUTTON ROW                      */
+/* =============================== */
+  
+.hover-box-bottom-buttons {
+    display: flex;
+    justify-content: var(--hover-buttons-justify);
+    flex-direction: row;
+    gap: var(--hover-buttons-gap);
+    margin-top: var(--hover-buttons-margin-top);
+}
+  
+.hover-add-btn,
+.hover-buy-btn {
+    width: 150px;
+    height: 40px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+}
+  
+/* Match store button colors */
+.hover-add-btn {
+    background-color: #ddb8b4;
+}
+.hover-add-btn:hover {
+    background-color: #c4a29f;
+}
+  
+.hover-buy-btn {
+    background-color: rgba(13, 119, 30, 0.514);
+}
+.hover-buy-btn:hover {
+    background-color: rgba(3, 114, 3, 0.63);
+}

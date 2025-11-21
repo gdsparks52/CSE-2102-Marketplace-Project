@@ -8,9 +8,7 @@ interface PurchasedItem {
   name: string;
   description: string;
   price: number;
-  status: string;
   image_path: string;
-  buyer_id: number;
 }
 
 const API_BASE_URL = "http://localhost:5000";
@@ -25,30 +23,25 @@ const MyPurchases: React.FC = () => {
     const fetchMyPurchases = async () => {
       try {
         const res = await fetch(`${API_BASE_URL}/MyPurchases`, {
-          method: "POST", // Use POST to send user_id in the body
-          headers: {
-            "Content-Type": "application/json",
-          },
-          // Send the current user's ID to fetch their purchases
-          body: JSON.stringify({ user_id: CURRENT_USER_ID }), 
+          method: "POST",
+          headers: { "Content-Type": "application/json" },
+          body: JSON.stringify({ user_id: CURRENT_USER_ID }),
         });
 
-        if (!res.ok) {
-          throw new Error(`HTTP error! status: ${res.status}`);
-        }
+        if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
 
         const data: PurchasedItem[] = await res.json();
         setPurchases(data);
       } catch (err) {
         console.error("Failed to fetch purchases:", err);
-        setError("Could not load your purchases data. Please ensure the backend is running.");
+        setError("Could not load your purchases. Please try again.");
       } finally {
         setLoading(false);
       }
     };
 
     fetchMyPurchases();
-  }, []); // Empty dependency array means this runs once on mount
+  }, []);
 
   if (loading) {
     return (
@@ -67,7 +60,7 @@ const MyPurchases: React.FC = () => {
       <div className="purchases-page">
         <Header title="My Purchases" />
         <main className="purchases-content">
-          <p className="error-message">Error: {error}</p>
+          <p className="error-message">{error}</p>
         </main>
         <Footer />
       </div>
@@ -88,16 +81,26 @@ const MyPurchases: React.FC = () => {
             {purchases.map((item) => (
               <div key={item.id} className="purchase-item-card">
                 <img
-                  src={`https://placehold.co/100x100/343a40/FFFFFF?text=ID+${item.id}`}
+                  src={
+                    item.image_path
+                      ? `${API_BASE_URL}/uploads/${item.image_path
+                          .split("/")
+                          .pop()}`
+                      : "/placeholder.png"
+                  }
                   alt={item.name}
                   className="purchase-item-image"
                 />
+
                 <div className="purchase-item-details">
                   <h3>{item.name}</h3>
-                  <p className="purchase-item-price">Purchased for: ${item.price.toFixed(2)}</p>
-                  <p className="purchase-item-desc">{item.description || "No description provided."}</p>
-                  <p className="purchase-item-status">
-                    Status: <strong className="status-sold">SOLD</strong>
+
+                  <p className="purchase-item-price">
+                    Purchased for: ${item.price.toFixed(2)}
+                  </p>
+
+                  <p className="purchase-item-desc">
+                    {item.description || "No description provided."}
                   </p>
                 </div>
               </div>
