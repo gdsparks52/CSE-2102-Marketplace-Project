@@ -18,10 +18,15 @@
     font-size: 24px;
     font-weight: 600;
     color: #343a40;
+
+    /* Move title down ~30px */
+    margin-top: 30px;
+
     margin-bottom: 20px;
     border-bottom: 2px solid #e9ecef;
     padding-bottom: 10px;
 }
+
 
 /* --- Purchases List/Card --- */
 .purchases-list {

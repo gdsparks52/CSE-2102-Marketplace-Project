@@ -2,10 +2,21 @@ import React from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./Home.css";
+import HomepageItem from "../components/HomepageItem";
 import { useNavigate } from "react-router-dom";
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
+
+  // SAMPLE ITEM FOR HOMEPAGE
+  const sampleItem = {
+    id: 999,
+    imageUrl: "https://placehold.co/180x180/b5b5b5/363636?text=Recommended",
+    title: "Recommended Item",
+    price: 19.99,
+    description: "This item is shown in the recommended section.",
+    owner_id: 1,
+  };
 
   return (
     <div className="home-page">
@@ -16,7 +27,27 @@ const Home: React.FC = () => {
         {/* TOP SECTION */}
         <div className="home-recommended-section">
           <p className="recommended-label">Recommended Listings For You:</p>
-          <div className="recommended-grey-box"></div>
+
+          {/* TWO CARDS NEXT TO EACH OTHER */}
+          <div style={{ display: "flex", flexDirection: "row", gap: "15px" }}>
+            <HomepageItem
+              id={sampleItem.id}
+              imageUrl={sampleItem.imageUrl}
+              title={sampleItem.title}
+              price={sampleItem.price}
+              description={sampleItem.description}
+              owner_id={sampleItem.owner_id}
+            />
+
+            <HomepageItem
+              id={sampleItem.id + 1}
+              imageUrl={sampleItem.imageUrl}
+              title={sampleItem.title + " 2"}
+              price={sampleItem.price}
+              description={sampleItem.description}
+              owner_id={sampleItem.owner_id}
+            />
+          </div>
         </div>
 
         {/* BOTTOM SECTION */}
@@ -39,12 +70,9 @@ const Home: React.FC = () => {
 
           {/* RIGHT COLUMN — Notifications */}
           <div className="home-notifications">
-
             <p className="notifications-label">Notifications:</p>
 
             <div className="notifications-top-half">
-
-              {/* CLICKABLE PINK BOX */}
               <div
                 className="notifications-pink-box"
                 onClick={() => navigate("/notifications")}
@@ -56,11 +84,9 @@ const Home: React.FC = () => {
                   Your item has been shipped. Estimated Delivery: 10 Oct 2025
                 </p>
               </div>
-
             </div>
 
             <div className="notifications-bottom-half">
-
               <div
                 className="notifications-bottom-left"
                 onClick={() => navigate("/requestitem")}
@@ -76,9 +102,7 @@ const Home: React.FC = () => {
               >
                 <p className="notif-bottom-text">Click here to post an item</p>
               </div>
-
             </div>
-
           </div>
 
         </div>

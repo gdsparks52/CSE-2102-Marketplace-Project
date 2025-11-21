@@ -70,8 +70,8 @@ const Profile: React.FC = () => {
           <ShoppingCart className="icon" />
         </button>
 
-        <button className="profile-button" onClick={() => navigate("/MySales")}> {/*My Sales Button*/}
-          <span>My Sales</span>
+        <button className="profile-button" onClick={() => navigate("/MyListings")}> {/*My Listings Button*/}
+          <span>My Listings</span>
           <Tag className="icon" />
         </button>
 
