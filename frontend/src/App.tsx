@@ -3,15 +3,18 @@ import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./App.css";
 import { CartProvider } from "./context/CartContext";
 import Home from "./pages/Home";
+import Login from "./pages/Login";
 import Profile from "./pages/Profile";
 import PostItem from "./pages/PostItem";
 import Cart from "./pages/Cart";
 import Store from "./pages/Store";
 import RequestItem from "./pages/RequestItem";
 import Notifications from "./pages/Notifications";
+import CreateAccount from "./pages/CreateAccount";
 import MyListings from "./pages/MyListings";
 import MyPurchases from "./pages/MyPurchases";
-
+import ProtectedRoute from "./components/ProtectedRoute";
+import Logout from "./components/Logout";
 
 //Main App component that sets up routing for the application. All used routes are defined below.
 function App() {
@@ -21,18 +24,20 @@ function App() {
         <Routes>
 
         {/*Public Routes*/}
+        <Route path="/" element={<Login />} />
+        <Route path="/createaccount" element={<CreateAccount />} />
+        <Route path="/logout" element={<Logout />} />
 
         {/*Protected Routes - need to login*/}
-
-        <Route path="/home" element={<Home />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/postitem" element={<PostItem />} />
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/store" element={<Store />} />
-        <Route path="/notifications" element={<Notifications />} />
-        <Route path="/requestitem" element={<RequestItem />} />
-        <Route path="/mylistings" element={<MyListings />} />
-        <Route path="/mypurchases" element={<MyPurchases />} />
+        <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+        <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+        <Route path="/postitem" element={<ProtectedRoute><PostItem /></ProtectedRoute>} />
+        <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
+        <Route path="/store" element={<ProtectedRoute><Store /></ProtectedRoute>} />
+        <Route path="/notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
+        <Route path="/requestitem" element={<ProtectedRoute><RequestItem /></ProtectedRoute>} />
+        <Route path="/mylistings" element={<ProtectedRoute><MyListings /></ProtectedRoute>} />
+        <Route path="/mypurchases" element={<ProtectedRoute><MyPurchases /></ProtectedRoute>} />
 
         </Routes>
       </Router>
