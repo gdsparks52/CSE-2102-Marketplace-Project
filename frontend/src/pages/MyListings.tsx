@@ -84,7 +84,7 @@ const MyListings: React.FC = () => {
       <Header title="My Listings" />
 
       <main className="sales-content">
-        <h2>My Postings ({listings.length})</h2>
+        <h2>My Listings ({listings.length})</h2>
 
         {listings.length === 0 ? (
           <p>You haven't posted any items for sale yet.</p>
