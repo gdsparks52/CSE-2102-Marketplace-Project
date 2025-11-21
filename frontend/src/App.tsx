@@ -24,8 +24,6 @@ function App() {
 
         {/*Protected Routes - need to login*/}
 
-        {/* <Route element={<ProtectedRoute />}> */}
-
         <Route path="/home" element={<Home />} />
         <Route path="/profile" element={<Profile />} />
         <Route path="/postitem" element={<PostItem />} />
@@ -33,7 +31,7 @@ function App() {
         <Route path="/store" element={<Store />} />
         <Route path="/notifications" element={<Notifications />} />
         <Route path="/requestitem" element={<RequestItem />} />
-        <Route path="/mysales" element={<MyListings />} />
+        <Route path="/mylistings" element={<MyListings />} />
         <Route path="/mypurchases" element={<MyPurchases />} />
 
         </Routes>
