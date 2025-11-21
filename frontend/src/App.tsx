@@ -23,16 +23,15 @@ function App() {
         {/*Public Routes*/}
 
         {/*Protected Routes - need to login*/}
-
-        <Route path="/home" element={<Home />} />
-        <Route path="/profile" element={<Profile />} />
-        <Route path="/postitem" element={<PostItem />} />
-        <Route path="/cart" element={<Cart />} />
-        <Route path="/store" element={<Store />} />
-        <Route path="/notifications" element={<Notifications />} />
-        <Route path="/requestitem" element={<RequestItem />} />
-        <Route path="/mylistings" element={<MyListings />} />
-        <Route path="/mypurchases" element={<MyPurchases />} />
+        <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+        <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+        <Route path="/postitem" element={<ProtectedRoute><PostItem /></ProtectedRoute>} />
+        <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
+        <Route path="/store" element={<ProtectedRoute><Store /></ProtectedRoute>} />
+        <Route path="/notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
+        <Route path="/requestitem" element={<ProtectedRoute><RequestItem /></ProtectedRoute>} />
+        <Route path="/mylistings" element={<ProtectedRoute><MyListings /></ProtectedRoute>} />
+        <Route path="/mypurchases" element={<ProtectedRoute><MyPurchases /></ProtectedRoute>} />
         
         </Routes>
       </Router>
