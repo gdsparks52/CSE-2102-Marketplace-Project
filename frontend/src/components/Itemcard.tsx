@@ -8,6 +8,7 @@ interface ItemcardProps {
   price: number;
   description: string;
   owner_id: number;
+  onClick?: () => void;
 }
 
 const Itemcard: React.FC<ItemcardProps> = ({
@@ -16,18 +17,21 @@ const Itemcard: React.FC<ItemcardProps> = ({
   title,
   price,
   description,
-  owner_id
+  owner_id,
+  onClick
 }) => {
   const { addToCart, buyItems } = useCart();
 
   const item = { id, name: title, price, description, owner_id, imageUrl };
 
-  const handleAddToCart = () => {
+  const handleAddToCart = (e: React.MouseEvent) => {
+    e.stopPropagation();
     addToCart(item);
     console.log(`Added "${title}" to cart.`);
   };
 
-  const handleBuyNow = async () => {
+  const handleBuyNow = async (e: React.MouseEvent) => {
+    e.stopPropagation();
     addToCart(item, 1);
     const success = await buyItems();
 
@@ -39,20 +43,23 @@ const Itemcard: React.FC<ItemcardProps> = ({
   };
 
   return (
-    <div className="item-card">
-      
-      {/* LEFT IMAGE */}
+    <div
+      className="item-card"
+      onClick={onClick}
+      style={{ cursor: "pointer" }}
+    >
       <img src={imageUrl} alt={title} className="item-card-image" />
 
-      {/* MIDDLE CONTENT */}
       <div className="item-card-content">
         <h3 className="item-card-title">{title}</h3>
         <p className="item-card-price">${price.toFixed(2)}</p>
         <p className="item-card-description">{description}</p>
       </div>
 
-      {/* RIGHT VERTICAL BUTTON COLUMN */}
-      <div className="item-card-buttons">
+      <div
+        className="item-card-buttons"
+        onClick={(e) => e.stopPropagation()}
+      >
         <button className="add-to-cart-button" onClick={handleAddToCart}>
           Add to Cart
         </button>
