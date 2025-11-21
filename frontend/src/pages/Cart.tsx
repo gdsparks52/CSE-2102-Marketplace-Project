@@ -48,7 +48,6 @@ const Cart: React.FC = () => {
       <Header title="Cart" />
 
       <div className="cart-container">
-
         <div className="cart-header">
           <h2>Your Cart ({getItemCount()} {getItemCount() === 1 ? "item" : "items"})</h2>
           <button className="clear-cart-button" onClick={clearCart}>Clear Cart</button>
@@ -87,12 +86,12 @@ const Cart: React.FC = () => {
                   </button>
                 </div>
 
-                {/* PRICE TOTAL */}
+                {/* TOTAL */}
                 <div className="cart-item-total">
                   ${(item.price * item.quantity).toFixed(2)}
                 </div>
 
-                {/* REMOVE BUTTON (SVG FALLBACK FOR 100% VISIBILITY) */}
+                {/* REMOVE BUTTON — white X icon */}
                 <button
                   className="remove-button"
                   onClick={() => removeFromCart(item.id)}
@@ -104,15 +103,12 @@ const Cart: React.FC = () => {
                     viewBox="0 0 24 24"
                     fill="none"
                     stroke="white"
-                    strokeWidth="2.2"
+                    strokeWidth="2.5"
                     strokeLinecap="round"
                     strokeLinejoin="round"
                   >
-                    <polyline points="3 6 5 6 21 6" />
-                    <path d="M19 6l-1 14H6L5 6" />
-                    <path d="M10 11v6" />
-                    <path d="M14 11v6" />
-                    <path d="M9 6V4a1 1 0 0 1 1-1h4a1 1 0 0 1 1 1v2" />
+                    <line x1="18" y1="6" x2="6" y2="18" />
+                    <line x1="6" y1="6" x2="18" y2="18" />
                   </svg>
                 </button>
 
@@ -121,7 +117,7 @@ const Cart: React.FC = () => {
           ))}
         </div>
 
-        {/* SUMMARY SECTION */}
+        {/* SUMMARY */}
         <div className="cart-summary">
           <div className="summary-row">
             <span>Subtotal:</span>
@@ -137,7 +133,6 @@ const Cart: React.FC = () => {
             Proceed to Checkout
           </button>
         </div>
-
       </div>
 
       <Footer />

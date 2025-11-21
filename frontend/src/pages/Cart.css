@@ -184,11 +184,11 @@
   text-align: right;
 }
 
-/* ====== FIXED REMOVE BUTTON (NEW) ====== */
+/* ====== REMOVE BUTTON ====== */
 
 .remove-button {
   background-color: #ff4444;
-  width: 30px;        /* smaller button */
+  width: 30px;
   height: 30px;
   border-radius: 6px;
   border: none;
