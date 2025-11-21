@@ -48,6 +48,7 @@ const Cart: React.FC = () => {
       <Header title="Cart" />
 
       <div className="cart-container">
+
         <div className="cart-header">
           <h2>Your Cart ({getItemCount()} {getItemCount() === 1 ? "item" : "items"})</h2>
           <button className="clear-cart-button" onClick={clearCart}>Clear Cart</button>
@@ -86,38 +87,23 @@ const Cart: React.FC = () => {
                   </button>
                 </div>
 
-                {/* TOTAL */}
+                {/* PRICE TOTAL */}
                 <div className="cart-item-total">
                   ${(item.price * item.quantity).toFixed(2)}
                 </div>
 
-                {/* REMOVE BUTTON — white X icon */}
+                {/* UPDATED REMOVE BUTTON */}
                 <button
                   className="remove-button"
                   onClick={() => removeFromCart(item.id)}
-                >
-                  <svg
-                    xmlns="http://www.w3.org/2000/svg"
-                    width="16"
-                    height="16"
-                    viewBox="0 0 24 24"
-                    fill="none"
-                    stroke="white"
-                    strokeWidth="2.5"
-                    strokeLinecap="round"
-                    strokeLinejoin="round"
-                  >
-                    <line x1="18" y1="6" x2="6" y2="18" />
-                    <line x1="6" y1="6" x2="18" y2="18" />
-                  </svg>
-                </button>
+                ></button>
 
               </div>
             </div>
           ))}
         </div>
 
-        {/* SUMMARY */}
+        {/* SUMMARY SECTION */}
         <div className="cart-summary">
           <div className="summary-row">
             <span>Subtotal:</span>
@@ -133,6 +119,7 @@ const Cart: React.FC = () => {
             Proceed to Checkout
           </button>
         </div>
+
       </div>
 
       <Footer />
