@@ -48,19 +48,37 @@ const Store: React.FC = () => {
     },
   ];
 
+  // -----------------------------------------------------
+  // FIXED VERSION — ensures name field exists
+  // -----------------------------------------------------
+  const formatItem = (item: any) => ({
+    id: item.id,
+    name: item.title,           // IMPORTANT FIX
+    price: item.price,
+    description: item.description,
+    owner_id: item.owner_id,
+    imageUrl: item.imageUrl,
+  });
+
   const handleAddToCart = () => {
     if (!selectedItem) return;
-    addToCart(selectedItem);
-    console.log(`Added "${selectedItem.title}" to cart.`);
+
+    const formattedItem = formatItem(selectedItem);
+    addToCart(formattedItem);
+
+    console.log(`Added "${formattedItem.name}" to cart.`);
   };
 
   const handleBuyNow = async () => {
     if (!selectedItem) return;
-    addToCart(selectedItem, 1);
+
+    const formattedItem = formatItem(selectedItem);
+    addToCart(formattedItem, 1);
+
     const success = await buyItems();
 
     if (success) {
-      alert(`Successfully bought ${selectedItem.title}! Check My Purchases page.`);
+      alert(`Successfully bought ${formattedItem.name}! Check My Purchases page.`);
     } else {
       alert(`Failed to complete purchase.`);
     }
@@ -97,7 +115,6 @@ const Store: React.FC = () => {
       <HoverBox isOpen={!!selectedItem} onClose={() => setSelectedItem(null)}>
         {selectedItem && (
           <div className="hover-box-content">
-
             <img
               src={selectedItem.imageUrl}
               alt={selectedItem.title}
@@ -105,7 +122,6 @@ const Store: React.FC = () => {
             />
 
             <div className="hover-box-text">
-
               <p className="hover-line">
                 <b>Item:</b>{" "}
                 <span className="hover-value-blue">{selectedItem.title}</span>
