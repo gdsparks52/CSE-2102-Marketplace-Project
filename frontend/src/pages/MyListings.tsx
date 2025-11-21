@@ -21,37 +21,44 @@ const MyListings: React.FC = () => { // <-- COMPONENT NAME CHANGE
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // NOTE: REPLACE THIS PLACEHOLDER WITH THE ACTUAL LOGGED-IN USER'S ID
-  const CURRENT_USER_ID = 1; 
+  // Get the logged-in user from sessionStorage
+const storedUser = sessionStorage.getItem("user");
+const currentUser = storedUser ? JSON.parse(storedUser) : null;
+const CURRENT_USER_ID = currentUser?.id;
 
-  useEffect(() => {
-    const fetchMyListings = async () => { // <-- FUNCTION NAME CHANGE
-      try {
-        const res = await fetch(`${API_BASE_URL}/MyListings`, { // <-- ROUTE URL CHANGE
-          method: "POST", 
-          headers: {
-            "Content-Type": "application/json",
-          },
-          // Send the current user's ID to fetch their postings
-          body: JSON.stringify({ user_id: CURRENT_USER_ID }), 
-        });
 
-        if (!res.ok) {
-          throw new Error(`HTTP error! status: ${res.status}`);
-        }
+useEffect(() => {
+  const fetchMyListings = async () => {
+    if (!CURRENT_USER_ID) {
+      setError("No user logged in.");
+      setLoading(false);
+      return;
+    }
 
-        const data: Item[] = await res.json();
-        setListings(data); // <-- STATE UPDATE
-      } catch (err) {
-        console.error("Failed to fetch listings:", err);
-        setError("Could not load your item listings. Please try again.");
-      } finally {
-        setLoading(false);
+    try {
+      const res = await fetch(`${API_BASE_URL}/MyListings`, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: CURRENT_USER_ID }),
+      });
+
+      if (!res.ok) {
+        throw new Error(`HTTP error! status: ${res.status}`);
       }
-    };
 
-    fetchMyListings();
-  }, []);
+      const data: Item[] = await res.json();
+      setListings(data);
+    } catch (err) {
+      console.error("Failed to fetch listings:", err);
+      setError("Could not load your item listings. Please try again.");
+    } finally {
+      setLoading(false);
+    }
+  };
+
+  fetchMyListings();
+}, [CURRENT_USER_ID]);
+
 
   // --- RENDERING LOGIC ---
 

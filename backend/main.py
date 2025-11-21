@@ -342,8 +342,15 @@ def login():
     username_or_email = data.get("username_or_email")
     password = data.get("password")
 
-    if db.validate_user(username_or_email, password):
-        return jsonify({"message": "Login successful"}), 200
+    # validate_user should return the user record or None
+    user = db.validate_user(username_or_email, password)
+
+    if user:
+        return jsonify({
+            "message": "Login successful",
+            "user_id": user["id"],
+            "username": user["username"]
+        }), 200
     else:
         return jsonify({"error": "Invalid credentials"}), 401
 

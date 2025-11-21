@@ -14,6 +14,7 @@ import CreateAccount from "./pages/CreateAccount";
 import MyListings from "./pages/MyListings";
 import MyPurchases from "./pages/MyPurchases";
 import ProtectedRoute from "./components/ProtectedRoute";
+import Logout from "./components/Logout";
 
 //Main App component that sets up routing for the application. All used routes are defined below.
 function App() {
@@ -25,6 +26,7 @@ function App() {
         {/*Public Routes*/}
         <Route path="/" element={<Login />} />
         <Route path="/createaccount" element={<CreateAccount />} />
+        <Route path="/logout" element={<Logout />} />
 
         {/*Protected Routes - need to login*/}
         <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />

@@ -160,4 +160,7 @@ def validate_user(username_or_email: str, password: str) -> bool:
     )
     user = cursor.fetchone()
     conn.close()
-    return user is not None
+    
+    if user:
+        return dict(user)  # return the row as a dict with id, username, etc.
+    return None
