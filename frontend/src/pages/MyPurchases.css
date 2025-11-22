@@ -144,3 +144,7 @@
     word-break: break-word;
     max-width: 100%;
 }
+
+.purchases-content p {
+    color: black;
+}

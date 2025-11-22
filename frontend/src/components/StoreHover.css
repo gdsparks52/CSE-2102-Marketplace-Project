@@ -42,7 +42,7 @@
     /* BUTTON ROW CONTROL */
     --hover-buttons-margin-top: 20px;
     --hover-buttons-gap: 20px;
-    --hover-buttons-justify: flex-start; /* center | flex-start | flex-end */
+    --hover-buttons-justify: flex-start;
 }
   
 /* =============================== */

@@ -2,7 +2,7 @@ import React, { useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Itemcard from "../components/Itemcard";
-import HoverBox from "../components/HoverBox";
+import StoreHover from "../components/StoreHover";
 import { useCart } from "../context/CartContext";
 import "./Store.css";
 
@@ -48,12 +48,9 @@ const Store: React.FC = () => {
     },
   ];
 
-  // -----------------------------------------------------
-  // FIXED VERSION — ensures name field exists
-  // -----------------------------------------------------
   const formatItem = (item: any) => ({
     id: item.id,
-    name: item.title,           // IMPORTANT FIX
+    name: item.title,
     price: item.price,
     description: item.description,
     owner_id: item.owner_id,
@@ -112,7 +109,7 @@ const Store: React.FC = () => {
         </div>
       </div>
 
-      <HoverBox isOpen={!!selectedItem} onClose={() => setSelectedItem(null)}>
+      <StoreHover isOpen={!!selectedItem} onClose={() => setSelectedItem(null)}>
         {selectedItem && (
           <div className="hover-box-content">
             <img
@@ -162,7 +159,7 @@ const Store: React.FC = () => {
             </div>
           </div>
         )}
-      </HoverBox>
+      </StoreHover>
 
       <Footer />
     </div>
