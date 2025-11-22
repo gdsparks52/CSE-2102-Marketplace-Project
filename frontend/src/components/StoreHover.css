@@ -44,11 +44,25 @@
     --hover-buttons-gap: 20px;
     --hover-buttons-justify: flex-start;
 }
-  
-/* =============================== */
-/* OVERLAY                         */
-/* =============================== */
-  
+
+/* ======================================= */
+/* FADE ANIMATIONS (NO SCALE)              */
+/* ======================================= */
+
+@keyframes fadeInOverlay {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInBox {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* ======================================= */
+/* OVERLAY                                 */
+/* ======================================= */
+
 .hover-overlay {
     position: fixed;
     inset: 0;
@@ -62,12 +76,15 @@
     padding-top: var(--margin-top);
     overflow: hidden;
     z-index: 3000;
+
+    /* Smooth fade-in */
+    animation: fadeInOverlay 0.22s ease-out forwards;
 }
-  
-/* =============================== */
-/* MAIN HOVER BOX                  */
-/* =============================== */
-  
+
+/* ======================================= */
+/* MAIN HOVER BOX                          */
+/* ======================================= */
+
 .hover-box {
     width: var(--box-width);
     height: var(--box-height);
@@ -79,12 +96,15 @@
     flex-direction: column;
     box-shadow: 0 6px var(--box-shadow-blur)
         rgba(0, 0, 0, var(--box-shadow-alpha));
+
+    /* Smooth fade-in (no transform) */
+    animation: fadeInBox 0.28s ease-out forwards;
 }
-  
-/* =============================== */
-/* CLOSE BUTTON                    */
-/* =============================== */
-  
+
+/* ======================================= */
+/* CLOSE BUTTON                             */
+/* ======================================= */
+
 .hover-close-btn {
     position: absolute;
     color: black;
@@ -103,17 +123,17 @@
 .hover-close-btn:hover {
     background: #b5b5b5;
 }
-  
-/* =============================== */
-/* INNER CONTENT LAYOUT            */
-/* =============================== */
-  
+
+/* ======================================= */
+/* INNER CONTENT LAYOUT                    */
+/* ======================================= */
+
 .hover-box-content {
     display: flex;
     flex-direction: row;
     flex: 1;
 }
-  
+
 /* LEFT IMAGE */
 .hover-box-image {
     width: var(--hover-img-width);
@@ -123,7 +143,7 @@
     margin-left: var(--hover-img-margin-left);
     margin-top: var(--hover-img-margin-top);
 }
-  
+
 /* RIGHT TEXT BLOCK */
 .hover-box-text {
     display: flex;
@@ -132,35 +152,35 @@
     margin-top: var(--hover-text-margin-top);
     width: var(--hover-text-width);
 }
-  
+
 /* Standard text line */
 .hover-line {
     font-size: 1rem;
     color: rgb(54, 54, 54);
     margin-bottom: var(--line-spacing);
 }
-  
+
 /* Bold labels */
 .hover-line b {
     font-weight: 700;
 }
-  
+
 /* SPECIAL: ITEM NAME VALUE — blue + bold */
 .hover-value-blue {
     color: #007bff;
     font-weight: 700;
 }
-  
+
 /* SPECIAL: PRICE VALUE — bold */
 .hover-value-bold {
     font-weight: 700;
     color: rgb(31, 141, 21);
 }
-  
-/* =============================== */
-/* DESCRIPTION BOX                 */
-/* =============================== */
-  
+
+/* ======================================= */
+/* DESCRIPTION BOX                         */
+/* ======================================= */
+
 .hover-description-box {
     width: var(--description-box-width);
     height: var(--description-box-height);
@@ -176,11 +196,11 @@
   
     overflow-y: auto;
 }
-  
-/* =============================== */
-/* BUTTON ROW                      */
-/* =============================== */
-  
+
+/* ======================================= */
+/* BUTTON ROW                              */
+/* ======================================= */
+
 .hover-box-bottom-buttons {
     display: flex;
     justify-content: var(--hover-buttons-justify);
