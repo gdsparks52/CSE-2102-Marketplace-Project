@@ -1,14 +1,65 @@
-.create-container {
-  display: flex;
-  justify-content: center;
-  align-items: center;
-  min-height: calc(100vh - 120px);
-  margin-top: 60px;
-  margin-bottom: 60px;
-  box-sizing: border-box;
-}
-
-.create-box {
+/* HEADER */
+.header {
+    background-color: #BE9A98;
+    height: 60px;
+    width: 100%;
+    position: fixed;
+    top: 0;
+    left: 0;
+    z-index: 1000;
+  }
+  
+  .header-title {
+    position: fixed;
+    top: 15px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 1.5rem;
+    font-weight: bold;
+    margin: 0;
+    text-align: center;
+    color: black;
+    pointer-events: none;
+    z-index: 2000;
+  }
+  
+  /* FOOTER */
+  .footer {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    width: 100%;
+    height: 60px;
+    background-color: #BE9A98;
+    box-shadow: 0 -1px 5px rgba(0, 0, 0, 0.1);
+    z-index: 1000;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .footer-title {
+    font-size: 12px;
+    font-weight: bold;
+    margin: 0;
+    text-align: center;
+    color: black;
+    pointer-events: none;
+  }
+  
+  /* MAIN CONTAINER */
+  .create-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: calc(100vh - 120px);
+    padding-top: 60px;
+    padding-bottom: 60px;
+    box-sizing: border-box;
+  }
+  
+  /* BOX */
+  .create-box {
     background: #fff;
     padding: 40px;
     border-radius: 12px;
@@ -16,22 +67,23 @@
     width: 340px;
     text-align: center;
     transition: box-shadow 0.3s ease, border 0.3s ease;
-    border: 1px solid rgb(149, 149, 149)
-}
-
-.create-box:hover {
+    border: 1px solid rgb(149, 149, 149);
+  }
+  
+  .create-box:hover {
     box-shadow: 0 0 12px 2px #BE9A98;
     border: 1px solid #BE9A98;
-}
-
-.create-box h2 {
+  }
+  
+  .create-box h2 {
     font-size: 2rem;
     font-weight: 600;
     margin-bottom: 24px;
     color: #333;
-}
-
-.create-box input {
+  }
+  
+  /* INPUTS */
+  .create-box input {
     width: 100%;
     height: 44px;
     padding: 0 12px;
@@ -45,18 +97,29 @@
     line-height: normal;
     appearance: none;
     -webkit-appearance: none;
-}
-
-.create-box input::placeholder {
+  }
+  
+  .create-box input::placeholder {
     color: rgba(0, 0, 0, 0.6);
-}
-
-.create-box input:focus {
+  }
+  
+  .create-box input:focus {
     outline: none;
     box-shadow: 0 0 0 2px rgba(190, 154, 152, 0.4);
-}
-
-.create-box button {
+  }
+  
+  /* AUTOFILL FIX */
+  .create-box input:-webkit-autofill,
+  .create-box input:-webkit-autofill:hover,
+  .create-box input:-webkit-autofill:focus {
+    background-color: #b5b5b5 !important;
+    -webkit-box-shadow: 0 0 0 30px #b5b5b5 inset !important;
+    box-shadow: 0 0 0 30px #b5b5b5 inset !important;
+    color: black !important;
+  }
+  
+  /* BUTTON */
+  .create-box button {
     width: 100%;
     padding: 12px;
     margin-top: 15px;
@@ -68,24 +131,26 @@
     font-size: 15px;
     cursor: pointer;
     transition: background-color 0.3s ease;
-}
-
-.create-box button:hover {
+  }
+  
+  .create-box button:hover {
     background-color: #a87f7d;
-}
-
-.create-box .signup-text {
+  }
+  
+  /* SIGNUP TEXT */
+  .create-box .signup-text {
     margin-top: 20px;
     font-size: 13px;
     color: #555;
-}
-
-.create-box .signup-text a {
+  }
+  
+  .create-box .signup-text a {
     color: #BE9A98;
     font-weight: bold;
     text-decoration: none;
-}
-
-.create-box .signup-text a:hover {
+  }
+  
+  .create-box .signup-text a:hover {
     text-decoration: underline;
-}
+  }
+  
