@@ -11,7 +11,7 @@ const Login: React.FC = () => {
 
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
-    console.log("Attempting login..."); // DEBUG LOG
+    console.log("Attempting login...");
 
     try {
       const res = await fetch("http://localhost:5000/login", {
@@ -19,26 +19,20 @@ const Login: React.FC = () => {
         headers: { "Content-Type": "application/json" },
         body: JSON.stringify({ username_or_email: usernameOrEmail, password }),
       });
-      
+
       const data = await res.json();
-      console.log("Server Response:", res.status, data); // DEBUG LOG
+      console.log("Server Response:", res.status, data);
 
       if (res.ok) {
-        console.log("Login Success! Updating Context...");
-        
-        // 1. Update Auth Context
         login({
           uid: data.uid,
           username: data.username,
-          verified: data.verified
+          verified: data.verified,
         });
 
-        // 2. Force a small delay to ensure State/LocalStorage updates before redirecting
         setTimeout(() => {
-            console.log("Navigating to home...");
-            navigate("/home");
+          navigate("/home");
         }, 100);
-        
       } else {
         alert("Server Error: " + (data.error || "Unknown Error"));
       }
@@ -50,32 +44,45 @@ const Login: React.FC = () => {
 
   return (
     <div className="login-page">
-        {/* Your existing JSX header/footer/css structure */}
-        <div className="login-container">
-            <div className="login-box">
-            <h2>Login</h2>
-            <form onSubmit={handleSubmit}>
-                <input
-                type="text"
-                placeholder="Username or Email"
-                required
-                value={usernameOrEmail}
-                onChange={(e) => setUsernameOrEmail(e.target.value)}
-                />
-                <input
-                type="password"
-                placeholder="Password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                />
-                <button type="submit">Sign In</button>
-            </form>
-            <p className="signup-text">
-                New here? <Link to="/createaccount">Create an account here!</Link>
-            </p>
-            </div>
+      {/* NEW HEADER LOOK BUT SAME STRUCTURE */}
+      <div className="header"></div>
+      <h1 className="header-title">Marketplace</h1>
+
+      {/* SAME HTML STRUCTURE FROM ORIGINAL */}
+      <div className="login-container">
+        <div className="login-box">
+          <h2>Login</h2>
+
+          <form onSubmit={handleSubmit}>
+            <input
+              type="text"
+              placeholder="Username or Email"
+              required
+              value={usernameOrEmail}
+              onChange={(e) => setUsernameOrEmail(e.target.value)}
+            />
+
+            <input
+              type="password"
+              placeholder="Password"
+              required
+              value={password}
+              onChange={(e) => setPassword(e.target.value)}
+            />
+
+            <button type="submit">Sign In</button>
+          </form>
+
+          <p className="signup-text">
+            New here? <Link to="/createaccount">Create an account here!</Link>
+          </p>
         </div>
+      </div>
+
+      {/* NEW FOOTER LOOK BUT SAME STRUCTURE */}
+      <div className="footer">
+        <h2 className="footer-title">CSE 2102 Fall 2025 Team 21</h2>
+      </div>
     </div>
   );
 };

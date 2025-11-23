@@ -125,3 +125,17 @@
   color: #BE9A98;
   text-decoration: underline;}
 
+/* Prevent browser autofill from changing background */
+.login-box input:-webkit-autofill,
+.login-box input:-webkit-autofill:hover,
+.login-box input:-webkit-autofill:focus {
+    background-color: #b5b5b5 !important;
+    -webkit-box-shadow: 0 0 0 30px #b5b5b5 inset !important;
+    box-shadow: 0 0 0 30px #b5b5b5 inset !important;
+    color: black !important;
+}
+
+/* Ensure typed text always stays black */
+.login-box input {
+    color: black !important;
+}
