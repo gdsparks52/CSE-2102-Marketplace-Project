@@ -19,7 +19,7 @@ ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'webp'}
 os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
 
 db.initialize_database()
-CORS(app)
+CORS(app, resources={r"/*": {"origins": "*"}})
 swagger = Swagger(app)
 
 
@@ -117,6 +117,42 @@ def get_item_route(item_id):
         return jsonify({"error": "Item not available"}), 400
 
     # Update item status
+    cursor.execute(
+        'UPDATE Items SET status = "sold", buyer_id = ? WHERE id = ?', 
+        (buyer_id, item_id)
+    )
+    conn.commit()
+    conn.close()
+    return jsonify({"message": "Purchase successful"}), 200
+
+@app.route('/items/<int:item_id>/purchase', methods=['POST', 'OPTIONS'])
+def purchase_item(item_id):
+    """Mark an item as sold."""
+    
+    # Manually handle the OPTIONS preflight request to guarantee a 200 OK
+    if request.method == 'OPTIONS':
+        return jsonify({'message': 'CORS Preflight OK'}), 200
+
+    data = request.get_json()
+    buyer_id = data.get('buyer_id')
+
+    if not buyer_id:
+        return jsonify({"error": "Missing buyer_id"}), 400
+
+    conn = db.get_db_connection()
+    cursor = conn.cursor()
+    
+    # Check if available
+    item = cursor.execute('SELECT status FROM Items WHERE id = ?', (item_id,)).fetchone()
+    if not item:
+        conn.close()
+        return jsonify({"error": "Item not found"}), 404
+        
+    if item['status'] != 'available':
+        conn.close()
+        return jsonify({"error": "Item already sold"}), 400
+
+    # Mark sold
     cursor.execute(
         'UPDATE Items SET status = "sold", buyer_id = ? WHERE id = ?', 
         (buyer_id, item_id)

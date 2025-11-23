@@ -1,9 +1,14 @@
 import React, { useState } from "react";
+import { useNavigate } from "react-router-dom";
 import "./RequestItem.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { useAuth } from "../context/AuthContext";
 
 const RequestItem: React.FC = () => {
+  const { user } = useAuth();
+  const navigate = useNavigate();
+
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
@@ -24,8 +29,29 @@ const RequestItem: React.FC = () => {
     }
   };
 
-  const removeTag = (tag: string) => {
-    setTags(tags.filter((t) => t !== tag));
+  const removeTag = (tag: string) => setTags(tags.filter((t) => t !== tag));
+  const handleRequest = async () => {
+    if (!user) return alert("Please log in to request items.");
+    const formData = new FormData();
+    // Mark it as a request in the title
+    formData.append("name", `[REQUEST] ${name}`);
+    formData.append("price", price);
+    formData.append("description", description);
+    formData.append("owner_id", user.uid.toString());
+    try {
+      const res = await fetch("http://localhost:5000/items", {
+        method: "POST",
+        body: formData,
+      });
+      if (res.ok) {
+        alert("Request posted! It will appear in your Listings.");
+        navigate("/mylistings");
+      } else {
+        alert("Failed to post request.");
+      }
+    } catch (error) {
+      console.error(error);
+    }
   };
 
   return (
@@ -120,7 +146,7 @@ const RequestItem: React.FC = () => {
           </div>
 
           {/* REQUEST BUTTON */}
-          <button className="request-button">Request Item</button>
+          <button className="request-button" onClick={handleRequest}>Request Item</button>
 
         </div>
       </main>
