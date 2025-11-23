@@ -16,7 +16,7 @@ const Cart: React.FC = () => {
     const success = await buyItems();
     if (success) {
       alert("Checkout successful! Items marked as sold.");
-      navigate("/my-purchases");
+      navigate("/mypurchases");
     } else {
       alert("Checkout failed. Please try again.");
     }

@@ -6,6 +6,7 @@ import HomepageItem from "../components/HomepageItem";
 import StoreHover from "../components/StoreHover";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
+import { useAuth } from "../context/AuthContext";
 
 interface Item {
   id: number;
@@ -14,13 +15,18 @@ interface Item {
   description: string;
   owner_id: number;
   image_path?: string;
+  status?: string;
 }
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
+  const { user } = useAuth();
+  const { addToCart } = useCart();
 
   // --- RECOMMENDED ITEMS FROM DB ---
   const [recommendedItems, setRecommendedItems] = useState<Item[]>([]);
+  const [lastPurchase, setLastPurchase] = useState<Item | null>(null);
+  const [selectedItem, setSelectedItem] = useState<any | null>(null);
 
   useEffect(() => {
     fetch("http://localhost:5000/items")
@@ -32,9 +38,24 @@ const Home: React.FC = () => {
   }, []);
 
   // --- STORE HOVER LOGIC (FROM Store.tsx) ---
-  const [selectedItem, setSelectedItem] = useState<any | null>(null);
-
-  const { addToCart, buyItems } = useCart();
+  useEffect(() => {
+    if (user) {
+      fetch("http://localhost:5000/MyPurchases", {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify({ user_id: user.uid }),
+      })
+      .then((res) => res.json())
+      .then((data: Item[]) => {
+        if (data.length > 0) {
+          // Sort by ID descending to get the newest
+          const sorted = data.sort((a, b) => b.id - a.id);
+          setLastPurchase(sorted[0]);
+        }
+      })
+      .catch((err) => console.error("Error fetching purchases:", err));
+    }
+  }, [user]);
 
   const formatItem = (item: any) => ({
     id: item.id,
@@ -42,32 +63,29 @@ const Home: React.FC = () => {
     price: item.price,
     description: item.description,
     owner_id: item.owner_id,
-    imageUrl:
-      item.image_path
+    imageUrl: item.image_path
         ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
         : item.imageUrl,
   });
 
-  const handleAddToCart = () => {
+  const handleAddToCart = async () => {
     if (!selectedItem) return;
 
     const formatted = formatItem(selectedItem);
-    addToCart(formatted);
+    const success = await addToCart(formatted);
+    if (success) {
     alert(`Added "${formatted.name}" to cart.`);
+    }
   };
 
   const handleBuyNow = async () => {
     if (!selectedItem) return;
 
     const formatted = formatItem(selectedItem);
-    addToCart(formatted);
-
-    const success = await buyItems();
+    const success = await addToCart(formatted);
 
     if (success) {
-      alert(`Bought "${formatted.name}" successfully.`);
-    } else {
-      alert("Purchase failed.");
+      navigate('/cart');
     }
   };
 
@@ -121,20 +139,42 @@ const Home: React.FC = () => {
 
         {/* BOTTOM SECTION */}
         <div className="home-other-section">
+          
+          {/* --- UPDATED: DYNAMIC LAST PURCHASE SECTION --- */}
           <div className="home-last-purchase">
             <p className="last-purchase-label">Your Last Purchase:</p>
 
-            <div className="last-purchase-split">
-              <div className="last-purchase-image-box">
-                <p className="last-purchase-image-text">Image</p>
-              </div>
+            {lastPurchase ? (
+              <div 
+                className="last-purchase-split" 
+                onClick={() => setSelectedItem({
+                    ...lastPurchase,
+                    title: lastPurchase.name,
+                    imageUrl: lastPurchase.image_path ? `http://localhost:5000/uploads/${lastPurchase.image_path.split("/").pop()}` : undefined
+                })}
+                style={{ cursor: "pointer" }}
+              >
+                <div className="last-purchase-image-box">
+                  <img 
+                    src={lastPurchase.image_path ? `http://localhost:5000/uploads/${lastPurchase.image_path.split("/").pop()}` : "https://placehold.co/100x100?text=Item"} 
+                    alt={lastPurchase.name}
+                    style={{width: "100%", height: "100%", objectFit: "cover"}}
+                  />
+                </div>
 
-              <div className="last-purchase-details-box">
-                <p className="last-purchase-details-text">
-                  Item details go here
-                </p>
+                <div className="last-purchase-details-box">
+                  <p className="last-purchase-details-text">
+                    <strong>{lastPurchase.name}</strong><br/>
+                    ${lastPurchase.price.toFixed(2)}<br/>
+                    <span style={{fontSize: "0.8em", color: "green"}}>
+                        STATUS: {lastPurchase.status?.toUpperCase()}
+                    </span>
+                  </p>
+                </div>
               </div>
-            </div>
+            ) : (
+                <div style={{padding: "20px"}}>No recent purchases.</div>
+            )}
           </div>
 
           {/* NOTIFICATIONS */}
@@ -147,10 +187,10 @@ const Home: React.FC = () => {
                 onClick={() => navigate("/notifications")}
                 style={{ cursor: "pointer" }}
               >
-                <p className="notifications-first-line">From: Liamprt</p>
+                <p className="notifications-first-line">From: System</p>
 
                 <p className="notifications-second-line">
-                  Your item has been shipped. Estimated Delivery: 10 Oct 2025
+                  Welcome back, {user?.username || "Guest"}!
                 </p>
               </div>
             </div>
@@ -162,7 +202,7 @@ const Home: React.FC = () => {
                 style={{ cursor: "pointer" }}
               >
                 <p className="notif-bottom-text">
-                  Click here to request an item
+                  Request an item
                 </p>
               </div>
 
@@ -171,7 +211,7 @@ const Home: React.FC = () => {
                 onClick={() => navigate("/postitem")}
                 style={{ cursor: "pointer" }}
               >
-                <p className="notif-bottom-text">Click here to post an item</p>
+                <p className="notif-bottom-text">Post an item</p>
               </div>
             </div>
           </div>
@@ -183,7 +223,7 @@ const Home: React.FC = () => {
         {selectedItem && (
           <div className="hover-box-content">
             <img
-              src={selectedItem.imageUrl}
+              src={selectedItem.imageUrl || "https://placehold.co/180x180?text=No+Image"}
               alt={selectedItem.title}
               className="hover-box-image"
             />

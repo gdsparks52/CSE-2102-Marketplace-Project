@@ -2,9 +2,13 @@ import React, { useState } from "react";
 import { useNavigate } from "react-router-dom";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
+import { useAuth } from "../context/AuthContext";
 import "./PostItem.css";
 
 const PostItem: React.FC = () => {
+  const { user } = useAuth(); // Get current user
+  const navigate = useNavigate();
+
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
@@ -12,11 +16,6 @@ const PostItem: React.FC = () => {
   const [tags, setTags] = useState<string[]>([]);
   const [image, setImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
-
-  const navigate = useNavigate();
-
-  // NOTE: HARDCODED USER ID FOR TESTING
-  const CURRENT_USER_ID = 1;
 
   /* TAG LOGIC */
   const handleTagKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
@@ -54,13 +53,18 @@ const PostItem: React.FC = () => {
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
+    if (!user) {
+      alert("You must be logged in to post an item.");
+      return;
+    }
+
     const formData = new FormData();
     formData.append("name", name);
     formData.append("price", price);
     formData.append("description", description);
     formData.append("tags", JSON.stringify(tags));
     // ADDED: Pass the hardcoded owner_id (seller ID) to the backend
-    formData.append("owner_id", CURRENT_USER_ID.toString());
+    formData.append("owner_id", user.uid.toString());
     if (image) formData.append("image", image);
 
     try {
@@ -80,9 +84,10 @@ const PostItem: React.FC = () => {
         return;
       }
 
-      alert("Item posted!");
-      navigate("/home");
+      alert("Item posted! It will now appear in your Listings and the Store.");
+      navigate("/mylistings");
     } catch (err) {
+      console.error(err);
       alert("Server error");
     }
   };

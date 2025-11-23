@@ -2,6 +2,7 @@ import React, { useState, useEffect } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./MyPurchases.css";
+import { useAuth } from "../context/AuthContext";
 
 interface PurchasedItem {
   id: number;
@@ -9,23 +10,26 @@ interface PurchasedItem {
   description: string;
   price: number;
   image_path: string;
+  status?: string;
 }
 
 const API_BASE_URL = "http://localhost:5000";
-const CURRENT_USER_ID = 1;
 
 const MyPurchases: React.FC = () => {
+  const { user } = useAuth();
+
   const [purchases, setPurchases] = useState<PurchasedItem[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
+  
   useEffect(() => {
+    if (!user) return;
     const fetchMyPurchases = async () => {
       try {
         const res = await fetch(`${API_BASE_URL}/MyPurchases`, {
           method: "POST",
           headers: { "Content-Type": "application/json" },
-          body: JSON.stringify({ user_id: CURRENT_USER_ID }),
+          body: JSON.stringify({ user_id: user.uid }),
         });
 
         if (!res.ok) throw new Error(`HTTP error! status: ${res.status}`);
@@ -41,7 +45,7 @@ const MyPurchases: React.FC = () => {
     };
 
     fetchMyPurchases();
-  }, []);
+  }, [user]);
 
   if (loading) {
     return (
@@ -86,7 +90,7 @@ const MyPurchases: React.FC = () => {
                       ? `${API_BASE_URL}/uploads/${item.image_path
                           .split("/")
                           .pop()}`
-                      : "/placeholder.png"
+                      : "https://placehold.co/100x100?text=No+Image"
                   }
                   alt={item.name}
                   className="purchase-item-image"
