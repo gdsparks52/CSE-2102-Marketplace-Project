@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
 interface HomepageItemProps {
@@ -18,17 +19,24 @@ const HomepageItem: React.FC<HomepageItemProps> = ({
   description,
   owner_id
 }) => {
-  const { addToCart, buyItems } = useCart();
+  const { addToCart } = useCart();
+  const navigate = useNavigate();
 
+  // Construct item to match StoreItem interface
   const item = { id, name: title, price, description, owner_id, imageUrl };
 
-  const handleAddToCart = () => {
-    addToCart(item);
+  const handleAddToCart = async () => {
+    await addToCart(item); // Removed the '1' (quantity) argument
+    alert("Item added to cart!");
   };
 
   const handleBuyNow = async () => {
-    addToCart(item, 1);
-    await buyItems();
+    // 1. Add to cart (awaited to ensure DB update)
+    await addToCart(item); 
+    
+    // 2. Navigate to Cart page to complete checkout
+    // This avoids race conditions where buyItems() runs before the cart state updates
+    navigate('/cart');
   };
 
   return (

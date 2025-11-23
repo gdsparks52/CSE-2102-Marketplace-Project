@@ -22,7 +22,7 @@ const MyListings: React.FC = () => {
   const [error, setError] = useState<string | null>(null);
 
   // Replace with logged-in user's ID once you connect auth
-  const CURRENT_USER_ID = 1;
+  const CURRENT_USER_ID = 100;
 
   useEffect(() => {
     const fetchMyListings = async () => {

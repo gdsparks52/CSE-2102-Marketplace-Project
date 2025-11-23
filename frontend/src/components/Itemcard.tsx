@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
 interface ItemcardProps {
@@ -11,30 +12,25 @@ interface ItemcardProps {
 }
 
 const Itemcard: React.FC<ItemcardProps> = ({ id, imageUrl, title, price, description, owner_id }) => {
-  const { addToCart, buyItems } = useCart();
+  const { addToCart } = useCart();
+  const navigate = useNavigate();
 
   // Create the item object needed for context functions
   const item = { id, name: title, price, description, owner_id, imageUrl };
 
-  const handleAddToCart = () => {
-    addToCart(item);
-    // Use console.log for success feedback instead of alert
+  const handleAddToCart = async () => {
+    await addToCart(item); // Removed the '1' argument
+    // Use console.log for success feedback
     console.log(`Added "${title}" to cart.`);
+    alert(`Added "${title}" to cart.`); // Optional: added alert for better user feedback
   };
 
   const handleBuyNow = async () => {
-    // 1. Add the single item to the cart (if not already there)
-    // We update quantity to 1 for a 'Buy Now' action, assuming single purchase.
-    addToCart(item, 1);
+    // 1. Add the item to the cart (await ensures DB is updated first)
+    await addToCart(item);
     
-    // 2. Perform the checkout transaction for items currently in the cart
-    const success = await buyItems(); 
-    
-    if (success) {
-      alert(`Successfully bought ${title}! Check My Purchases page.`);
-    } else {
-      alert(`Failed to complete purchase for ${title}.`);
-    }
+    // 2. Navigate to Cart page to complete checkout
+    navigate('/cart');
   };
 
   return (

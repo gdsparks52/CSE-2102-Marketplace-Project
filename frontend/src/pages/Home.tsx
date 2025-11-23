@@ -1,58 +1,69 @@
-import React from "react";
+import React, { useEffect, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./Home.css";
 import HomepageItem from "../components/HomepageItem";
 import { useNavigate } from "react-router-dom";
 
+interface Item {
+  id: number;
+  name: string;
+  price: number;
+  description: string;
+  owner_id: number;
+  image_path?: string;
+}
+
 const Home: React.FC = () => {
   const navigate = useNavigate();
+  const [recommendedItems, setRecommendedItems] = useState<Item[]>([]);
 
-  // SAMPLE ITEM FOR HOMEPAGE
-  const sampleItem = {
-    id: 999,
-    imageUrl: "https://placehold.co/180x180/b5b5b5/363636?text=Recommended",
-    title: "Recommended Item",
-    price: 19.99,
-    description: "This item is shown in the recommended section.",
-    owner_id: 1,
-  };
+  // FETCH REAL ITEMS FROM DATABASE
+  useEffect(() => {
+    fetch("http://localhost:5000/items")
+      .then((res) => res.json())
+      .then((data) => {
+        // Take the first 2 available items as recommendations
+        setRecommendedItems(data.slice(0, 2));
+      })
+      .catch((err) => console.error("Error fetching recommended items:", err));
+  }, []);
 
   return (
     <div className="home-page">
       <Header title="Home" />
 
       <main className="home-body">
-
         {/* TOP SECTION */}
         <div className="home-recommended-section">
           <p className="recommended-label">Recommended Listings For You:</p>
 
-          {/* TWO CARDS NEXT TO EACH OTHER */}
-          <div style={{ display: "flex", flexDirection: "row", gap: "15px" }}>
-            <HomepageItem
-              id={sampleItem.id}
-              imageUrl={sampleItem.imageUrl}
-              title={sampleItem.title}
-              price={sampleItem.price}
-              description={sampleItem.description}
-              owner_id={sampleItem.owner_id}
-            />
-
-            <HomepageItem
-              id={sampleItem.id + 1}
-              imageUrl={sampleItem.imageUrl}
-              title={sampleItem.title + " 2"}
-              price={sampleItem.price}
-              description={sampleItem.description}
-              owner_id={sampleItem.owner_id}
-            />
+          <div style={{ display: "flex", flexDirection: "row", gap: "15px", flexWrap: "wrap" }}>
+            {recommendedItems.length > 0 ? (
+              recommendedItems.map((item) => (
+                <HomepageItem
+                  key={item.id}
+                  id={item.id}
+                  // Construct the full image URL from the backend path
+                  imageUrl={
+                    item.image_path
+                      ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
+                      : "https://placehold.co/180x180?text=No+Image"
+                  }
+                  title={item.name}
+                  price={item.price}
+                  description={item.description}
+                  owner_id={item.owner_id}
+                />
+              ))
+            ) : (
+              <p>No items available for recommendation yet.</p>
+            )}
           </div>
         </div>
 
         {/* BOTTOM SECTION */}
         <div className="home-other-section">
-
           {/* LEFT COLUMN — Last Purchase */}
           <div className="home-last-purchase">
             <p className="last-purchase-label">Your Last Purchase:</p>
@@ -104,9 +115,7 @@ const Home: React.FC = () => {
               </div>
             </div>
           </div>
-
         </div>
-
       </main>
 
       <Footer />
