@@ -80,15 +80,8 @@ const Store: React.FC = () => {
       <Header title="Store" />
 
       <div className="store-body">
-        <div
-          style={{
-            display: "flex",
-            flexWrap: "wrap",
-            gap: "20px",
-            justifyContent: "center",
-            padding: "20px",
-          }}
-        >
+        {/* ---- FIXED 2-COLUMN GRID ---- */}
+        <div className="store-grid">
           {items.length > 0 ? (
             items.map((item) => (
               <Itemcard
