@@ -1,9 +1,9 @@
 """manage users"""
 
 USERS = [
-    {"id": "gds22007", "name": "Garrett", "verified": "yes"},
-    {"id": "sag21033", "name": "Samarth", "verified": "no"},
-    {"id": "yas22021", "name": "Yash", "verified": "yes"},
+    {"uid": 999, "name": "Garrett", "verified": 1},
+    {"uid": 998, "name": "Samarth", "verified": 0},
+    {"uid": 997, "name": "Yash", "verified": 0},
 ]
 
 def get_all_users():

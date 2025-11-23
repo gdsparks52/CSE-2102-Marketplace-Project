@@ -1,4 +1,5 @@
 import React from 'react';
+import { useNavigate } from 'react-router-dom';
 import { useCart } from '../context/CartContext';
 
 interface ItemcardProps {
@@ -28,6 +29,7 @@ const Itemcard: React.FC<ItemcardProps> = ({
     e.stopPropagation();
     addToCart(item);
     console.log(`Added "${title}" to cart.`);
+    alert(`Added "${title}" to cart.`); // Optional: added alert for better user feedback
   };
 
   const handleBuyNow = async (e: React.MouseEvent) => {

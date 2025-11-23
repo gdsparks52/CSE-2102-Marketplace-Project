@@ -1,52 +1,39 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Itemcard from "../components/Itemcard";
+import { useAuth } from "../context/AuthContext";
 import StoreHover from "../components/StoreHover";
 import { useCart } from "../context/CartContext";
 import "./Store.css";
 
+// Define the shape of data coming from the Python Backend
+interface StoreItem {
+  id: number;
+  name: string;
+  price: number;
+  description: string;
+  owner_id: number;
+  image_path?: string;
+}
+
 const Store: React.FC = () => {
-  const [selectedItem, setSelectedItem] = useState<any | null>(null);
-  const { addToCart, buyItems } = useCart();
+  const [items, setItems] = useState<StoreItem[]>([]);
+  const { user } = useAuth(); // Get current user to filter items
 
-  const sampleItemsLeft = [
-    {
-      id: 101,
-      imageUrl: "https://placehold.co/180x180/b5b5b5/363636?text=Backpack",
-      title: "Blue Backpack",
-      price: 25.0,
-      description: "Used once, great condition. Perfect for books.",
-      owner_id: 2,
-    },
-    {
-      id: 102,
-      imageUrl: "https://placehold.co/180x180/b5b5b5/363636?text=Calculator",
-      title: "Graphing Calculator",
-      price: 60.5,
-      description: "TI-84 Plus, works perfectly. Includes cover.",
-      owner_id: 2,
-    },
-  ];
+  useEffect(() => {
+    // If logged in, exclude own items. If not, fetch all available.
+    const fetchUrl = user 
+      ? `http://localhost:5000/items?exclude_owner_id=${user.uid}`
+      : "http://localhost:5000/items";
 
-  const sampleItemsRight = [
-    {
-      id: 103,
-      imageUrl: "https://placehold.co/180x180/b5b5b5/363636?text=Lamp",
-      title: "Desk Lamp",
-      price: 10.0,
-      description: "LED lamp, white color. Adjustable neck.",
-      owner_id: 3,
-    },
-    {
-      id: 104,
-      imageUrl: "https://placehold.co/180x180/b5b5b5/363636?text=Hoodie",
-      title: "UConn Hoodie",
-      price: 15.0,
-      description: "Size M, lightly worn. Go Huskies!",
-      owner_id: 3,
-    },
-  ];
+    fetch(fetchUrl)
+      .then((res) => res.json())
+      .then((data) => {
+        setItems(data);
+      })
+      .catch((err) => console.error("Failed to load store items:", err));
+  }, [user]);
 
   const formatItem = (item: any) => ({
     id: item.id,
@@ -86,26 +73,33 @@ const Store: React.FC = () => {
       <Header title="Store" />
 
       <div className="store-body">
-        <div className="store-columns">
-          <div className="store-column">
-            {sampleItemsLeft.map((item) => (
+        {/* We use a single container for the dynamic list. 
+            Ensure .store-body or a new class in Store.css uses 
+            display: flex; flex-wrap: wrap; or display: grid; */}
+        <div style={{ display: "flex", flexWrap: "wrap", gap: "20px", justifyContent: "center", padding: "20px" }}>
+          {items.length > 0 ? (
+            items.map((item) => (
               <Itemcard
                 key={item.id}
-                {...item}
-                onClick={() => setSelectedItem(item)}
-              />
-            ))}
-          </div>
+                id={item.id}
+                // Check if image_path exists, otherwise use placeholder
+                imageUrl={
+                  item.image_path
+                    ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
+                    : "https://placehold.co/180x180/b5b5b5/363636?text=No+Image"
+                }
+                title={item.name} // DB uses 'name', Component expects 'title'
+                price={item.price}
+                description={item.description}
+                owner_id={item.owner_id}
 
-          <div className="store-column">
-            {sampleItemsRight.map((item) => (
-              <Itemcard
-                key={item.id}
-                {...item}
-                onClick={() => setSelectedItem(item)}
               />
-            ))}
-          </div>
+            ))
+          ) : (
+            <p style={{ textAlign: "center", width: "100%", marginTop: "50px" }}>
+              No items available in the store right now.
+            </p>
+          )}
         </div>
       </div>
 

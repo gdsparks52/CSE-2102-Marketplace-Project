@@ -1,15 +1,17 @@
-import { useEffect } from "react";
-import { useNavigate } from "react-router-dom";
+import React, { useEffect } from 'react';
+import { Navigate } from 'react-router-dom';
+import { useAuth } from '../context/AuthContext';
 
 const Logout: React.FC = () => {
-  const navigate = useNavigate();
+  const { logout } = useAuth();
 
   useEffect(() => {
-    sessionStorage.removeItem("user"); // clear login state
-    navigate("/", { replace: true });  // redirect to login
-  }, [navigate]);
+    // 1. Run the logout function (clears Context + LocalStorage)
+    logout();
+  }, [logout]);
 
-  return null;
+  // 2. Redirect user to Login page
+  return <Navigate to="/" replace />;
 };
 
 export default Logout;
