@@ -2,7 +2,8 @@ import React, { useState, useEffect } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./MyListings.css";
-import ListingsHover from "../components/ListingsHover"; // ← ADDED
+import ListingsHover from "../components/ListingsHover";
+import { useAuth } from "../context/AuthContext";
 
 interface Item {
   id: number;
@@ -16,25 +17,24 @@ interface Item {
 const API_BASE_URL = "http://localhost:5000";
 
 const MyListings: React.FC = () => {
+  const { user } = useAuth();
   const [listings, setListings] = useState<Item[]>([]);
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
-
-  // Replace with logged-in user's ID once you connect auth
-  const CURRENT_USER_ID = 100;
 
   // Hover popup state
   const [selectedItem, setSelectedItem] = useState<Item | null>(null);
 
   useEffect(() => {
     const fetchMyListings = async () => {
+      if (!user) return;
       try {
         const res = await fetch(`${API_BASE_URL}/MyListings`, {
           method: "POST",
           headers: {
             "Content-Type": "application/json",
           },
-          body: JSON.stringify({ user_id: CURRENT_USER_ID }),
+          body: JSON.stringify({ user_id: user.uid }),
         });
 
         if (!res.ok) throw new Error(`HTTP error: ${res.status}`);
@@ -50,7 +50,7 @@ const MyListings: React.FC = () => {
     };
 
     fetchMyListings();
-  }, []);
+  }, [user]);
 
   if (loading) {
     return (
@@ -84,7 +84,7 @@ const MyListings: React.FC = () => {
         <h2>My Listings ({listings.length})</h2>
 
         {listings.length === 0 ? (
-          <p>You haven't posted any items for sale yet.</p>
+          <p>You haven't posted any items yet.</p>
         ) : (
           <div className="sales-list">
             {listings.map((item) => (
