@@ -80,7 +80,7 @@ const Store: React.FC = () => {
       <Header title="Store" />
 
       <div className="store-body">
-        {/* ---- FIXED 2-COLUMN GRID ---- */}
+        {/* ---- 2-COLUMN GRID ---- */}
         <div className="store-grid">
           {items.length > 0 ? (
             items.map((item) => (
@@ -100,18 +100,17 @@ const Store: React.FC = () => {
                   setSelectedItem({
                     ...item,
                     title: item.name,
-                    imageUrl:
-                      item.image_path
-                        ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
-                        : "https://placehold.co/180x180/b5b5b5/363636?text=No+Image",
+                    imageUrl: item.image_path
+                      ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
+                      : "https://placehold.co/180x180/b5b5b5/363636?text=No+Image",
                   })
                 }
               />
             ))
           ) : (
-            <p style={{ textAlign: "center", width: "100%", marginTop: "50px" }}>
+            <div className="empty-store-box">
               No items available in the store right now.
-            </p>
+            </div>
           )}
         </div>
       </div>
