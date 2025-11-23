@@ -1,62 +1,74 @@
-import React, { useState } from "react";
+import React, { useEffect, useState } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./Home.css";
 import HomepageItem from "../components/HomepageItem";
 import StoreHover from "../components/StoreHover";
-import { useCart } from "../context/CartContext";
 import { useNavigate } from "react-router-dom";
+import { useCart } from "../context/CartContext";
+
+interface Item {
+  id: number;
+  name: string;
+  price: number;
+  description: string;
+  owner_id: number;
+  image_path?: string;
+}
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
 
+  // --- RECOMMENDED ITEMS FROM DB ---
+  const [recommendedItems, setRecommendedItems] = useState<Item[]>([]);
+
+  useEffect(() => {
+    fetch("http://localhost:5000/items")
+      .then((res) => res.json())
+      .then((data) => {
+        setRecommendedItems(data.slice(0, 2)); // show only first 2 items
+      })
+      .catch((err) => console.error("Error fetching recommended items:", err));
+  }, []);
+
+  // --- STORE HOVER LOGIC (FROM Store.tsx) ---
   const [selectedItem, setSelectedItem] = useState<any | null>(null);
 
-  // Bring in cart functionality EXACTLY like Store.tsx
   const { addToCart, buyItems } = useCart();
 
-  // Format item identically to Store.tsx
   const formatItem = (item: any) => ({
     id: item.id,
-    name: item.title,
+    name: item.name || item.title,
     price: item.price,
     description: item.description,
     owner_id: item.owner_id,
-    imageUrl: item.imageUrl,
+    imageUrl:
+      item.image_path
+        ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
+        : item.imageUrl,
   });
 
   const handleAddToCart = () => {
     if (!selectedItem) return;
 
-    const formattedItem = formatItem(selectedItem);
-    addToCart(formattedItem);
-
-    console.log(`Added "${formattedItem.name}" to cart.`);
+    const formatted = formatItem(selectedItem);
+    addToCart(formatted);
+    alert(`Added "${formatted.name}" to cart.`);
   };
 
   const handleBuyNow = async () => {
     if (!selectedItem) return;
 
-    const formattedItem = formatItem(selectedItem);
-    addToCart(formattedItem, 1);
+    const formatted = formatItem(selectedItem);
+    addToCart(formatted);
 
     const success = await buyItems();
 
     if (success) {
-      alert(`Successfully bought ${formattedItem.name}! Check My Purchases page.`);
+      alert(`Bought "${formatted.name}" successfully.`);
     } else {
-      alert(`Failed to complete purchase.`);
+      alert("Purchase failed.");
     }
-  };
-
-  // Sample items for homepage
-  const sampleItem = {
-    id: 999,
-    imageUrl: "https://placehold.co/180x180/b5b5b5/363636?text=Recommended",
-    title: "Recommended Item",
-    price: 19.99,
-    description: "This item is shown in the recommended section.",
-    owner_id: 1,
   };
 
   return (
@@ -64,52 +76,51 @@ const Home: React.FC = () => {
       <Header title="Home" />
 
       <main className="home-body">
-
         {/* TOP SECTION */}
         <div className="home-recommended-section">
           <p className="recommended-label">Recommended Listings For You:</p>
 
-          <div style={{ display: "flex", flexDirection: "row", gap: "15px" }}>
-
-            {/* Card 1 */}
-            <div onClick={() => setSelectedItem(sampleItem)} style={{ cursor: "pointer" }}>
-              <HomepageItem
-                id={sampleItem.id}
-                imageUrl={sampleItem.imageUrl}
-                title={sampleItem.title}
-                price={sampleItem.price}
-                description={sampleItem.description}
-                owner_id={sampleItem.owner_id}
-              />
-            </div>
-
-            {/* Card 2 */}
-            <div
-              onClick={() =>
-                setSelectedItem({
-                  ...sampleItem,
-                  id: sampleItem.id + 1,
-                  title: sampleItem.title + " 2",
-                })
-              }
-              style={{ cursor: "pointer" }}
-            >
-              <HomepageItem
-                id={sampleItem.id + 1}
-                imageUrl={sampleItem.imageUrl}
-                title={sampleItem.title + " 2"}
-                price={sampleItem.price}
-                description={sampleItem.description}
-                owner_id={sampleItem.owner_id}
-              />
-            </div>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "row",
+              gap: "15px",
+              flexWrap: "wrap",
+            }}
+          >
+            {recommendedItems.length > 0 ? (
+              recommendedItems.map((item) => (
+                <HomepageItem
+                  key={item.id}
+                  id={item.id}
+                  imageUrl={
+                    item.image_path
+                      ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
+                      : "https://placehold.co/180x180?text=No+Image"
+                  }
+                  title={item.name}
+                  price={item.price}
+                  description={item.description}
+                  owner_id={item.owner_id}
+                  onClick={() =>
+                    setSelectedItem({
+                      ...item,
+                      title: item.name,
+                      imageUrl: item.image_path
+                        ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
+                        : "https://placehold.co/180x180?text=No+Image",
+                    })
+                  }
+                />
+              ))
+            ) : (
+              <p>No items available for recommendation yet.</p>
+            )}
           </div>
         </div>
 
         {/* BOTTOM SECTION */}
         <div className="home-other-section">
-
-          {/* LAST PURCHASE SECTION */}
           <div className="home-last-purchase">
             <p className="last-purchase-label">Your Last Purchase:</p>
 
@@ -119,12 +130,14 @@ const Home: React.FC = () => {
               </div>
 
               <div className="last-purchase-details-box">
-                <p className="last-purchase-details-text">Item details go here</p>
+                <p className="last-purchase-details-text">
+                  Item details go here
+                </p>
               </div>
             </div>
           </div>
 
-          {/* NOTIFICATIONS SECTION */}
+          {/* NOTIFICATIONS */}
           <div className="home-notifications">
             <p className="notifications-label">Notifications:</p>
 
@@ -148,7 +161,9 @@ const Home: React.FC = () => {
                 onClick={() => navigate("/requestitem")}
                 style={{ cursor: "pointer" }}
               >
-                <p className="notif-bottom-text">Click here to request an item</p>
+                <p className="notif-bottom-text">
+                  Click here to request an item
+                </p>
               </div>
 
               <div
@@ -160,11 +175,10 @@ const Home: React.FC = () => {
               </div>
             </div>
           </div>
-
         </div>
       </main>
 
-      {/* STOREHOVER POPUP — IDENTICAL TO Store.tsx */}
+      {/* STORE HOVER POPUP */}
       <StoreHover isOpen={!!selectedItem} onClose={() => setSelectedItem(null)}>
         {selectedItem && (
           <div className="hover-box-content">
@@ -177,15 +191,13 @@ const Home: React.FC = () => {
             <div className="hover-box-text">
               <p className="hover-line">
                 <b>Item:</b>{" "}
-                <span className="hover-value-blue">{selectedItem.title}</span>
+                <span className="hover-value-blue">
+                  {selectedItem.title}
+                </span>
               </p>
 
               <p className="hover-line">
                 <b>Seller ID:</b> {selectedItem.owner_id}
-              </p>
-
-              <p className="hover-line">
-                <b>Date Added:</b>
               </p>
 
               <p className="hover-line">

@@ -1,6 +1,7 @@
 //imports all necessary modules and components from pages folder
 import { BrowserRouter as Router, Routes, Route } from "react-router-dom";
 import "./App.css";
+import { AuthProvider } from "./context/AuthContext"; // Import AuthProvider
 import { CartProvider } from "./context/CartContext";
 import Home from "./pages/Home";
 import Login from "./pages/Login";
@@ -19,29 +20,32 @@ import Logout from "./components/Logout";
 //Main App component that sets up routing for the application. All used routes are defined below.
 function App() {
   return (
-    <CartProvider>
-      <Router>
-        <Routes>
+    // AuthProvider must be the outermost provider so CartProvider can access user data
+    <AuthProvider>
+      <CartProvider>
+        <Router>
+          <Routes>
 
-        {/*Public Routes*/}
-        <Route path="/" element={<Login />} />
-        <Route path="/createaccount" element={<CreateAccount />} />
-        <Route path="/logout" element={<Logout />} />
+          {/*Public Routes*/}
+          <Route path="/" element={<Login />} />
+          <Route path="/createaccount" element={<CreateAccount />} />
+          <Route path="/logout" element={<Logout />} />
 
-        {/*Protected Routes - need to login*/}
-        <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
-        <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
-        <Route path="/postitem" element={<ProtectedRoute><PostItem /></ProtectedRoute>} />
-        <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
-        <Route path="/store" element={<ProtectedRoute><Store /></ProtectedRoute>} />
-        <Route path="/notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
-        <Route path="/requestitem" element={<ProtectedRoute><RequestItem /></ProtectedRoute>} />
-        <Route path="/mylistings" element={<ProtectedRoute><MyListings /></ProtectedRoute>} />
-        <Route path="/mypurchases" element={<ProtectedRoute><MyPurchases /></ProtectedRoute>} />
+          {/*Protected Routes - need to login*/}
+          <Route path="/home" element={<ProtectedRoute><Home /></ProtectedRoute>} />
+          <Route path="/profile" element={<ProtectedRoute><Profile /></ProtectedRoute>} />
+          <Route path="/postitem" element={<ProtectedRoute><PostItem /></ProtectedRoute>} />
+          <Route path="/cart" element={<ProtectedRoute><Cart /></ProtectedRoute>} />
+          <Route path="/store" element={<ProtectedRoute><Store /></ProtectedRoute>} />
+          <Route path="/notifications" element={<ProtectedRoute><Notifications /></ProtectedRoute>} />
+          <Route path="/requestitem" element={<ProtectedRoute><RequestItem /></ProtectedRoute>} />
+          <Route path="/mylistings" element={<ProtectedRoute><MyListings /></ProtectedRoute>} />
+          <Route path="/mypurchases" element={<ProtectedRoute><MyPurchases /></ProtectedRoute>} />
 
-        </Routes>
-      </Router>
-    </CartProvider>
+          </Routes>
+        </Router>
+      </CartProvider>
+    </AuthProvider>
   );
 }
 

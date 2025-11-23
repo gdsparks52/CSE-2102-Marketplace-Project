@@ -20,8 +20,8 @@ const MyListings: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Replace later with actual logged-in user ID
-  const CURRENT_USER_ID = 1;
+  // Replace with logged-in user's ID once you connect auth
+  const CURRENT_USER_ID = 100;
 
   // Hover popup state
   const [selectedItem, setSelectedItem] = useState<Item | null>(null);

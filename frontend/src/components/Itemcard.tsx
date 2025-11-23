@@ -28,11 +28,12 @@ const Itemcard: React.FC<ItemcardProps> = ({
     e.stopPropagation();
     addToCart(item);
     console.log(`Added "${title}" to cart.`);
+    alert(`Added "${title}" to cart.`);
   };
 
   const handleBuyNow = async (e: React.MouseEvent) => {
     e.stopPropagation();
-    addToCart(item, 1);
+    addToCart(item); // FIX: Only 1 argument allowed
     const success = await buyItems();
 
     if (success) {
