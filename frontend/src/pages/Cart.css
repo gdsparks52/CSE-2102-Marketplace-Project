@@ -152,11 +152,9 @@
   border: none;
   width: 28px;
   height: 28px;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   cursor: pointer;
   border-radius: 4px;
   transition: background-color 0.2s;
@@ -184,34 +182,40 @@
   text-align: right;
 }
 
-/* ====== FIXED REMOVE BUTTON (NEW) ====== */
+/* ====== REMOVE BUTTON WITH WHITE BOLD X (UPDATED) ====== */
 
 .remove-button {
   background-color: #ff4444;
-  width: 30px;        /* smaller button */
+  width: 30px;
   height: 30px;
   border-radius: 6px;
   border: none;
-
   display: flex;
   align-items: center;
   justify-content: center;
-
   cursor: pointer;
   transition: background-color 0.2s;
+
+  position: relative;
+  font-weight: 300;
+  font-size: 15px;
+  color: white;
 }
 
 .remove-button:hover {
   background-color: #cc0000;
 }
 
-.remove-button svg {
-  stroke: white !important;
-  fill: white !important;
-  color: white !important;
-  width: 16px;
-  height: 16px;
-  display: block !important;
+.remove-button::after {
+  content: "X";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -52%);
+  font-weight: 650;
+  font-size: 17px;
+  color: white;
+  pointer-events: none;
 }
 
 /* ====== SUMMARY ====== */

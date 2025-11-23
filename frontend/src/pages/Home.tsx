@@ -3,6 +3,8 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./Home.css";
 import HomepageItem from "../components/HomepageItem";
+import StoreHover from "../components/StoreHover";
+import { useCart } from "../context/CartContext";
 import { useNavigate } from "react-router-dom";
 
 interface Item {
@@ -27,7 +29,7 @@ const Home: React.FC = () => {
         setRecommendedItems(data.slice(0, 2));
       })
       .catch((err) => console.error("Error fetching recommended items:", err));
-  }, []);
+  }, [])
 
   return (
     <div className="home-page">
@@ -64,7 +66,6 @@ const Home: React.FC = () => {
 
         {/* BOTTOM SECTION */}
         <div className="home-other-section">
-          {/* LEFT COLUMN — Last Purchase */}
           <div className="home-last-purchase">
             <p className="last-purchase-label">Your Last Purchase:</p>
 
@@ -79,7 +80,7 @@ const Home: React.FC = () => {
             </div>
           </div>
 
-          {/* RIGHT COLUMN — Notifications */}
+          {/* NOTIFICATIONS SECTION */}
           <div className="home-notifications">
             <p className="notifications-label">Notifications:</p>
 
@@ -117,6 +118,59 @@ const Home: React.FC = () => {
           </div>
         </div>
       </main>
+
+      {/* STOREHOVER POPUP — IDENTICAL TO Store.tsx */}
+      <StoreHover isOpen={!!selectedItem} onClose={() => setSelectedItem(null)}>
+        {selectedItem && (
+          <div className="hover-box-content">
+            <img
+              src={selectedItem.imageUrl}
+              alt={selectedItem.title}
+              className="hover-box-image"
+            />
+
+            <div className="hover-box-text">
+              <p className="hover-line">
+                <b>Item:</b>{" "}
+                <span className="hover-value-blue">{selectedItem.title}</span>
+              </p>
+
+              <p className="hover-line">
+                <b>Seller ID:</b> {selectedItem.owner_id}
+              </p>
+
+              <p className="hover-line">
+                <b>Date Added:</b>
+              </p>
+
+              <p className="hover-line">
+                <b>Price:</b>{" "}
+                <span className="hover-value-bold">
+                  ${selectedItem.price.toFixed(2)}
+                </span>
+              </p>
+
+              <p className="hover-line">
+                <b>Description:</b>
+              </p>
+
+              <div className="hover-description-box">
+                {selectedItem.description}
+              </div>
+
+              <div className="hover-box-bottom-buttons">
+                <button className="hover-add-btn" onClick={handleAddToCart}>
+                  Add to Cart
+                </button>
+
+                <button className="hover-buy-btn" onClick={handleBuyNow}>
+                  Buy Now
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </StoreHover>
 
       <Footer />
     </div>

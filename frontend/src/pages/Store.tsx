@@ -3,6 +3,8 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import Itemcard from "../components/Itemcard";
 import { useAuth } from "../context/AuthContext";
+import StoreHover from "../components/StoreHover";
+import { useCart } from "../context/CartContext";
 import "./Store.css";
 
 // Define the shape of data coming from the Python Backend
@@ -33,6 +35,39 @@ const Store: React.FC = () => {
       .catch((err) => console.error("Failed to load store items:", err));
   }, [user]);
 
+  const formatItem = (item: any) => ({
+    id: item.id,
+    name: item.title,
+    price: item.price,
+    description: item.description,
+    owner_id: item.owner_id,
+    imageUrl: item.imageUrl,
+  });
+
+  const handleAddToCart = () => {
+    if (!selectedItem) return;
+
+    const formattedItem = formatItem(selectedItem);
+    addToCart(formattedItem);
+
+    console.log(`Added "${formattedItem.name}" to cart.`);
+  };
+
+  const handleBuyNow = async () => {
+    if (!selectedItem) return;
+
+    const formattedItem = formatItem(selectedItem);
+    addToCart(formattedItem, 1);
+
+    const success = await buyItems();
+
+    if (success) {
+      alert(`Successfully bought ${formattedItem.name}! Check My Purchases page.`);
+    } else {
+      alert(`Failed to complete purchase.`);
+    }
+  };
+
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <Header title="Store" />
@@ -57,6 +92,7 @@ const Store: React.FC = () => {
                 price={item.price}
                 description={item.description}
                 owner_id={item.owner_id}
+
               />
             ))
           ) : (
@@ -66,6 +102,58 @@ const Store: React.FC = () => {
           )}
         </div>
       </div>
+
+      <StoreHover isOpen={!!selectedItem} onClose={() => setSelectedItem(null)}>
+        {selectedItem && (
+          <div className="hover-box-content">
+            <img
+              src={selectedItem.imageUrl}
+              alt={selectedItem.title}
+              className="hover-box-image"
+            />
+
+            <div className="hover-box-text">
+              <p className="hover-line">
+                <b>Item:</b>{" "}
+                <span className="hover-value-blue">{selectedItem.title}</span>
+              </p>
+
+              <p className="hover-line">
+                <b>Seller Username:</b>
+              </p>
+
+              <p className="hover-line">
+                <b>Date Added:</b>
+              </p>
+
+              <p className="hover-line">
+                <b>Price:</b>{" "}
+                <span className="hover-value-bold">
+                  ${selectedItem.price.toFixed(2)}
+                </span>
+              </p>
+
+              <p className="hover-line">
+                <b>Description:</b>
+              </p>
+
+              <div className="hover-description-box">
+                {selectedItem.description}
+              </div>
+
+              <div className="hover-box-bottom-buttons">
+                <button className="hover-add-btn" onClick={handleAddToCart}>
+                  Add to Cart
+                </button>
+
+                <button className="hover-buy-btn" onClick={handleBuyNow}>
+                  Buy Now
+                </button>
+              </div>
+            </div>
+          </div>
+        )}
+      </StoreHover>
 
       <Footer />
     </div>
