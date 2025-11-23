@@ -4,8 +4,8 @@ import Footer from "../components/Footer";
 import "./Home.css";
 import HomepageItem from "../components/HomepageItem";
 import StoreHover from "../components/StoreHover";
-import { useCart } from "../context/CartContext";
 import { useNavigate } from "react-router-dom";
+import { useCart } from "../context/CartContext";
 
 interface Item {
   id: number;
@@ -18,18 +18,58 @@ interface Item {
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
+
+  // --- RECOMMENDED ITEMS FROM DB ---
   const [recommendedItems, setRecommendedItems] = useState<Item[]>([]);
 
-  // FETCH REAL ITEMS FROM DATABASE
   useEffect(() => {
     fetch("http://localhost:5000/items")
       .then((res) => res.json())
       .then((data) => {
-        // Take the first 2 available items as recommendations
-        setRecommendedItems(data.slice(0, 2));
+        setRecommendedItems(data.slice(0, 2)); // show only first 2 items
       })
       .catch((err) => console.error("Error fetching recommended items:", err));
-  }, [])
+  }, []);
+
+  // --- STORE HOVER LOGIC (FROM Store.tsx) ---
+  const [selectedItem, setSelectedItem] = useState<any | null>(null);
+
+  const { addToCart, buyItems } = useCart();
+
+  const formatItem = (item: any) => ({
+    id: item.id,
+    name: item.name || item.title,
+    price: item.price,
+    description: item.description,
+    owner_id: item.owner_id,
+    imageUrl:
+      item.image_path
+        ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
+        : item.imageUrl,
+  });
+
+  const handleAddToCart = () => {
+    if (!selectedItem) return;
+
+    const formatted = formatItem(selectedItem);
+    addToCart(formatted);
+    alert(`Added "${formatted.name}" to cart.`);
+  };
+
+  const handleBuyNow = async () => {
+    if (!selectedItem) return;
+
+    const formatted = formatItem(selectedItem);
+    addToCart(formatted);
+
+    const success = await buyItems();
+
+    if (success) {
+      alert(`Bought "${formatted.name}" successfully.`);
+    } else {
+      alert("Purchase failed.");
+    }
+  };
 
   return (
     <div className="home-page">
@@ -40,13 +80,19 @@ const Home: React.FC = () => {
         <div className="home-recommended-section">
           <p className="recommended-label">Recommended Listings For You:</p>
 
-          <div style={{ display: "flex", flexDirection: "row", gap: "15px", flexWrap: "wrap" }}>
+          <div
+            style={{
+              display: "flex",
+              flexDirection: "row",
+              gap: "15px",
+              flexWrap: "wrap",
+            }}
+          >
             {recommendedItems.length > 0 ? (
               recommendedItems.map((item) => (
                 <HomepageItem
                   key={item.id}
                   id={item.id}
-                  // Construct the full image URL from the backend path
                   imageUrl={
                     item.image_path
                       ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
@@ -56,6 +102,15 @@ const Home: React.FC = () => {
                   price={item.price}
                   description={item.description}
                   owner_id={item.owner_id}
+                  onClick={() =>
+                    setSelectedItem({
+                      ...item,
+                      title: item.name,
+                      imageUrl: item.image_path
+                        ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
+                        : "https://placehold.co/180x180?text=No+Image",
+                    })
+                  }
                 />
               ))
             ) : (
@@ -75,12 +130,14 @@ const Home: React.FC = () => {
               </div>
 
               <div className="last-purchase-details-box">
-                <p className="last-purchase-details-text">Item details go here</p>
+                <p className="last-purchase-details-text">
+                  Item details go here
+                </p>
               </div>
             </div>
           </div>
 
-          {/* NOTIFICATIONS SECTION */}
+          {/* NOTIFICATIONS */}
           <div className="home-notifications">
             <p className="notifications-label">Notifications:</p>
 
@@ -104,7 +161,9 @@ const Home: React.FC = () => {
                 onClick={() => navigate("/requestitem")}
                 style={{ cursor: "pointer" }}
               >
-                <p className="notif-bottom-text">Click here to request an item</p>
+                <p className="notif-bottom-text">
+                  Click here to request an item
+                </p>
               </div>
 
               <div
@@ -119,7 +178,7 @@ const Home: React.FC = () => {
         </div>
       </main>
 
-      {/* STOREHOVER POPUP — IDENTICAL TO Store.tsx */}
+      {/* STORE HOVER POPUP */}
       <StoreHover isOpen={!!selectedItem} onClose={() => setSelectedItem(null)}>
         {selectedItem && (
           <div className="hover-box-content">
@@ -132,15 +191,13 @@ const Home: React.FC = () => {
             <div className="hover-box-text">
               <p className="hover-line">
                 <b>Item:</b>{" "}
-                <span className="hover-value-blue">{selectedItem.title}</span>
+                <span className="hover-value-blue">
+                  {selectedItem.title}
+                </span>
               </p>
 
               <p className="hover-line">
                 <b>Seller ID:</b> {selectedItem.owner_id}
-              </p>
-
-              <p className="hover-line">
-                <b>Date Added:</b>
               </p>
 
               <p className="hover-line">
