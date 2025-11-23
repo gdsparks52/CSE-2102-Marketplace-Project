@@ -197,6 +197,23 @@
     overflow-y: auto;
 }
 
+/* SCROLLBAR (track removed) */
+.hover-description-box::-webkit-scrollbar {
+    width: 10px;
+}
+.hover-description-box::-webkit-scrollbar-track {
+    background: transparent;
+}
+.hover-description-box::-webkit-scrollbar-thumb {
+    background: #797979;
+    border-radius: 10px;
+}
+.hover-description-box {
+    scrollbar-width: thin;
+    scrollbar-color: #797979 transparent;
+}
+
+
 /* ======================================= */
 /* BUTTON ROW                              */
 /* ======================================= */

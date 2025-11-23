@@ -2,18 +2,17 @@ import React, { useState, useEffect } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./MyListings.css";
+import ListingsHover from "../components/ListingsHover"; // ← ADDED
 
-// Define the structure for an item based on your DB schema
 interface Item {
   id: number;
   name: string;
   description: string;
   price: number;
-  status: string; // 'available', 'sold', etc.
+  status: string;
   image_path: string;
 }
 
-// Placeholder for the base URL of your Flask server
 const API_BASE_URL = "http://localhost:5000";
 
 const MyListings: React.FC = () => {
@@ -21,8 +20,11 @@ const MyListings: React.FC = () => {
   const [loading, setLoading] = useState(true);
   const [error, setError] = useState<string | null>(null);
 
-  // Replace with logged-in user's ID once you connect auth
+  // Replace later with actual logged-in user ID
   const CURRENT_USER_ID = 1;
+
+  // Hover popup state
+  const [selectedItem, setSelectedItem] = useState<Item | null>(null);
 
   useEffect(() => {
     const fetchMyListings = async () => {
@@ -35,9 +37,7 @@ const MyListings: React.FC = () => {
           body: JSON.stringify({ user_id: CURRENT_USER_ID }),
         });
 
-        if (!res.ok) {
-          throw new Error(`HTTP error! status: ${res.status}`);
-        }
+        if (!res.ok) throw new Error(`HTTP error: ${res.status}`);
 
         const data: Item[] = await res.json();
         setListings(data);
@@ -52,7 +52,6 @@ const MyListings: React.FC = () => {
     fetchMyListings();
   }, []);
 
-  // --- LOADING SCREEN ---
   if (loading) {
     return (
       <div className="sales-page">
@@ -65,7 +64,6 @@ const MyListings: React.FC = () => {
     );
   }
 
-  // --- ERROR SCREEN ---
   if (error) {
     return (
       <div className="sales-page">
@@ -78,7 +76,6 @@ const MyListings: React.FC = () => {
     );
   }
 
-  // --- MAIN RENDER ---
   return (
     <div className="sales-page">
       <Header title="My Listings" />
@@ -91,7 +88,12 @@ const MyListings: React.FC = () => {
         ) : (
           <div className="sales-list">
             {listings.map((item) => (
-              <div key={item.id} className="sale-item-card">
+              <div
+                key={item.id}
+                className="sale-item-card"
+                onClick={() => setSelectedItem(item)}  // ← OPEN HOVER
+                style={{ cursor: "pointer" }}
+              >
                 <img
                   src={
                     item.image_path
@@ -124,6 +126,26 @@ const MyListings: React.FC = () => {
           </div>
         )}
       </main>
+
+      {/* HOVER POPUP */}
+      <ListingsHover
+        isOpen={!!selectedItem}
+        onClose={() => setSelectedItem(null)}
+        item={
+          selectedItem
+            ? {
+                ...selectedItem,
+                imageUrl: selectedItem.image_path
+                  ? `${API_BASE_URL}/uploads/${selectedItem.image_path
+                      .split("/")
+                      .pop()}`
+                  : "/placeholder.png",
+              }
+            : null
+        }
+        sellerUsername=""   // ← BLANK AS YOU REQUESTED
+        onRemove={() => {}} // ← DOES NOTHING
+      />
 
       <Footer />
     </div>

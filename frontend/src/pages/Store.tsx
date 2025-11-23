@@ -125,7 +125,7 @@ const Store: React.FC = () => {
               </p>
 
               <p className="hover-line">
-                <b>Seller ID:</b>
+                <b>Seller Username:</b>
               </p>
 
               <p className="hover-line">
