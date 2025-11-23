@@ -19,11 +19,51 @@ interface StoreItem {
 
 const Store: React.FC = () => {
   const [items, setItems] = useState<StoreItem[]>([]);
-  const { user } = useAuth(); // Get current user to filter items
+  const { user } = useAuth();
 
+  // --- STORE HOVER LOGIC ---
+  const [selectedItem, setSelectedItem] = useState<any | null>(null);
+
+  const { addToCart, buyItems } = useCart();
+
+  const formatItem = (item: any) => ({
+    id: item.id,
+    name: item.name,
+    price: item.price,
+    description: item.description,
+    owner_id: item.owner_id,
+    imageUrl: item.image_path
+      ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
+      : item.imageUrl,
+  });
+
+  const handleAddToCart = () => {
+    if (!selectedItem) return;
+
+    const formattedItem = formatItem(selectedItem);
+    addToCart(formattedItem);
+
+    alert(`Added "${formattedItem.name}" to cart.`);
+  };
+
+  const handleBuyNow = async () => {
+    if (!selectedItem) return;
+
+    const formattedItem = formatItem(selectedItem);
+    addToCart(formattedItem);
+
+    const success = await buyItems();
+
+    if (success) {
+      alert(`Successfully bought ${formattedItem.name}!`);
+    } else {
+      alert("Failed to complete purchase.");
+    }
+  };
+
+  // --- FETCH ITEMS FROM BACKEND ---
   useEffect(() => {
-    // If logged in, exclude own items. If not, fetch all available.
-    const fetchUrl = user 
+    const fetchUrl = user
       ? `http://localhost:5000/items?exclude_owner_id=${user.uid}`
       : "http://localhost:5000/items";
 
@@ -35,64 +75,44 @@ const Store: React.FC = () => {
       .catch((err) => console.error("Failed to load store items:", err));
   }, [user]);
 
-  const formatItem = (item: any) => ({
-    id: item.id,
-    name: item.title,
-    price: item.price,
-    description: item.description,
-    owner_id: item.owner_id,
-    imageUrl: item.imageUrl,
-  });
-
-  const handleAddToCart = () => {
-    if (!selectedItem) return;
-
-    const formattedItem = formatItem(selectedItem);
-    addToCart(formattedItem);
-
-    console.log(`Added "${formattedItem.name}" to cart.`);
-  };
-
-  const handleBuyNow = async () => {
-    if (!selectedItem) return;
-
-    const formattedItem = formatItem(selectedItem);
-    addToCart(formattedItem, 1);
-
-    const success = await buyItems();
-
-    if (success) {
-      alert(`Successfully bought ${formattedItem.name}! Check My Purchases page.`);
-    } else {
-      alert(`Failed to complete purchase.`);
-    }
-  };
-
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <Header title="Store" />
 
       <div className="store-body">
-        {/* We use a single container for the dynamic list. 
-            Ensure .store-body or a new class in Store.css uses 
-            display: flex; flex-wrap: wrap; or display: grid; */}
-        <div style={{ display: "flex", flexWrap: "wrap", gap: "20px", justifyContent: "center", padding: "20px" }}>
+        <div
+          style={{
+            display: "flex",
+            flexWrap: "wrap",
+            gap: "20px",
+            justifyContent: "center",
+            padding: "20px",
+          }}
+        >
           {items.length > 0 ? (
             items.map((item) => (
               <Itemcard
                 key={item.id}
                 id={item.id}
-                // Check if image_path exists, otherwise use placeholder
                 imageUrl={
                   item.image_path
                     ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
                     : "https://placehold.co/180x180/b5b5b5/363636?text=No+Image"
                 }
-                title={item.name} // DB uses 'name', Component expects 'title'
+                title={item.name}
                 price={item.price}
                 description={item.description}
                 owner_id={item.owner_id}
-
+                onClick={() =>
+                  setSelectedItem({
+                    ...item,
+                    title: item.name,
+                    imageUrl:
+                      item.image_path
+                        ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
+                        : "https://placehold.co/180x180/b5b5b5/363636?text=No+Image",
+                  })
+                }
               />
             ))
           ) : (
@@ -103,6 +123,7 @@ const Store: React.FC = () => {
         </div>
       </div>
 
+      {/* STORE HOVER POPUP */}
       <StoreHover isOpen={!!selectedItem} onClose={() => setSelectedItem(null)}>
         {selectedItem && (
           <div className="hover-box-content">
