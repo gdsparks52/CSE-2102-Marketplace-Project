@@ -111,10 +111,9 @@
     /* Prevent overflow */
     overflow: hidden;
     text-overflow: ellipsis;
-    word-break: break-word;     /* <-- important */
-    max-width: 100%;            /* ensures clamp respects padding */
+    word-break: break-word;    
+    max-width: 100%;
 }
-
 
 /* --- Status Indicators --- */
 .sale-item-status {
@@ -160,4 +159,8 @@
 .sales-list {
     scrollbar-width: thin;
     scrollbar-color: rgb(54, 54, 54) #b5b5b5;
+}
+
+.sales-content p {
+    color: black;
 }

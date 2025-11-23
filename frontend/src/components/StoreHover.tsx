@@ -1,14 +1,14 @@
 import React from "react";
-import "./HoverBox.css";
+import "./StoreHover.css";
 import { X } from "lucide-react";
 
-interface HoverBoxProps {
+interface StoreHoverProps {
   isOpen: boolean;
   onClose: () => void;
   children?: React.ReactNode;
 }
 
-const HoverBox: React.FC<HoverBoxProps> = ({ isOpen, onClose, children }) => {
+const StoreHover: React.FC<StoreHoverProps> = ({ isOpen, onClose, children }) => {
   if (!isOpen) return null;
 
   return (
@@ -27,4 +27,4 @@ const HoverBox: React.FC<HoverBoxProps> = ({ isOpen, onClose, children }) => {
   );
 };
 
-export default HoverBox;
+export default StoreHover;
