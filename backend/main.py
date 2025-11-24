@@ -361,6 +361,37 @@ def get_user_purchases():
 
 @app.route('/create-account', methods=['POST'])
 def create_account():
+    """
+    Create a new user account.
+    ---
+    tags:
+      - Auth
+    consumes:
+      - application/json
+    parameters:
+      - in: body
+        name: body
+        description: User registration details
+        required: true
+        schema:
+          type: object
+          required:
+            - username
+            - email
+            - password
+          properties:
+            username:
+              type: string
+            email:
+              type: string
+            password:
+              type: string
+    responses:
+      201:
+        description: Account created successfully
+      400:
+        description: Missing fields or user already exists
+    """
     data = request.get_json()
     username = data.get("username")
     email = data.get("email")
@@ -372,12 +403,52 @@ def create_account():
     try:
         db.add_user(username, email, password)
         return jsonify({"message": "Account created successfully"}), 201
-    except Exception as e: # pylint: disable=broad-exception-caught
-        print(f"Error creating user: {e}")
+    except Exception as err:  # pylint: disable=broad-exception-caught
+        print(f"Error creating user: {err}")
         return jsonify({"error": "User already exists or invalid data"}), 400
+
 
 @app.route('/login', methods=['POST'])
 def login():
+    """
+    Authenticate a user and return user details.
+    ---
+    tags:
+      - Auth
+    consumes:
+      - application/json
+    parameters:
+      - in: body
+        name: body
+        description: User credentials
+        required: true
+        schema:
+          type: object
+          required:
+            - username_or_email
+            - password
+          properties:
+            username_or_email:
+              type: string
+            password:
+              type: string
+    responses:
+      200:
+        description: Login successful
+        schema:
+          type: object
+          properties:
+            message:
+              type: string
+            uid:
+              type: integer
+            username:
+              type: string
+            verified:
+              type: boolean
+      401:
+        description: Invalid credentials
+    """
     data = request.get_json()
     username_or_email = data.get("username_or_email")
     password = data.get("password")
@@ -392,6 +463,8 @@ def login():
             "username": user["username"],
             "verified": bool(user["verified"])
         }), 200
+
+    return jsonify({"error": "Invalid credentials"}), 401
 
 # --- CART ROUTES ---
 
