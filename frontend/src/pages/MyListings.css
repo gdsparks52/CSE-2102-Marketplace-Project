@@ -1,0 +1,171 @@
+/* --- Global Styles for the Listings Page (page layout + background) --- */
+.sales-page {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    background-color: #f8f9fa;
+}
+
+/* Main centered content wrapper */
+.sales-content {
+    flex-grow: 1;
+    padding: 30px 20px;
+    padding-top: 80px; /* pushes title downward below header */
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+}
+
+/* Section title at top of page */
+.sales-content h2 {
+    font-size: 24px;
+    font-weight: 600;
+    color: rgb(54, 54, 54);
+    margin-bottom: 30px;
+    border-bottom: 2px solid rgb(54, 54, 54);
+    padding-bottom: 10px;
+}
+
+/* Error message box for loading/fetch failures */
+.error-message {
+    color: #dc3545;
+    background-color: #f8d7da;
+    border: 1px solid #f5c6cb;
+    padding: 15px;
+    border-radius: 8px;
+    text-align: center;
+    margin-top: 20px;
+}
+
+/* --- Horizontal Scroll Container (left-to-right card list) --- */
+.sales-list {
+    display: flex;
+    flex-direction: row;
+    gap: 20px;
+    list-style: none;
+    padding: 0;
+    overflow-x: auto; /* horizontal scrolling */
+    overflow-y: hidden;
+    padding-bottom: 30px;
+    scroll-behavior: smooth;
+    white-space: nowrap;
+}
+
+/* --- Individual Listing Card (each sale item) --- */
+.sale-item-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    width: 350px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0; /* prevents shrinking in horizontal scroll */
+}
+
+.sale-item-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Image at top of each card */
+.sale-item-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid #e9ecef;
+}
+
+/* Box holding all text/details */
+.sale-item-details {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Title text */
+.sale-item-details h3 {
+    font-size: 20px;
+    color: #007bff;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Price text */
+.sale-item-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #28a745;
+    margin-bottom: 5px;
+}
+
+/* Description with multi-line ellipsis */
+.sale-item-desc {
+    font-size: 14px;
+    color: #6c757d;
+    margin-bottom: 15px;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2; /* max lines shown */
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-word;
+    max-width: 100%;
+}
+
+/* --- Status Indicators (Available/Sold) --- */
+.sale-item-status {
+    padding: 5px 10px;
+    border-radius: 5px;
+    font-size: 12px;
+    font-weight: 600;
+    text-align: center;
+    align-self: flex-start;
+    margin-top: auto;
+}
+
+.status-available {
+    background-color: #d4edda;
+    color: #155724;
+}
+
+.status-sold {
+    background-color: #f8d7da;
+    color: #721c24;
+}
+
+/* --- Horizontal Scrollbar Styling --- */
+.sales-list::-webkit-scrollbar {
+    height: 10px; /* scrollbar thickness */
+}
+
+.sales-list::-webkit-scrollbar-track {
+    background: #b5b5b5;
+    border-radius: 10px;
+}
+
+.sales-list::-webkit-scrollbar-thumb {
+    background: rgb(78, 78, 78);
+    border-radius: 10px;
+}
+
+.sales-list::-webkit-scrollbar-thumb:hover {
+    background: rgb(85, 85, 85);
+}
+
+/* Firefox scrollbar colors */
+.sales-list {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(54, 54, 54) #b5b5b5;
+}
+
+/* Generic paragraph styling inside the section */
+.sales-content p {
+    color: black;
+}

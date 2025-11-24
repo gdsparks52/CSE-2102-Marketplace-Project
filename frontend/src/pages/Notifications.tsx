@@ -3,10 +3,11 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./Notifications.css";
 
+/* Temporary mock notifications for display */
 const mockNotifications = [
   {
     sender: "Liamprt",
-    message: "Hey! I can’t do 45, can you do 35?",
+    message: "Your item has been shipped. Estimated Delivery: 10 Oct 2025",
     date: "Fri, Oct 1",
     unread: true,
   },
@@ -22,20 +23,15 @@ const mockNotifications = [
     date: "Wed, Sept 29",
     unread: true,
   },
-
-  {
-    sender: "Samarth",
-    message: "Can we reschedule the meet-up?",
-    date: "Tue, Sept 28",
-    unread: true,
-  }
 ];
 
 const Notifications: React.FC = () => {
   return (
     <div className="notifications-page">
-      <Header title="Notifications" />
+      <Header title="Notifications" />   {/* Page header */}
+
       <main className="notifications-body">
+        {/* Render each notification */}
         {mockNotifications.map((note, index) => (
           <div
             key={index}
@@ -45,11 +41,13 @@ const Notifications: React.FC = () => {
               <p className="sender">{note.sender}</p>
               <p className="message">{note.message}</p>
             </div>
+
             <div className="notification-date">{note.date}</div>
           </div>
         ))}
       </main>
-      <Footer />
+
+      <Footer />   {/* Page footer */}
     </div>
   );
 };

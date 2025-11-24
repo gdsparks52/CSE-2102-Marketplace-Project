@@ -1,44 +1,59 @@
-.header {
-  display: flex;
+.header { /*Header container*/
+  display: flex; /*Align items horizontally*/
   align-items: center;
   justify-content: space-between;
   background-color: #BE9A98;
   height: 60px;
   width: 100%;
-  position: fixed;
+  position: fixed; /*Stays at top*/
   top: 0;
   left: 0;
   padding: 0 20px;
-  z-index: 1000;
+  z-index: 1000; /*Above page content*/
   box-sizing: border-box;
   color: black;
 }
 
-.header-title {
-  position: fixed;          
-  top: 15px;                
-  left: 50%;                
+.header-title { /*Centered header title*/
+  position: fixed; /*Keeps centered despite buttons*/
+  top: 15px;
+  left: 50%;
   transform: translateX(-50%);
   font-size: 1.5rem;
   font-weight: bold;
   margin: 0;
   text-align: center;
   color: black;
-  pointer-events: none;    
+  pointer-events: none; /*Ignore clicks*/
 }
 
-.icon-button {
+.icon-button { /*Header icon button*/
   background: none;
   border: none;
   cursor: pointer;
   padding: 4px;
   color: black;
   outline: none;
-  z-index: 1001;           
+  z-index: 1001;
+  transition: all 0.3s ease;
+}
+
+.icon-button:hover { /*Hover text glow*/
+  text-shadow: 0 0 8px #E3E3E3;
+}
+
+.icon-button:hover svg { /*Hover icon glow*/
+  filter: drop-shadow(0 0 6px #E3E3E3);
 }
 
 .icon-button:focus,
-.icon-button:active {
+.icon-button:active { /*Remove default focus styles*/
   outline: none;
   box-shadow: none;
+}
+
+.header-right { /*Right-side header icons*/
+  display: flex;
+  align-items: center;
+  gap: 12px;
 }

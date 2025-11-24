@@ -1,0 +1,179 @@
+:root {
+    /* Shared card height variable */
+    --card-height: 150px; 
+}
+
+/* Main scrollable body area under header/footer */
+.store-body {
+    flex: 1;
+    padding-top: 60px;
+    padding-bottom: 10px;
+    margin-top: 70px;
+    background-color: #f8f9fa;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: calc(100vh - 70px - 80px - 80px);
+    position: relative;
+}
+
+/* Two-column centered grid for store cards */
+.store-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(600px, 600px));
+    justify-content: center;
+    justify-items: center;
+    column-gap: 30px;
+    row-gap: 20px;
+    width: 100%;
+    padding: 0;
+    margin: 0 auto;
+}
+
+/* Simple empty-store message */
+.empty-store-text {
+    margin-left: 10px;
+    margin-top: 5px;
+    font-size: 1rem;
+    color: rgb(54, 54, 54);
+}
+
+/* Main store item card */
+.item-card {
+    width: 560px;
+    height: var(--card-height);
+    background-color: white;
+    border-radius: 10px;
+    border: 2px solid rgb(149, 149, 149);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 15px;
+    transition: transform 0.2s;
+}
+
+.item-card:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Item image style */
+.item-card-image {
+    width: 130px;
+    height: 100%;
+    max-height: 130px;
+    border: 2px solid rgb(149, 149, 149);
+    object-fit: cover;
+    border-radius: 8px;
+    margin-right: 20px;
+    margin-left: 5px;
+    flex-shrink: 0;
+    margin-top: 5px;
+}
+
+/* Middle column text block */
+.item-card-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.item-card-title {
+    font-size: 1.2rem;
+    color: #007bff;
+    margin: 0 0 5px 0;
+}
+
+.item-card-price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: rgb(54, 54, 54);
+    margin: 0 0 10px 0;
+}
+
+.item-card-description {
+    font-size: 0.9rem;
+    color: rgb(54, 54, 54);
+    margin-bottom: 10px;
+}
+
+/* Right-side button column */
+.item-card-buttons {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px;
+    margin-right: 10px;
+}
+
+/* Add / Buy buttons */
+.add-to-cart-button,
+.buy-now-button {
+    width: 110px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+}
+
+.add-to-cart-button {
+    background-color: #ddb8b4;
+    color: black;
+}
+
+.add-to-cart-button:hover {
+    background-color: #c4a29f;
+}
+
+.buy-now-button {
+    background-color: rgba(13, 119, 30, 0.514);
+    color: black;
+}
+
+.buy-now-button:hover {
+    background-color: rgba(3, 114, 3, 0.63);
+}
+
+/* Mobile responsive layout */
+@media (max-width: 768px) {
+    .store-grid {
+        grid-template-columns: 1fr !important;
+    }
+
+    .item-card {
+        width: 90%;
+        height: auto;
+        flex-direction: column;
+        text-align: center;
+        align-items: center;
+    }
+
+    .item-card-buttons {
+        flex-direction: row;
+        justify-content: center;
+        margin-top: 10px;
+    }
+}
+
+/* Custom scrollbar */
+.store-body::-webkit-scrollbar {
+    width: 10px;
+}
+
+.store-body::-webkit-scrollbar-thumb {
+    background-color: rgb(54, 54, 54);
+    border-radius: 10px;
+}
+
+.store-body {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(54, 54, 54) transparent;
+}

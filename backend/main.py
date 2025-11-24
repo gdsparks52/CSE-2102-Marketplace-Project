@@ -6,13 +6,26 @@ Use the /items or /users endpoints.
 from flask import Flask, jsonify, request
 from flask_cors import CORS
 from flasgger import Swagger
-import users
+from werkzeug.utils import secure_filename
+import os
 import database as db
 
 app = Flask(__name__)
+app.config['UPLOAD_FOLDER'] = 'uploads'
+app.config['MAX_CONTENT_LENGTH'] = 16 * 1024 * 1024  # 16MB max file size
+ALLOWED_EXTENSIONS = {'png', 'jpg', 'jpeg', 'gif', 'webp'}
+
+# Create uploads directory if it doesn't exist
+os.makedirs(app.config['UPLOAD_FOLDER'], exist_ok=True)
+
 db.initialize_database()
-CORS(app)
+CORS(app, resources={r"/*": {"origins": "*"}})
 swagger = Swagger(app)
+
+
+def allowed_file(filename):
+    """Check if the uploaded file has an allowed extension."""
+    return '.' in filename and filename.rsplit('.', 1)[1].lower() in ALLOWED_EXTENSIONS
 
 
 @app.route('/items', methods=['GET'])
@@ -41,11 +54,29 @@ def get_items_route():
               owner_id:
                 type: integer
     """
+    # conn = db.get_db_connection()
+    # items_db = conn.execute('SELECT * FROM Items').fetchall()
+    # conn.close()
+    # return jsonify([dict(row) for row in items_db])
+
+    exclude_owner_id = request.args.get('exclude_owner_id')
+    
     conn = db.get_db_connection()
-    items_db = conn.execute('SELECT * FROM Items').fetchall()
+    cursor = conn.cursor()
+
+    if exclude_owner_id:
+        # Filter: Show items NOT owned by this user AND are available
+        cursor.execute(
+            'SELECT * FROM Items WHERE owner_id != ? AND status = "available"', 
+            (exclude_owner_id,)
+        )
+    else:
+        # Show all available items
+        cursor.execute('SELECT * FROM Items WHERE status = "available"')
+        
+    items_db = cursor.fetchall()
     conn.close()
     return jsonify([dict(row) for row in items_db])
-
 
 @app.route('/items/<int:item_id>', methods=['GET'])
 def get_item_route(item_id):
@@ -69,12 +100,72 @@ def get_item_route(item_id):
         examples:
           application/json: {"error": "Item not found"}
     """
+    """Mark an item as sold."""
+    data = request.get_json()
+    buyer_id = data.get('buyer_id')
+
+    if not buyer_id:
+        return jsonify({"error": "Missing buyer_id"}), 400
+
     conn = db.get_db_connection()
-    item = conn.execute('SELECT * FROM Items WHERE id = ?', (item_id,)).fetchone()
+    cursor = conn.cursor()
+    
+    # Check if item is available
+    item = cursor.execute('SELECT status FROM Items WHERE id = ?', (item_id,)).fetchone()
+    if not item or item['status'] != 'available':
+        conn.close()
+        return jsonify({"error": "Item not available"}), 400
+
+    # Update item status
+    cursor.execute(
+        'UPDATE Items SET status = "sold", buyer_id = ? WHERE id = ?', 
+        (buyer_id, item_id)
+    )
+    conn.commit()
     conn.close()
-    if item:
-        return jsonify(dict(item))
-    return jsonify({"error": "Item not found"}), 404
+    return jsonify({"message": "Purchase successful"}), 200
+
+@app.route('/items/<int:item_id>/purchase', methods=['POST', 'OPTIONS'])
+def purchase_item(item_id):
+    """Mark an item as sold."""
+    
+    # Manually handle the OPTIONS preflight request to guarantee a 200 OK
+    if request.method == 'OPTIONS':
+        return jsonify({'message': 'CORS Preflight OK'}), 200
+
+    data = request.get_json()
+    buyer_id = data.get('buyer_id')
+
+    if not buyer_id:
+        return jsonify({"error": "Missing buyer_id"}), 400
+
+    conn = db.get_db_connection()
+    cursor = conn.cursor()
+    
+    # Check if available
+    item = cursor.execute('SELECT status FROM Items WHERE id = ?', (item_id,)).fetchone()
+    if not item:
+        conn.close()
+        return jsonify({"error": "Item not found"}), 404
+        
+    if item['status'] != 'available':
+        conn.close()
+        return jsonify({"error": "Item already sold"}), 400
+
+    # Mark sold
+    cursor.execute(
+        'UPDATE Items SET status = "sold", buyer_id = ? WHERE id = ?', 
+        (buyer_id, item_id)
+    )
+    conn.commit()
+    conn.close()
+    return jsonify({"message": "Purchase successful"}), 200
+
+@app.route('/uploads/<filename>')
+def uploaded_file(filename):
+    """Serve uploaded image files."""
+    from flask import send_from_directory
+    return send_from_directory(app.config['UPLOAD_FOLDER'], filename)
 
 
 @app.route('/users', methods=['GET'])
@@ -90,12 +181,17 @@ def get_users_route():
         examples:
           application/json:
             {"users": [
-              {"id": "gds22007", "name": "Garrett", "verified": "yes"},
-              {"id": "sag21033", "name": "Samarth", "verified": "no"},
-              {"id": "yas22021", "name": "Yash", "verified": "yes"}
+              {"uid": 999, "name": "Garrett", "verified": 1},
+              {"uid": 998, "name": "Samarth", "verified": 0},
+              {"uid": 997, "name": "Yash", "verified": 1}
             ]}
     """
-    return jsonify({"users": users.get_all_users()})
+    conn = db.get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute("SELECT uid, username, email, verified FROM Users")
+    users_data = cursor.fetchall()
+    conn.close()
+    return jsonify([dict(user) for user in users_data])
 
 
 @app.route('/users/<string:user_id>', methods=['GET'])
@@ -120,65 +216,238 @@ def get_user_route(user_id):
         examples:
           application/json: {"error": "User not found"}
     """
-    user = users.get_user(user_id)
+    conn = db.get_db_connection()
+    user = conn.execute('SELECT uid, username, email, verified FROM Users WHERE uid = ?', (user_id,)).fetchone()
+    conn.close()
     if user:
-        return jsonify(user)
+        return jsonify(dict(user))
     return jsonify({"error": "User not found"}), 404
-
 
 @app.route('/items', methods=['POST'])
 def create_item():
     """
-    Create a new item in the marketplace.
+    Create a new item in the marketplace with optional image upload.
     ---
     tags:
       - Items
+    consumes:
+      - multipart/form-data
     parameters:
-      - name: body
-        in: body
+      - in: formData
+        name: name
+        type: string
         required: true
-        schema:
-          type: object
-          required:
-            - name
-            - price
-          properties:
-            name:
-              type: string
-            description:
-              type: string
-            price:
-              type: number
-            owner_id:
-              type: integer
+        description: Item name
+      - in: formData
+        name: description
+        type: string
+        required: false
+        description: Item description
+      - in: formData
+        name: price
+        type: number
+        required: true
+        description: Item price
+      - in: formData
+        name: owner_id
+        type: integer
+        required: false
+        description: Owner user ID
+      - in: formData
+        name: image
+        type: file
+        required: false
+        description: Item image file
     responses:
       201:
         description: Item created successfully.
+      400:
+        description: Missing required fields or invalid file.
+    """
+    # Handle multipart/form-data
+    name = request.form.get('name')
+    description = request.form.get('description')
+    price_str = request.form.get('price')
+    owner_id_str = request.form.get('owner_id')
+    
+    # Convert price and owner_id
+    try:
+        price = float(price_str) if price_str else None
+        owner_id = int(owner_id_str) if owner_id_str else None
+    except (ValueError, TypeError):
+        return jsonify({"error": "Invalid price or owner_id format"}), 400
+
+    # Image Upload
+    image_path = None
+    if 'image' in request.files:
+        file = request.files['image']
+        if file and file.filename and allowed_file(file.filename):
+            filename = secure_filename(file.filename)
+            import time
+            timestamp = int(time.time())
+            filename = f"{timestamp}_{filename}"
+            filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+            file.save(filepath)
+            image_path = filepath
+
+    if not name or price is None or not owner_id:
+        return jsonify({"error": "Missing required fields: name, price, owner_id"}), 400
+
+    db.insert_item(name, description, price, owner_id, image_path)
+    return jsonify({'message': 'Item created successfully'}), 201
+
+@app.route('/MyListings', methods=['POST'])
+def get_user_listings():
+    """Get all items posted for sale by the current user (My Sales)
+    ---
+    tags:
+      - Items
+    summary: Retrieve all items a user has posted for sale (Seller = owner_id)
+    parameters:
+      - in: body
+        name: body
+        schema:
+          type: object
+          required: [user_id]
+          properties:
+            user_id:
+              type: integer
+              description: ID of the user whose sales to retrieve (The Seller ID)
+    responses:
+      200:
+        description: A list of items posted by the user
+      400:
+        description: Missing required fields
     """
     data = request.get_json()
-    name = data.get('name')
-    description = data.get('description')
-    price = data.get('price')
-    owner_id = data.get('owner_id')
+    user_id = data.get('user_id')
+    
+    if not user_id:
+        return jsonify({"error": "Missing required field: user_id"}), 400
 
-    if not name or description is None or price is None:
+    conn = db.get_db_connection()
+    # Fetch all items where the owner_id (Seller) matches the user_id
+    items_db = conn.execute('SELECT * FROM Items WHERE owner_id = ?', (user_id,)).fetchall()
+    conn.close()
+    return jsonify([dict(row) for row in items_db])
+
+@app.route('/MyPurchases', methods=['POST'])
+def get_user_purchases():
+    """Get all items purchased by the current user (My Purchases)
+    ---
+    tags:
+      - Items
+    summary: Retrieve all items a user has purchased (Buyer = buyer_id)
+    parameters:
+      - in: body
+        name: body
+        schema:
+          type: object
+          required: [user_id]
+          properties:
+            user_id:
+              type: integer
+              description: ID of the user whose purchases to retrieve (The Buyer ID)
+    responses:
+      200:
+        description: A list of items purchased by the user
+      400:
+        description: Missing required fields
+    """
+    data = request.get_json()
+    user_id = data.get('user_id')
+    
+    if not user_id:
+        return jsonify({"error": "Missing required field: user_id"}), 400
+
+    conn = db.get_db_connection()
+    # Fetch all items where the buyer_id matches the user_id and the item is sold
+    items_db = conn.execute('SELECT * FROM Items WHERE buyer_id = ? AND status = "sold"', (user_id,)).fetchall()
+    conn.close()
+    return jsonify([dict(row) for row in items_db])
+
+@app.route('/create-account', methods=['POST'])
+def create_account():
+    data = request.get_json()
+    username = data.get("username")
+    email = data.get("email")
+    password = data.get("password")
+
+    if not username or not email or not password:
         return jsonify({"error": "Missing required fields"}), 400
 
     try:
-        conn = db.get_db_connection()
-        cursor = conn.cursor()
-        cursor.execute(
-            'INSERT INTO Items (name, description, price, owner_id) VALUES (?, ?, ?, ?)',
-            (name, description, price, owner_id)
-        )
-        new_id = cursor.lastrowid
-        conn.commit()
-        conn.close()
-        return jsonify({'id': new_id, 'message': 'Item created successfully'}), 201
-    except Exception as e: # pylint: disable=broad-exception-caught
-        print(f"Error inserting item: {e}")
-        return jsonify({"error": "Failed to create item"}), 500
+        db.add_user(username, email, password)
+        return jsonify({"message": "Account created successfully"}), 201
+    except Exception as e:
+        print(f"Error creating user: {e}")
+        return jsonify({"error": "User already exists or invalid data"}), 400
 
+
+@app.route('/login', methods=['POST'])
+def login():
+    data = request.get_json()
+    username_or_email = data.get("username_or_email")
+    password = data.get("password")
+
+    # validate_user should return the user record or None
+    user = db.validate_user(username_or_email, password)
+
+    if user:
+        return jsonify({
+            "message": "Login successful",
+            "uid": user["uid"],
+            "username": user["username"],
+            "verified": bool(user["verified"])
+        }), 200
+    else:
+        return jsonify({"error": "Invalid credentials"}), 401
+
+# --- CART ROUTES ---
+
+@app.route('/cart/<int:user_id>', methods=['GET'])
+def get_cart(user_id):
+    """Get cart items for a specific user (uid)."""
+    cart_items = db.get_user_cart(user_id)
+    return jsonify(cart_items)
+
+@app.route('/cart/add', methods=['POST'])
+def add_item_to_cart():
+    """Add item to user's cart."""
+    data = request.get_json()
+    user_id = data.get('user_id')
+    item_id = data.get('item_id')
+    
+    if not user_id or not item_id:
+        return jsonify({"error": "Missing user_id or item_id"}), 400
+        
+    try:
+        db.add_to_cart(user_id, item_id)
+        return jsonify({"message": "Added to cart"}), 200
+    except Exception as e:
+        print(f"Error adding to cart: {e}") # Log the error to terminal
+        return jsonify({"error": str(e)}), 400 # Send error to frontend
+
+@app.route('/cart/remove', methods=['POST'])
+def remove_item_from_cart():
+    """Remove item from user's cart."""
+    data = request.get_json()
+    user_id = data.get('user_id')
+    item_id = data.get('item_id')
+    
+    try:
+        db.remove_from_cart_db(user_id, item_id)
+        return jsonify({"message": "Removed from cart"}), 200
+    except Exception as e:
+        return jsonify({"error": str(e)}), 400
+
+@app.route('/cart/clear', methods=['POST'])
+def clear_cart_route():
+    """Clear user's cart."""
+    data = request.get_json()
+    user_id = data.get('user_id')
+    db.clear_user_cart(user_id)
+    return jsonify({"message": "Cart cleared"}), 200
 
 if __name__ == '__main__':
     app.run(host='0.0.0.0', port=5000, debug=True)
