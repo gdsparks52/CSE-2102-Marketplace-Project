@@ -5,7 +5,7 @@
 .store-body {
     flex: 1;
     padding-top: 60px;
-    padding-bottom: 60px;
+    padding-bottom: 10px;
     margin-top: 70px;
     background-color: #f8f9fa;
     box-sizing: border-box;

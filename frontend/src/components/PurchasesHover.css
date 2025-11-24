@@ -1,0 +1,129 @@
+/* OVERLAY (IDENTICAL TO ListingsHover) */
+.purchases-hover-overlay {
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, 0.45);
+    backdrop-filter: blur(2px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: 90px;
+    overflow: hidden;
+    z-index: 3000;
+    animation: fadeInOverlay 0.22s ease-out forwards;
+}
+
+/* MAIN BOX (IDENTICAL SIZE & STYLE) */
+.purchases-hover-box {
+    width: 1000px;
+    height: 488px;
+    background: white;
+    border-radius: 20px;
+    padding: 30px;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px 70px rgba(0, 0, 0, 0.2);
+    animation: fadeInBox 0.28s ease-out forwards;
+}
+
+/* CLOSE BUTTON (IDENTICAL) */
+.purchases-hover-close-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    font-weight: 600;
+    border-radius: 6px;
+    transition: background 0.15s ease;
+}
+
+.purchases-hover-close-btn svg {
+    color: black;
+}
+
+.purchases-hover-close-btn:hover {
+    background: #b5b5b5;
+}
+
+/* CONTENT LAYOUT (IDENTICAL) */
+.purchases-hover-content {
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+}
+
+/* LEFT IMAGE (IDENTICAL) */
+.purchases-hover-image {
+    width: 488px;
+    height: 488px;
+    object-fit: cover;
+    border-radius: 12px;
+}
+
+/* RIGHT SIDE TEXT (IDENTICAL MINUS REMOVED ROWS) */
+.purchases-hover-text {
+    display: flex;
+    flex-direction: column;
+    margin-left: 30px;
+    margin-top: 5px;
+    width: 380px;
+}
+
+.hover-line {
+    font-size: 1rem;
+    color: rgb(54, 54, 54);
+    margin-bottom: 6px;
+}
+
+.hover-value-blue {
+    color: #007bff;
+    font-weight: 700;
+}
+
+.hover-value-bold {
+    color: rgb(31, 141, 21);
+    font-weight: 700;
+}
+
+/* DESCRIPTION BOX (IDENTICAL) */
+.hover-description-box {
+    width: 360px;
+    height: 150px;
+    padding: 10px;
+    margin-top: 6px;
+    border: 2px solid rgb(54, 54, 54);
+    border-radius: 10px;
+    overflow-y: auto;
+}
+
+/* Scrollbar (IDENTICAL) */
+.hover-description-box::-webkit-scrollbar {
+    width: 10px;
+}
+.hover-description-box::-webkit-scrollbar-track {
+    background: transparent;
+}
+.hover-description-box::-webkit-scrollbar-thumb {
+    background: #797979;
+    border-radius: 10px;
+}
+.hover-description-box {
+    scrollbar-width: thin;
+    scrollbar-color: #797979 transparent;
+}
+
+/* FADE ANIMATIONS (IDENTICAL) */
+@keyframes fadeInOverlay {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+@keyframes fadeInBox {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}

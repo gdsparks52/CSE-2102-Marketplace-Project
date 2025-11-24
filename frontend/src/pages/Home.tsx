@@ -38,7 +38,7 @@ const Home: React.FC = () => {
       .catch((err) => console.error("Error fetching recommended items:", err));
   }, []);
 
-  // Fetch last 3 purchases
+  // Fetch last 3 purchases (top 3 rows in DB order)
   useEffect(() => {
     if (user) {
       fetch("http://localhost:5000/MyPurchases", {
@@ -48,10 +48,8 @@ const Home: React.FC = () => {
       })
         .then((res) => res.json())
         .then((data: Item[]) => {
-          if (data.length > 0) {
-            const sorted = data.sort((a, b) => b.id - a.id);
-            setLatestPurchases(sorted.slice(0, 3));
-          }
+          // Take exactly the first 3 in DB order
+          setLatestPurchases(data.slice(0, 3));
         })
         .catch((err) => console.error("Error fetching purchases:", err));
     }
@@ -159,15 +157,7 @@ const Home: React.FC = () => {
                     price={item.price}
                     description={item.description}
                     owner_id={item.owner_id}
-                    onClick={() =>
-                      setSelectedItem({
-                        ...item,
-                        title: item.name,
-                        imageUrl: item.image_path
-                          ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
-                          : "https://placehold.co/180x180?text=No+Image",
-                      })
-                    }
+                    onClick={() => navigate("/MyPurchases")}  // Click → MyPurchases
                   />
                 ))
               ) : (
@@ -214,6 +204,7 @@ const Home: React.FC = () => {
         </div>
       </main>
 
+      {/* Hover kept ONLY for recommended section */}
       <StoreHover isOpen={!!selectedItem} onClose={() => setSelectedItem(null)}>
         {selectedItem && (
           <div className="hover-box-content">
