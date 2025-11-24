@@ -1,75 +1,53 @@
+:root {
+    --card-height: 150px; 
+}
+
 .store-body {
     flex: 1;
-    padding: 20px;
-    margin-top: 80px;
+    padding-top: 60px;
+    padding-bottom: 60px;
+    margin-top: 70px;
     background-color: #f8f9fa;
     box-sizing: border-box;
-
-    /* prevent horizontal scroll entirely */
-    overflow-x: hidden;
-
-    /* scroll only when vertical content requires it */
     overflow-y: auto;
-
-    /* REQUIRED so the centered empty state box positions correctly */
+    overflow-x: hidden;
+    max-height: calc(100vh - 70px - 80px - 80px);
     position: relative;
 }
 
-/* --- 2 COLUMN GRID --- */
+/* --- 2 COLUMN GRID (CENTERED) --- */
 .store-grid {
     display: grid;
-
-    grid-template-columns: repeat(2, 650px);
-
+    grid-template-columns: repeat(auto-fit, minmax(600px, 600px));
     justify-content: center;
     justify-items: center;
-
     column-gap: 30px;
     row-gap: 20px;
-
     width: 100%;
-    padding: 20px;
+    padding: 0;
     margin: 0 auto;
-
-    /* prevents phantom height issues when empty */
-    min-height: calc(100vh - 180px);
 }
 
-.empty-store-box {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    transform: translate(-50%, calc(-50% - 80px));  /* moved up by 80px */
-
-    width: 320px;
-    padding: 22px;
-
-    border-radius: 12px;
-    border: 2px solid rgb(54, 54, 54);
-    background-color: white;
-
-    text-align: center;
+/* NEW — SIMPLE EMPTY TEXT (NO BOX) */
+.empty-store-text {
+    margin-left: 10px;
+    margin-top: 5px;
     font-size: 1rem;
     color: rgb(54, 54, 54);
-
-    box-shadow: 0 4px 10px rgba(0,0,0,0.1);
 }
 
 /* MAIN CARD LAYOUT */
 .item-card {
-    width: 100%;
-    max-width: 600px;
-
+    width: 560px;
+    height: var(--card-height);
     background-color: white;
     border-radius: 10px;
     border: 2px solid rgb(149, 149, 149);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-
     display: flex;
     flex-direction: row;
     align-items: center;
     padding: 15px;
-
     transition: transform 0.2s;
 }
 
@@ -80,7 +58,8 @@
 
 .item-card-image {
     width: 130px;
-    height: 130px;
+    height: 100%;
+    max-height: 130px;
     border: 2px solid rgb(149, 149, 149);
     object-fit: cover;
     border-radius: 8px;
@@ -90,7 +69,7 @@
     margin-left: 5px;
 }
 
-/* MIDDLE CONTENT */
+/* Middle content */
 .item-card-content {
     flex-grow: 1;
     display: flex;
@@ -116,7 +95,7 @@
     margin-bottom: 10px;
 }
 
-/* RIGHT BUTTON COLUMN */
+/* Button column */
 .item-card-buttons {
     display: flex;
     flex-direction: column;
@@ -130,11 +109,9 @@
 .buy-now-button {
     width: 110px;
     height: 30px;
-
     display: flex;
     justify-content: center;
     align-items: center;
-
     padding: 0;
     border: none;
     border-radius: 5px;
@@ -164,10 +141,12 @@
 /* MOBILE */
 @media (max-width: 768px) {
     .store-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr !important;
     }
 
     .item-card {
+        width: 90%;
+        height: auto;
         flex-direction: column;
         text-align: center;
         align-items: center;
@@ -178,4 +157,19 @@
         justify-content: center;
         margin-top: 10px;
     }
+}
+
+/* CUSTOM SCROLLBAR */
+.store-body::-webkit-scrollbar {
+    width: 10px;
+}
+
+.store-body::-webkit-scrollbar-thumb {
+    background-color: rgb(54, 54, 54);
+    border-radius: 10px;
+}
+
+.store-body {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(54, 54, 54) transparent;
 }

@@ -7,7 +7,6 @@ import StoreHover from "../components/StoreHover";
 import { useCart } from "../context/CartContext";
 import "./Store.css";
 
-// Define the shape of data coming from the Python Backend
 interface StoreItem {
   id: number;
   name: string;
@@ -21,7 +20,6 @@ const Store: React.FC = () => {
   const [items, setItems] = useState<StoreItem[]>([]);
   const { user } = useAuth();
 
-  // --- STORE HOVER LOGIC ---
   const [selectedItem, setSelectedItem] = useState<any | null>(null);
 
   const { addToCart, buyItems } = useCart();
@@ -61,7 +59,6 @@ const Store: React.FC = () => {
     }
   };
 
-  // --- FETCH ITEMS FROM BACKEND ---
   useEffect(() => {
     const fetchUrl = user
       ? `http://localhost:5000/items?exclude_owner_id=${user.uid}`
@@ -80,7 +77,6 @@ const Store: React.FC = () => {
       <Header title="Store" />
 
       <div className="store-body">
-        {/* ---- 2-COLUMN GRID ---- */}
         <div className="store-grid">
           {items.length > 0 ? (
             items.map((item) => (
@@ -108,14 +104,13 @@ const Store: React.FC = () => {
               />
             ))
           ) : (
-            <div className="empty-store-box">
+            <p className="empty-store-text">
               No items available in the store right now.
-            </div>
+            </p>
           )}
         </div>
       </div>
 
-      {/* STORE HOVER POPUP */}
       <StoreHover isOpen={!!selectedItem} onClose={() => setSelectedItem(null)}>
         {selectedItem && (
           <div className="hover-box-content">
