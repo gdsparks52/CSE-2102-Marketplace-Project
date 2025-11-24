@@ -52,7 +52,7 @@ def test_create_item(client):
     assert item is not None
     assert item['price'] == 9.99
     assert item['owner_id'] == 100
-    
+
 def test_get_nonexistent_item(client):
     """Tests retrieving a non-existent item from the /items/<item_id> endpoint."""
     response = client.get('/items/999')
