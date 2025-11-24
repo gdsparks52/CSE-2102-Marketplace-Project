@@ -17,23 +17,23 @@ interface Item {
 const API_BASE_URL = "http://localhost:5000";
 
 const MyListings: React.FC = () => {
-  const { user } = useAuth();
+  const { user } = useAuth();                       // current logged-in user
   const [listings, setListings] = useState<Item[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true);     // loading state while fetching
   const [error, setError] = useState<string | null>(null);
 
-  // Hover popup state
+  // Hover popup selection state
   const [selectedItem, setSelectedItem] = useState<Item | null>(null);
 
+  // Fetch all listings created by this user
   useEffect(() => {
     const fetchMyListings = async () => {
       if (!user) return;
+
       try {
         const res = await fetch(`${API_BASE_URL}/MyListings`, {
           method: "POST",
-          headers: {
-            "Content-Type": "application/json",
-          },
+          headers: { "Content-Type": "application/json" },
           body: JSON.stringify({ user_id: user.uid }),
         });
 
@@ -52,6 +52,7 @@ const MyListings: React.FC = () => {
     fetchMyListings();
   }, [user]);
 
+  // Loading screen layout
   if (loading) {
     return (
       <div className="sales-page">
@@ -64,6 +65,7 @@ const MyListings: React.FC = () => {
     );
   }
 
+  // Error screen layout
   if (error) {
     return (
       <div className="sales-page">
@@ -83,6 +85,7 @@ const MyListings: React.FC = () => {
       <main className="sales-content">
         <h2>My Listings ({listings.length})</h2>
 
+        {/* If no items exist */}
         {listings.length === 0 ? (
           <p>You haven't posted any items yet.</p>
         ) : (
@@ -91,7 +94,7 @@ const MyListings: React.FC = () => {
               <div
                 key={item.id}
                 className="sale-item-card"
-                onClick={() => setSelectedItem(item)}  // ← OPEN HOVER
+                onClick={() => setSelectedItem(item)}      // open hover on click
                 style={{ cursor: "pointer" }}
               >
                 <img
@@ -117,6 +120,7 @@ const MyListings: React.FC = () => {
                     {item.description || "No description provided."}
                   </p>
 
+                  {/* Status label */}
                   <p className={`sale-item-status status-${item.status}`}>
                     Status: <strong>{item.status.toUpperCase()}</strong>
                   </p>
@@ -127,7 +131,7 @@ const MyListings: React.FC = () => {
         )}
       </main>
 
-      {/* HOVER POPUP */}
+      {/* Hover preview popup for selected listing */}
       <ListingsHover
         isOpen={!!selectedItem}
         onClose={() => setSelectedItem(null)}
@@ -143,8 +147,8 @@ const MyListings: React.FC = () => {
               }
             : null
         }
-        sellerUsername=""   // ← BLANK AS YOU REQUESTED
-        onRemove={() => {}} // ← DOES NOTHING
+        sellerUsername=""     // intentionally blank
+        onRemove={() => {}}   // not implemented yet
       />
 
       <Footer />

@@ -1,6 +1,6 @@
 import React from "react";
 
-interface HomepageItemProps {
+interface HomepageItemProps { /*Homepage item props*/
   id: number;
   imageUrl: string;
   title: string;
@@ -18,14 +18,18 @@ const HomepageItem: React.FC<HomepageItemProps> = ({
   onClick
 }) => {
   return (
-    <div 
-      className="homepage-item" 
-      onClick={onClick} 
-      style={{ cursor: "pointer" }}
+    <div
+      className="homepage-item"
+      onClick={onClick}
+      style={{ cursor: "pointer" }} /*Clickable card*/
     >
-      <img src={imageUrl} alt={title} className="homepage-item-image" />
+      <img
+        src={imageUrl}
+        alt={title}
+        className="homepage-item-image"
+      /> {/*Item image*/}
 
-      <div className="homepage-item-content">
+      <div className="homepage-item-content"> {/*Text content*/}
         <h3 className="homepage-item-title">{title}</h3>
         <p className="homepage-item-price">${price.toFixed(2)}</p>
         <p className="homepage-item-description">{description}</p>

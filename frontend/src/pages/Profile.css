@@ -1,34 +1,27 @@
-.profile-container {
+.profile-container { /* main wrapper for profile page */
   display: flex;
   flex-direction: column;
   align-items: center;
   justify-content: flex-start;
-
   background-color: white;
 
-  /* Fix: fill full page area under header & above footer */
+  /* occupies area between header + footer */
   min-height: calc(100vh - 120px);
 
-  /* Normal padding */
   padding: 40px;
 }
 
-
-/* NEW WRAPPER — controls position of icon + buttons */
+/* positions profile picture + settings buttons together */
 .profile-content-wrapper {
   display: flex;
   flex-direction: column;
   align-items: center;
   width: 100%;
-
-  /* Move the whole content up/down */
-  margin-top: 55px;      
-
-  /* Space between icon and buttons */
-  gap: 40px;              
+  margin-top: 55px;  /* vertical offset */
+  gap: 40px;         /* spacing between picture and button list */
 }
 
-/* Left: Profile picture */
+/* left section holding the user profile picture */
 .profile-left {
   display: flex;
   flex-direction: column;
@@ -36,7 +29,7 @@
   gap: 12px;
 }
 
-.profile-pic-wrapper {
+.profile-pic-wrapper { /* circular picture container */
   width: 200px;
   height: 200px;
   border-radius: 50%;
@@ -48,24 +41,25 @@
   background-color: #f3f4f6;
 }
 
-.profile-pic {
+.profile-pic { /* actual uploaded image */
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-.profile-placeholder {
+.profile-placeholder { /* fallback icon container */
   display: flex;
   justify-content: center;
   align-items: center;
 }
 
-.profile-svg {
+.profile-svg { /* default user icon */
   width: 48px;
   height: 48px;
   color: #4b5563;
 }
 
+/* upload button for changing profile picture */
 .upload-label {
   background-color: #e5e7eb;
   color: #111827;
@@ -80,11 +74,12 @@
   background-color: #d1d5db;
 }
 
+/* hides the native file input */
 .file-input {
   display: none;
 }
 
-/* Right: Buttons */
+/* right column containing all profile action buttons */
 .profile-right {
   display: flex;
   flex-direction: column;
@@ -93,6 +88,7 @@
   max-width: 400px;
 }
 
+/* each profile action button */
 .profile-button {
   display: flex;
   justify-content: space-between;
@@ -113,12 +109,12 @@
   background-color: #c7c7c7;
 }
 
-.icon {
+.icon { /* small right-side arrow icon */
   width: 24px;
   height: 24px;
 }
 
-/* Responsive layout */
+/* responsive adjustments for mobile */
 @media (max-width: 768px) {
   .profile-container {
     flex-direction: column;

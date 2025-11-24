@@ -1,69 +1,61 @@
-:root {
-    /* Overlay dim control */
+:root { /*Global hover modal variables*/
     --overlay-opacity: 0.45;
-  
+
     /* Box sizing */
     --box-width: 1000px;
     --box-height: 488px;
     --margin-top: 90px;
-  
+
     /* Box style */
     --box-padding: 30px;
     --box-radius: 20px;
     --box-shadow-blur: 70px;
     --box-shadow-alpha: 0.2;
-  
+
     /* Close button */
     --close-top: 15px;
     --close-right: 15px;
-  
-    /* IMAGE CONTROL */
+
+    /* Image */
     --hover-img-width: 488px;
     --hover-img-height: 488px;
     --hover-img-margin-left: 0px;
     --hover-img-margin-top: 0px;
-  
-    /* TEXT BLOCK CONTROL */
+
+    /* Right text block */
     --hover-text-margin-left: 30px;
     --hover-text-margin-top: 5px;
     --hover-text-width: 380px;
-  
-    /* TEXT LINE spacing */
+
+    /* Line spacing */
     --line-spacing: 6px;
-  
-    /* DESCRIPTION BOX CONTROL */
+
+    /* Description box */
     --description-box-width: 360px;
     --description-box-height: 150px;
     --description-box-padding: 10px;
     --description-box-margin-top: 6px;
     --description-box-border-width: 2px;
     --description-box-border-radius: 10px;
-  
-    /* BUTTON ROW CONTROL */
+
+    /* Bottom buttons */
     --hover-buttons-margin-top: 20px;
     --hover-buttons-gap: 20px;
     --hover-buttons-justify: flex-start;
 }
 
-/* ======================================= */
-/* FADE ANIMATIONS (NO SCALE)              */
-/* ======================================= */
-
+/* Animations */
 @keyframes fadeInOverlay {
     from { opacity: 0; }
     to { opacity: 1; }
 }
-
 @keyframes fadeInBox {
     from { opacity: 0; }
     to { opacity: 1; }
 }
 
-/* ======================================= */
-/* OVERLAY                                 */
-/* ======================================= */
-
-.hover-overlay {
+/* Overlay */
+.hover-overlay { /*Background dimmer*/
     position: fixed;
     inset: 0;
     width: 100vw;
@@ -76,16 +68,11 @@
     padding-top: var(--margin-top);
     overflow: hidden;
     z-index: 3000;
-
-    /* Smooth fade-in */
     animation: fadeInOverlay 0.22s ease-out forwards;
 }
 
-/* ======================================= */
-/* MAIN HOVER BOX                          */
-/* ======================================= */
-
-.hover-box {
+/* Main Hover Box */
+.hover-box { /*Central popup*/
     width: var(--box-width);
     height: var(--box-height);
     background: white;
@@ -96,16 +83,11 @@
     flex-direction: column;
     box-shadow: 0 6px var(--box-shadow-blur)
         rgba(0, 0, 0, var(--box-shadow-alpha));
-
-    /* Smooth fade-in (no transform) */
     animation: fadeInBox 0.28s ease-out forwards;
 }
 
-/* ======================================= */
-/* CLOSE BUTTON                             */
-/* ======================================= */
-
-.hover-close-btn {
+/* Close Button */
+.hover-close-btn { /*Top-right X*/
     position: absolute;
     color: black;
     top: var(--close-top);
@@ -119,22 +101,18 @@
     cursor: pointer;
     transition: background 0.15s ease;
 }
-  
 .hover-close-btn:hover {
     background: #b5b5b5;
 }
 
-/* ======================================= */
-/* INNER CONTENT LAYOUT                    */
-/* ======================================= */
-
-.hover-box-content {
+/* Content Layout */
+.hover-box-content { /*Image + text side-by-side*/
     display: flex;
     flex-direction: row;
     flex: 1;
 }
 
-/* LEFT IMAGE */
+/* Left Image */
 .hover-box-image {
     width: var(--hover-img-width);
     height: var(--hover-img-height);
@@ -144,7 +122,7 @@
     margin-top: var(--hover-img-margin-top);
 }
 
-/* RIGHT TEXT BLOCK */
+/* Right Text Block */
 .hover-box-text {
     display: flex;
     flex-direction: column;
@@ -153,51 +131,40 @@
     width: var(--hover-text-width);
 }
 
-/* Standard text line */
+/* Text Line */
 .hover-line {
     font-size: 1rem;
     color: rgb(54, 54, 54);
     margin-bottom: var(--line-spacing);
 }
-
-/* Bold labels */
 .hover-line b {
     font-weight: 700;
 }
 
-/* SPECIAL: ITEM NAME VALUE — blue + bold */
+/* Highlighted Values */
 .hover-value-blue {
     color: #007bff;
     font-weight: 700;
 }
-
-/* SPECIAL: PRICE VALUE — bold */
 .hover-value-bold {
     font-weight: 700;
     color: rgb(31, 141, 21);
 }
 
-/* ======================================= */
-/* DESCRIPTION BOX                         */
-/* ======================================= */
-
+/* Description Box */
 .hover-description-box {
     width: var(--description-box-width);
     height: var(--description-box-height);
-  
     padding: var(--description-box-padding);
     margin-top: var(--description-box-margin-top);
-  
     border: var(--description-box-border-width) solid rgb(54, 54, 54);
     border-radius: var(--description-box-border-radius);
-  
     color: rgb(54, 54, 54);
     font-size: 1rem;
-  
     overflow-y: auto;
 }
 
-/* SCROLLBAR (track removed) */
+/* Scrollbar */
 .hover-description-box::-webkit-scrollbar {
     width: 10px;
 }
@@ -213,19 +180,15 @@
     scrollbar-color: #797979 transparent;
 }
 
-
-/* ======================================= */
-/* BUTTON ROW                              */
-/* ======================================= */
-
-.hover-box-bottom-buttons {
+/* Button Row */
+.hover-box-bottom-buttons { /*Lower action buttons*/
     display: flex;
     justify-content: var(--hover-buttons-justify);
     flex-direction: row;
     gap: var(--hover-buttons-gap);
     margin-top: var(--hover-buttons-margin-top);
 }
-  
+
 .hover-add-btn,
 .hover-buy-btn {
     width: 150px;
@@ -236,15 +199,14 @@
     font-size: 1rem;
     font-weight: 600;
 }
-  
-/* Match store button colors */
+
 .hover-add-btn {
     background-color: #ddb8b4;
 }
 .hover-add-btn:hover {
     background-color: #c4a29f;
 }
-  
+
 .hover-buy-btn {
     background-color: rgba(13, 119, 30, 0.514);
 }

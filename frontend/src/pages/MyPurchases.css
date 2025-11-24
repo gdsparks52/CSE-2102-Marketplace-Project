@@ -1,4 +1,4 @@
-/* --- Global Styles --- */
+/* --- Global layout for the Purchases page --- */
 .purchases-page {
     display: flex;
     flex-direction: column;
@@ -6,16 +6,17 @@
     background-color: #f8f9fa;
 }
 
+/* Main content wrapper */
 .purchases-content {
     flex-grow: 1;
     padding: 30px 20px;
-    padding-top: 80px; 
+    padding-top: 80px;      /* Pushes title below the header */
     max-width: 1200px;
     width: 100%;
     margin: 0 auto;
 }
 
-/* Title (same as MyListings) */
+/* Page title */
 .purchases-content h2 {
     font-size: 24px;
     font-weight: 600;
@@ -25,7 +26,7 @@
     padding-bottom: 10px;
 }
 
-/* Error box */
+/* Error banner */
 .error-message {
     color: #dc3545;
     background-color: #f8d7da;
@@ -36,22 +37,88 @@
     margin-top: 20px;
 }
 
-/* --- Horizontal Scroll (IDENTICAL TO MyListings) --- */
+/* --- Horizontal scrolling container for purchase cards --- */
 .purchases-list {
     display: flex;
     flex-direction: row;
     gap: 20px;
     list-style: none;
     padding: 0;
-
     overflow-x: auto;
     overflow-y: hidden;
-    padding-bottom: 30px; 
+    padding-bottom: 30px;
     scroll-behavior: smooth;
     white-space: nowrap;
 }
 
-/* Scrollbar identical */
+/* --- Individual purchase card (same structure as Listings) --- */
+.purchase-item-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    width: 350px;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+    overflow: hidden;
+    transition: transform 0.2s, box-shadow 0.2s;
+    display: flex;
+    flex-direction: column;
+    flex-shrink: 0;
+}
+
+.purchase-item-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+}
+
+/* Item image */
+.purchase-item-image {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    border-bottom: 1px solid #e9ecef;
+}
+
+/* Details section */
+.purchase-item-details {
+    padding: 15px;
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+}
+
+.purchase-item-details h3 {
+    font-size: 20px;
+    color: #007bff;
+    margin-bottom: 8px;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+/* Price label */
+.purchase-item-price {
+    font-size: 18px;
+    font-weight: 700;
+    color: #28a745;
+    margin-bottom: 5px;
+}
+
+/* Description with ellipsis */
+.purchase-item-desc {
+    font-size: 14px;
+    color: #6c757d;
+    margin-bottom: 15px;
+
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+
+    overflow: hidden;
+    text-overflow: ellipsis;
+    word-break: break-word;
+    max-width: 100%;
+}
+
+/* --- Custom Scrollbar Styling --- */
 .purchases-list::-webkit-scrollbar {
     height: 10px;
 }
@@ -70,81 +137,13 @@
     background: rgb(85, 85, 85);
 }
 
+/* Firefox scrollbar */
 .purchases-list {
     scrollbar-width: thin;
     scrollbar-color: rgb(54, 54, 54) #b5b5b5;
 }
 
-/* --- Card (IDENTICAL to MyListings sale-item-card) --- */
-.purchase-item-card {
-    background-color: #ffffff;
-    border-radius: 12px;
-    width: 300px;
-    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-    overflow: hidden;
-    transition: transform 0.2s, box-shadow 0.2s;
-
-    display: flex;
-    flex-direction: column;
-    flex-shrink: 0;
-}
-
-.purchase-item-card:hover {
-    transform: translateY(-3px);
-    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-}
-
-/* Image identical size */
-.purchase-item-image {
-    width: 100%;
-    height: 200px;
-    object-fit: cover;
-    border-bottom: 1px solid #e9ecef;
-}
-
-/* Details box identical */
-.purchase-item-details {
-    padding: 15px;
-    display: flex;
-    flex-direction: column;
-    flex-grow: 1;
-}
-
-/* Name identical */
-.purchase-item-details h3 {
-    font-size: 20px;
-    color: #007bff;
-    margin-bottom: 8px;
-
-    white-space: nowrap;
-    overflow: hidden;
-    text-overflow: ellipsis;
-}
-
-/* Price identical to MyListings price */
-.purchase-item-price {
-    font-size: 18px;
-    font-weight: 700;
-    color: #28a745;
-    margin-bottom: 5px;
-}
-
-/* Description identical to MyListings */
-.purchase-item-desc {
-    font-size: 14px;
-    color: #6c757d;
-    margin-bottom: 15px;
-
-    display: -webkit-box;
-    -webkit-line-clamp: 2;
-    -webkit-box-orient: vertical;
-
-    overflow: hidden;
-    text-overflow: ellipsis;
-    word-break: break-word;
-    max-width: 100%;
-}
-
+/* Default text style */
 .purchases-content p {
     color: black;
 }

@@ -1,44 +1,55 @@
-.store-body {
-    flex: 1;
-    padding: 20px;
-    margin-top: 80px;
-    background-color: #f8f9fa;
-    box-sizing: border-box;
+:root {
+    /* Shared card height variable */
+    --card-height: 150px; 
 }
 
-/* --- FIX: 2 COLUMN GRID WITH PROPER SPACING --- */
+/* Main scrollable body area under header/footer */
+.store-body {
+    flex: 1;
+    padding-top: 60px;
+    padding-bottom: 10px;
+    margin-top: 70px;
+    background-color: #f8f9fa;
+    box-sizing: border-box;
+    overflow-y: auto;
+    overflow-x: hidden;
+    max-height: calc(100vh - 70px - 80px - 80px);
+    position: relative;
+}
+
+/* Two-column centered grid for store cards */
 .store-grid {
     display: grid;
-
-    /* 2 equal columns that fit your 700px cards */
-    grid-template-columns: repeat(2, 650px);
-
+    grid-template-columns: repeat(auto-fit, minmax(600px, 600px));
     justify-content: center;
     justify-items: center;
-
-    column-gap: 30px;   /* horizontal gap between columns */
-    row-gap: 20px;      /* vertical gap between cards */
-
+    column-gap: 30px;
+    row-gap: 20px;
     width: 100%;
-    padding: 20px;
+    padding: 0;
     margin: 0 auto;
 }
 
-/* MAIN CARD LAYOUT */
-.item-card {
-    width: 100%;
-    max-width: 600px;
+/* Simple empty-store message */
+.empty-store-text {
+    margin-left: 10px;
+    margin-top: 5px;
+    font-size: 1rem;
+    color: rgb(54, 54, 54);
+}
 
+/* Main store item card */
+.item-card {
+    width: 560px;
+    height: var(--card-height);
     background-color: white;
     border-radius: 10px;
     border: 2px solid rgb(149, 149, 149);
     box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-
     display: flex;
-    flex-direction: row; 
-    align-items: center; 
+    flex-direction: row;
+    align-items: center;
     padding: 15px;
-
     transition: transform 0.2s;
 }
 
@@ -47,19 +58,21 @@
     box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
+/* Item image style */
 .item-card-image {
     width: 130px;
-    height: 130px;
-    border: 2   px solid rgb(149, 149, 149);
-    object-fit: cover;  
+    height: 100%;
+    max-height: 130px;
+    border: 2px solid rgb(149, 149, 149);
+    object-fit: cover;
     border-radius: 8px;
     margin-right: 20px;
+    margin-left: 5px;
     flex-shrink: 0;
     margin-top: 5px;
-    margin-left: 5px;
 }
 
-/* MIDDLE CONTENT */
+/* Middle column text block */
 .item-card-content {
     flex-grow: 1;
     display: flex;
@@ -85,17 +98,17 @@
     margin-bottom: 10px;
 }
 
-/* RIGHT BUTTON COLUMN */
+/* Right-side button column */
 .item-card-buttons {
     display: flex;
     flex-direction: column;
-    justify-content: center;   /* vertically centered */
-    align-items: flex-end;     /* pushed right */
+    justify-content: center;
+    align-items: flex-end;
     gap: 10px;
     margin-right: 10px;
 }
 
-/* make both buttons same size */
+/* Add / Buy buttons */
 .add-to-cart-button,
 .buy-now-button {
     width: 110px;
@@ -103,7 +116,6 @@
     display: flex;
     justify-content: center;
     align-items: center;
-
     padding: 0;
     border: none;
     border-radius: 5px;
@@ -112,33 +124,33 @@
     font-weight: 600;
 }
 
-/* cart button */
 .add-to-cart-button {
     background-color: #ddb8b4;
-    color: rgb(0, 0, 0);
+    color: black;
 }
 
 .add-to-cart-button:hover {
     background-color: #c4a29f;
 }
 
-/* buy now button */
 .buy-now-button {
     background-color: rgba(13, 119, 30, 0.514);
-    color: rgb(0, 0, 0);
+    color: black;
 }
 
 .buy-now-button:hover {
     background-color: rgba(3, 114, 3, 0.63);
 }
 
-/* MOBILE */
+/* Mobile responsive layout */
 @media (max-width: 768px) {
     .store-grid {
-        grid-template-columns: 1fr;
+        grid-template-columns: 1fr !important;
     }
 
     .item-card {
+        width: 90%;
+        height: auto;
         flex-direction: column;
         text-align: center;
         align-items: center;
@@ -149,4 +161,19 @@
         justify-content: center;
         margin-top: 10px;
     }
+}
+
+/* Custom scrollbar */
+.store-body::-webkit-scrollbar {
+    width: 10px;
+}
+
+.store-body::-webkit-scrollbar-thumb {
+    background-color: rgb(54, 54, 54);
+    border-radius: 10px;
+}
+
+.store-body {
+    scrollbar-width: thin;
+    scrollbar-color: rgb(54, 54, 54) transparent;
 }

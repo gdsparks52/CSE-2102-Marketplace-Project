@@ -1,10 +1,12 @@
+/* Main page wrapper for posting an item */
 .post-item-page {
-  padding-top: 60px;
-  padding-bottom: 60px;
+  padding-top: 60px;          /* space for header */
+  padding-bottom: 60px;       /* space for footer */
   min-height: 100vh;
   box-sizing: border-box;
 }
 
+/* Flexible layout for image + form sections */
 .post-item-content {
   display: flex;
   flex-wrap: wrap;
@@ -13,7 +15,7 @@
   justify-content: center;
 }
 
-/* LEFT: image upload */
+/* --- LEFT SIDE: Image Upload Area --- */
 .image-upload {
   flex: 1 1 250px;
   display: flex;
@@ -21,6 +23,7 @@
   align-items: center;
 }
 
+/* Placeholder before image is uploaded */
 .image-placeholder {
   display: flex;
   width: 100%;
@@ -38,13 +41,14 @@
   overflow: hidden;
 }
 
+/* Displayed preview image */
 .image-preview {
   width: 100%;
   height: 100%;
   object-fit: cover;
 }
 
-/* RIGHT SIDE FORM */
+/* --- RIGHT SIDE: Form Fields --- */
 .post-form {
   flex: 2 1 350px;
   display: flex;
@@ -54,7 +58,7 @@
   margin-top: 30px;
 }
 
-/* Labels */
+/* Label text above inputs */
 .post-form label {
   color: rgb(54, 54, 54);
   font-weight: 500;
@@ -64,13 +68,14 @@
   gap: 4px;
 }
 
-/* NAME + PRICE ROW */
+/* Name & Price side-by-side */
 .row-two {
   display: flex;
   gap: 20px;
   width: 100%;
 }
 
+/* Half-width column inside row */
 .half-field {
   flex: 1;
   display: flex;
@@ -79,7 +84,7 @@
   color: rgb(54, 54, 54);
 }
 
-/* Universal input style */
+/* Standard input appearance */
 .text-input {
   width: 100%;
   height: 40px;
@@ -97,7 +102,7 @@
   opacity: 1;
 }
 
-/* TEXTAREA */
+/* Multi-line item description */
 .text-area {
   width: 100%;
   height: 100px;
@@ -119,7 +124,7 @@
   color: #7a7a7a;
 }
 
-/* Character counter */
+/* Live character count */
 .char-count {
   font-size: 0.85rem;
   color: rgb(54, 54, 54);
@@ -127,13 +132,13 @@
   margin-top: -6px;
 }
 
-/* TAG INPUT BAR (WRAPPER) */
+/* Wrapper for Tag Input */
 .tag-input-wrapper {
   position: relative;
   width: 100%;
 }
 
-/* Actual tag input */
+/* Text input for tags */
 .tag-input {
   width: 100%;
   height: 40px;
@@ -141,7 +146,7 @@
   border-radius: 12px;
   border: none;
   padding: 12px 14px;
-  padding-right: 120px;
+  padding-right: 120px;      /* room for “Max 5” text */
   font-size: 1rem;
   color: black;
   box-sizing: border-box;
@@ -151,7 +156,7 @@
   color: #7a7a7a;
 }
 
-/* (Max tags: 5) — inside bar */
+/* “Max 5 tags” indicator */
 .tag-limit-text {
   position: absolute;
   right: 14px;
@@ -161,7 +166,7 @@
   color: rgb(54, 54, 54);
 }
 
-/* TAG LIST BOX */
+/* Display container for added tags */
 .tag-list-box {
   border: 2px solid rgb(54, 54, 54);
   border-radius: 8px;
@@ -173,7 +178,7 @@
   margin-top: 10px;
 }
 
-/* Individual tag bubble */
+/* Single tag bubble */
 .tag-bubble {
   background-color: #BE9A98;
   color: rgb(54, 54, 54);
@@ -192,20 +197,17 @@
   cursor: pointer;
 }
 
-/* BUTTON */
+/* Submit button */
 .submit-button {
   width: 100%;
   height: 40px;
   background-color: #BE9A98;
   color: rgb(54, 54, 54);
-
   display: flex;
   justify-content: center;
   align-items: center;
-
   border: none;
   border-radius: 12px;
-
   font-size: 1.1rem;
   font-weight: 700;
   cursor: pointer;
