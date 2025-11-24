@@ -372,7 +372,7 @@ def create_account():
     try:
         db.add_user(username, email, password)
         return jsonify({"message": "Account created successfully"}), 201
-    except Exception as e:
+    except Exception as e: # pylint: disable=broad-exception-caught
         print(f"Error creating user: {e}")
         return jsonify({"error": "User already exists or invalid data"}), 400
 
@@ -392,8 +392,6 @@ def login():
             "username": user["username"],
             "verified": bool(user["verified"])
         }), 200
-    else:
-        return jsonify({"error": "Invalid credentials"}), 401
 
 # --- CART ROUTES ---
 
@@ -416,7 +414,7 @@ def add_item_to_cart():
     try:
         db.add_to_cart(user_id, item_id)
         return jsonify({"message": "Added to cart"}), 200
-    except Exception as e:
+    except Exception as e: # pylint: disable=broad-exception-caught
         print(f"Error adding to cart: {e}") # Log the error to terminal
         return jsonify({"error": str(e)}), 400 # Send error to frontend
 
@@ -430,7 +428,7 @@ def remove_item_from_cart():
     try:
         db.remove_from_cart_db(user_id, item_id)
         return jsonify({"message": "Removed from cart"}), 200
-    except Exception as e:
+    except Exception as e: # pylint: disable=broad-exception-caught
         return jsonify({"error": str(e)}), 400
 
 @app.route('/cart/clear', methods=['POST'])
