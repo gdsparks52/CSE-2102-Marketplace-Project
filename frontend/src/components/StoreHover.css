@@ -1,0 +1,215 @@
+:root { /*Global hover modal variables*/
+    --overlay-opacity: 0.45;
+
+    /* Box sizing */
+    --box-width: 1000px;
+    --box-height: 488px;
+    --margin-top: 90px;
+
+    /* Box style */
+    --box-padding: 30px;
+    --box-radius: 20px;
+    --box-shadow-blur: 70px;
+    --box-shadow-alpha: 0.2;
+
+    /* Close button */
+    --close-top: 15px;
+    --close-right: 15px;
+
+    /* Image */
+    --hover-img-width: 488px;
+    --hover-img-height: 488px;
+    --hover-img-margin-left: 0px;
+    --hover-img-margin-top: 0px;
+
+    /* Right text block */
+    --hover-text-margin-left: 30px;
+    --hover-text-margin-top: 5px;
+    --hover-text-width: 380px;
+
+    /* Line spacing */
+    --line-spacing: 6px;
+
+    /* Description box */
+    --description-box-width: 360px;
+    --description-box-height: 150px;
+    --description-box-padding: 10px;
+    --description-box-margin-top: 6px;
+    --description-box-border-width: 2px;
+    --description-box-border-radius: 10px;
+
+    /* Bottom buttons */
+    --hover-buttons-margin-top: 20px;
+    --hover-buttons-gap: 20px;
+    --hover-buttons-justify: flex-start;
+}
+
+/* Animations */
+@keyframes fadeInOverlay {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+@keyframes fadeInBox {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Overlay */
+.hover-overlay { /*Background dimmer*/
+    position: fixed;
+    inset: 0;
+    width: 100vw;
+    height: 100vh;
+    background: rgba(0, 0, 0, var(--overlay-opacity));
+    backdrop-filter: blur(2px);
+    display: flex;
+    justify-content: center;
+    align-items: flex-start;
+    padding-top: var(--margin-top);
+    overflow: hidden;
+    z-index: 3000;
+    animation: fadeInOverlay 0.22s ease-out forwards;
+}
+
+/* Main Hover Box */
+.hover-box { /*Central popup*/
+    width: var(--box-width);
+    height: var(--box-height);
+    background: white;
+    border-radius: var(--box-radius);
+    padding: var(--box-padding);
+    position: relative;
+    display: flex;
+    flex-direction: column;
+    box-shadow: 0 6px var(--box-shadow-blur)
+        rgba(0, 0, 0, var(--box-shadow-alpha));
+    animation: fadeInBox 0.28s ease-out forwards;
+}
+
+/* Close Button */
+.hover-close-btn { /*Top-right X*/
+    position: absolute;
+    color: black;
+    top: var(--close-top);
+    right: var(--close-right);
+    background: none;
+    border: none;
+    padding: 4px 8px;
+    border-radius: 6px;
+    font-size: 20px;
+    font-weight: 600;
+    cursor: pointer;
+    transition: background 0.15s ease;
+}
+.hover-close-btn:hover {
+    background: #b5b5b5;
+}
+
+/* Content Layout */
+.hover-box-content { /*Image + text side-by-side*/
+    display: flex;
+    flex-direction: row;
+    flex: 1;
+}
+
+/* Left Image */
+.hover-box-image {
+    width: var(--hover-img-width);
+    height: var(--hover-img-height);
+    object-fit: cover;
+    border-radius: 12px;
+    margin-left: var(--hover-img-margin-left);
+    margin-top: var(--hover-img-margin-top);
+}
+
+/* Right Text Block */
+.hover-box-text {
+    display: flex;
+    flex-direction: column;
+    margin-left: var(--hover-text-margin-left);
+    margin-top: var(--hover-text-margin-top);
+    width: var(--hover-text-width);
+}
+
+/* Text Line */
+.hover-line {
+    font-size: 1rem;
+    color: rgb(54, 54, 54);
+    margin-bottom: var(--line-spacing);
+}
+.hover-line b {
+    font-weight: 700;
+}
+
+/* Highlighted Values */
+.hover-value-blue {
+    color: #007bff;
+    font-weight: 700;
+}
+.hover-value-bold {
+    font-weight: 700;
+    color: rgb(31, 141, 21);
+}
+
+/* Description Box */
+.hover-description-box {
+    width: var(--description-box-width);
+    height: var(--description-box-height);
+    padding: var(--description-box-padding);
+    margin-top: var(--description-box-margin-top);
+    border: var(--description-box-border-width) solid rgb(54, 54, 54);
+    border-radius: var(--description-box-border-radius);
+    color: rgb(54, 54, 54);
+    font-size: 1rem;
+    overflow-y: auto;
+}
+
+/* Scrollbar */
+.hover-description-box::-webkit-scrollbar {
+    width: 10px;
+}
+.hover-description-box::-webkit-scrollbar-track {
+    background: transparent;
+}
+.hover-description-box::-webkit-scrollbar-thumb {
+    background: #797979;
+    border-radius: 10px;
+}
+.hover-description-box {
+    scrollbar-width: thin;
+    scrollbar-color: #797979 transparent;
+}
+
+/* Button Row */
+.hover-box-bottom-buttons { /*Lower action buttons*/
+    display: flex;
+    justify-content: var(--hover-buttons-justify);
+    flex-direction: row;
+    gap: var(--hover-buttons-gap);
+    margin-top: var(--hover-buttons-margin-top);
+}
+
+.hover-add-btn,
+.hover-buy-btn {
+    width: 150px;
+    height: 40px;
+    border-radius: 6px;
+    border: none;
+    cursor: pointer;
+    font-size: 1rem;
+    font-weight: 600;
+}
+
+.hover-add-btn {
+    background-color: #ddb8b4;
+}
+.hover-add-btn:hover {
+    background-color: #c4a29f;
+}
+
+.hover-buy-btn {
+    background-color: rgba(13, 119, 30, 0.514);
+}
+.hover-buy-btn:hover {
+    background-color: rgba(3, 114, 3, 0.63);
+}
