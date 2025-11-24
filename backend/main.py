@@ -96,29 +96,15 @@ def get_item_route(item_id):
         examples:
           application/json: {"error": "Item not found"}
     """
-    data = request.get_json()
-    buyer_id = data.get('buyer_id')
-
-    if not buyer_id:
-        return jsonify({"error": "Missing buyer_id"}), 400
-
     conn = db.get_db_connection()
-    cursor = conn.cursor()
-
-    # Check if item is available
-    item = cursor.execute('SELECT status FROM Items WHERE id = ?', (item_id,)).fetchone()
-    if not item or item['status'] != 'available':
-        conn.close()
-        return jsonify({"error": "Item not available"}), 400
-
-    # Update item status
-    cursor.execute(
-        'UPDATE Items SET status = "sold", buyer_id = ? WHERE id = ?', 
-        (buyer_id, item_id)
-    )
-    conn.commit()
+    item = conn.execute(
+        'SELECT * FROM Items WHERE id = ?', (item_id,)
+    ).fetchone()
     conn.close()
-    return jsonify({"message": "Purchase successful"}), 200
+
+    if item:
+        return jsonify(dict(item))
+    return jsonify({"error": "Item not found"}), 404
 
 @app.route('/items/<int:item_id>/purchase', methods=['POST', 'OPTIONS'])
 def purchase_item(item_id):
