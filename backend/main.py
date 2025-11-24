@@ -60,7 +60,7 @@ def get_items_route():
     # return jsonify([dict(row) for row in items_db])
 
     exclude_owner_id = request.args.get('exclude_owner_id')
-    
+
     conn = db.get_db_connection()
     cursor = conn.cursor()
 
@@ -73,7 +73,7 @@ def get_items_route():
     else:
         # Show all available items
         cursor.execute('SELECT * FROM Items WHERE status = "available"')
-        
+
     items_db = cursor.fetchall()
     conn.close()
     return jsonify([dict(row) for row in items_db])
@@ -100,7 +100,6 @@ def get_item_route(item_id):
         examples:
           application/json: {"error": "Item not found"}
     """
-    """Mark an item as sold."""
     data = request.get_json()
     buyer_id = data.get('buyer_id')
 
@@ -109,7 +108,7 @@ def get_item_route(item_id):
 
     conn = db.get_db_connection()
     cursor = conn.cursor()
-    
+
     # Check if item is available
     item = cursor.execute('SELECT status FROM Items WHERE id = ?', (item_id,)).fetchone()
     if not item or item['status'] != 'available':
@@ -128,7 +127,7 @@ def get_item_route(item_id):
 @app.route('/items/<int:item_id>/purchase', methods=['POST', 'OPTIONS'])
 def purchase_item(item_id):
     """Mark an item as sold."""
-    
+
     # Manually handle the OPTIONS preflight request to guarantee a 200 OK
     if request.method == 'OPTIONS':
         return jsonify({'message': 'CORS Preflight OK'}), 200
@@ -141,13 +140,13 @@ def purchase_item(item_id):
 
     conn = db.get_db_connection()
     cursor = conn.cursor()
-    
+
     # Check if available
     item = cursor.execute('SELECT status FROM Items WHERE id = ?', (item_id,)).fetchone()
     if not item:
         conn.close()
         return jsonify({"error": "Item not found"}), 404
-        
+
     if item['status'] != 'available':
         conn.close()
         return jsonify({"error": "Item already sold"}), 400
@@ -166,7 +165,6 @@ def uploaded_file(filename):
     """Serve uploaded image files."""
     from flask import send_from_directory
     return send_from_directory(app.config['UPLOAD_FOLDER'], filename)
-
 
 @app.route('/users', methods=['GET'])
 def get_users_route():
@@ -193,7 +191,6 @@ def get_users_route():
     conn.close()
     return jsonify([dict(user) for user in users_data])
 
-
 @app.route('/users/<string:user_id>', methods=['GET'])
 def get_user_route(user_id):
     """Get user by ID
@@ -217,7 +214,8 @@ def get_user_route(user_id):
           application/json: {"error": "User not found"}
     """
     conn = db.get_db_connection()
-    user = conn.execute('SELECT uid, username, email, verified FROM Users WHERE uid = ?', (user_id,)).fetchone()
+    user = conn.execute('SELECT uid, username, email, verified FROM Users WHERE uid = ?', 
+                        (user_id,)).fetchone()
     conn.close()
     if user:
         return jsonify(dict(user))
@@ -269,7 +267,7 @@ def create_item():
     description = request.form.get('description')
     price_str = request.form.get('price')
     owner_id_str = request.form.get('owner_id')
-    
+
     # Convert price and owner_id
     try:
         price = float(price_str) if price_str else None
@@ -321,7 +319,7 @@ def get_user_listings():
     """
     data = request.get_json()
     user_id = data.get('user_id')
-    
+
     if not user_id:
         return jsonify({"error": "Missing required field: user_id"}), 400
 
@@ -356,13 +354,14 @@ def get_user_purchases():
     """
     data = request.get_json()
     user_id = data.get('user_id')
-    
+
     if not user_id:
         return jsonify({"error": "Missing required field: user_id"}), 400
 
     conn = db.get_db_connection()
     # Fetch all items where the buyer_id matches the user_id and the item is sold
-    items_db = conn.execute('SELECT * FROM Items WHERE buyer_id = ? AND status = "sold"', (user_id,)).fetchall()
+    items_db = conn.execute('SELECT * FROM Items WHERE buyer_id = ? AND status = "sold"', 
+                            (user_id,)).fetchall()
     conn.close()
     return jsonify([dict(row) for row in items_db])
 
@@ -382,7 +381,6 @@ def create_account():
     except Exception as e:
         print(f"Error creating user: {e}")
         return jsonify({"error": "User already exists or invalid data"}), 400
-
 
 @app.route('/login', methods=['POST'])
 def login():
@@ -417,10 +415,10 @@ def add_item_to_cart():
     data = request.get_json()
     user_id = data.get('user_id')
     item_id = data.get('item_id')
-    
+
     if not user_id or not item_id:
         return jsonify({"error": "Missing user_id or item_id"}), 400
-        
+
     try:
         db.add_to_cart(user_id, item_id)
         return jsonify({"message": "Added to cart"}), 200
@@ -434,7 +432,7 @@ def remove_item_from_cart():
     data = request.get_json()
     user_id = data.get('user_id')
     item_id = data.get('item_id')
-    
+
     try:
         db.remove_from_cart_db(user_id, item_id)
         return jsonify({"message": "Removed from cart"}), 200

@@ -63,19 +63,25 @@ def initialize_database():
 
             # Seed sample data
             cursor.execute(
-                "INSERT INTO Users (uid, username, email, password, verified) VALUES (?, ?, ?, ?, ?)",
+                "INSERT INTO Users (uid, username, email, password, verified) "
+                "VALUES (?, ?, ?, ?, ?)",
                 (100, 'admin', 'admin@example.com', 'admin_pass', 1)
             )
 
             sample_items = [
-                ('Blue Backpack', 'Used once, great condition. Perfect for books.', 25.00, 100, 'backpack.jpg'),
-                ('Graphing Calculator', 'TI-84 Plus, works perfectly. Includes cover.', 60.50, 100, 'calculator.jpg'),
-                ('Desk Lamp', 'LED lamp, white color. Adjustable neck.', 10.00, 100, 'lamp.jpg'),
-                ('UConn Hoodie', 'Size M, lightly worn. Go Huskies!', 15.00, 100, 'hoodie.jpg'),
+                ('Blue Backpack', 'Used once, great condition. Perfect for books.', 
+                 25.00, 100, 'backpack.jpg'),
+                ('Graphing Calculator', 'TI-84 Plus, works perfectly. Includes cover.', 
+                 60.50, 100, 'calculator.jpg'),
+                ('Desk Lamp', 'LED lamp, white color. Adjustable neck.', 
+                 10.00, 100, 'lamp.jpg'),
+                ('UConn Hoodie', 'Size M, lightly worn. Go Huskies!', 
+                 15.00, 100, 'hoodie.jpg'),
             ]
-            
+
             cursor.executemany(
-                "INSERT INTO Items (name, description, price, owner_id, image_path) VALUES (?, ?, ?, ?, ?)",
+                "INSERT INTO Items (name, description, price, owner_id, image_path)"
+                "VALUES (?, ?, ?, ?, ?)",
                 sample_items
             )
 
@@ -104,43 +110,47 @@ def migrate_database():
     try:
         conn = get_db_connection()
         cursor = conn.cursor()
-        
+
         # Check and add new columns to Items table
         cursor.execute("PRAGMA table_info(Items)")
         columns = [column[1] for column in cursor.fetchall()]
-        
+
         if 'image_path' not in columns:
             cursor.execute('ALTER TABLE Items ADD COLUMN image_path TEXT')
             print("Added image_path column to Items table.")
-        
+
         if 'status' not in columns:
             cursor.execute('ALTER TABLE Items ADD COLUMN status TEXT DEFAULT "available"')
             print("Added status column to Items table.")
-        
+
         if 'created_at' not in columns:
-            cursor.execute('ALTER TABLE Items ADD COLUMN created_at DATETIME DEFAULT CURRENT_TIMESTAMP')
+            cursor.execute(
+                'ALTER TABLE Items ADD COLUMN created_at DATETIME DEFAULT CURRENT_TIMESTAMP')
             print("Added created_at column to Items table.")
-        
+
         if 'updated_at' not in columns:
-            cursor.execute('ALTER TABLE Items ADD COLUMN updated_at DATETIME DEFAULT CURRENT_TIMESTAMP')
+            cursor.execute(
+                'ALTER TABLE Items ADD COLUMN updated_at DATETIME DEFAULT CURRENT_TIMESTAMP')
             print("Added updated_at column to Items table.")
-        
+
         if 'buyer_id' not in columns:
             cursor.execute('ALTER TABLE Items ADD COLUMN buyer_id INTEGER')
             print("Added buyer_id column to Items table.")
-        
+
         conn.commit()
         conn.close()
     except sqlite3.Error as e:
         print(f"Migration error: {e}")
 
-def insert_item(name: str, description: str, price: float, owner_id: int = None, image_path: str = None):
+def insert_item(name: str, description: str, price: float, owner_id: int = None, image_path: 
+                str = None):
     """Inserts a new item into the Items table."""
     try:
         conn = get_db_connection()
         cursor = conn.cursor()
         cursor.execute(
-            "INSERT INTO Items (name, description, price, owner_id, image_path) VALUES (?, ?, ?, ?, ?)",
+            "INSERT INTO Items (name, description, price, owner_id, image_path)"
+            "VALUES (?, ?, ?, ?, ?)",
             (name, description, price, owner_id, image_path)
         )
         conn.commit()
@@ -188,7 +198,7 @@ def validate_user(username_or_email: str, password: str) -> bool:
     )
     user = cursor.fetchone()
     conn.close()
-    
+
     if user:
         return dict(user)  # return the row as a dict with id, username, etc.
     return None
@@ -199,19 +209,18 @@ def add_to_cart(user_id, item_id):
     """Adds an item to the user's cart or updates quantity."""
     conn = get_db_connection()
     cursor = conn.cursor()
-    
+
     # Check if item already in cart
     cursor.execute("SELECT * FROM Cart WHERE user_id = ? AND item_id = ?", (user_id, item_id))
     existing = cursor.fetchone()
-    
+
     if existing:
         cursor.execute("UPDATE Cart SET quantity = quantity + 1 WHERE id = ?", (existing['id'],))
     else:
         cursor.execute("INSERT INTO Cart (user_id, item_id) VALUES (?, ?)", (user_id, item_id))
-    
+
     conn.commit()
     conn.close()
-
 
 def get_user_cart(user_id):
     """Retrieves cart items joined with item details."""
@@ -228,7 +237,6 @@ def get_user_cart(user_id):
     conn.close()
     return [dict(item) for item in items]
 
-
 def remove_from_cart_db(user_id, item_id):
     """Removes a specific item from the cart."""
     conn = get_db_connection()
@@ -236,7 +244,6 @@ def remove_from_cart_db(user_id, item_id):
     cursor.execute("DELETE FROM Cart WHERE user_id = ? AND item_id = ?", (user_id, item_id))
     conn.commit()
     conn.close()
-
 
 def clear_user_cart(user_id):
     """Deletes all items in a user's cart."""
