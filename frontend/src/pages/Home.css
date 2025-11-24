@@ -1,378 +1,398 @@
-/* Entire Home page container (page-level wrapper) */
-.home-page {
-  display: flex;
-  flex-direction: column;
-  height: 100vh; /*Full viewport height*/
-  padding-top: 60px;  /*Header space*/
-  padding-bottom: 60px; /*Footer space*/
-  box-sizing: border-box;
-  background-color: white;
-}
-
-/* Main body (scroll-safe flex container) */
-.home-body {
-  height: calc(100vh - 120px); /*Between header + footer*/
-  flex: 1;
-  display: flex;
-  flex-direction: column;
-  background-color: white;
-  min-height: 0;
-  overflow: hidden; /*Prevents expansion issues*/
-}
-
-/* ---------- TOP SECTION (Recommended Items) ---------- */
-.home-recommended-section {
-  flex: 0 0 45%; /*Fixed height ratio*/
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  min-height: 0;
-}
-
-.recommended-label { /*Section title*/
-  font-weight: 500;
-  font-size: 1.1rem;
-  margin-left: 17px;
-  margin-bottom: 5px;
-  color: rgb(54, 54, 54);
-}
-
-/* When no recommended items exist */
-.no-recommendations-text {
-  margin-left: 17px;
-  margin-top: 5px;
-  font-size: 0.95rem;
-  color: rgb(54, 54, 54);
-}
-
-/* ---------- Recommended item card (upper list) ---------- */
-.home-recommended-section .homepage-item {
-  width: 690px;
-  height: 150px;
-  background-color: white;
-  border-radius: 10px;
-  border: 2px solid rgb(149, 149, 149);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 15px;
-
-  transition: transform 0.2s;
-  margin-left: 10px;
-  margin-right: 10px;
-  margin-bottom: -170px; /*Pulls card upward to maintain layout*/
-}
-
-.home-recommended-section .homepage-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-}
-
-/* Recommended item image */
-.home-recommended-section .homepage-item-image {
-  width: 130px;
-  height: 130px;
-  object-fit: cover;
-  border-radius: 8px;
-  margin-right: 20px;
-  margin-left: 5px;
-  border: 1px solid rgb(149, 149, 149);
-}
-
-/* Recommended item text block */
-.home-recommended-section .homepage-item-content {
-  flex-grow: 1;
-  display: flex;
-  flex-direction: column;
-}
-
-.home-recommended-section .homepage-item-title {
-  font-size: 1.2rem;
-  color: #007bff;
-  margin: 0 0 5px 0;
-}
-
-.home-recommended-section .homepage-item-price {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: rgb(54, 54, 54);
-  margin: 0 0 10px 0;
-}
-
-.home-recommended-section .homepage-item-description {
-  font-size: 0.9rem;
-  color: rgb(54, 54, 54);
-  margin-bottom: 10px;
-}
-
-/* Recommended item buttons (Add/Buy) */
-.home-recommended-section .homepage-item-buttons {
-  display: flex;
-  flex-direction: column;
-  align-items: flex-end;
-  justify-content: center;
-  gap: 10px;
-  margin-right: 10px;
-}
-
-/* Add button */
-.home-recommended-section .homepage-add-button,
-.home-recommended-section .homepage-buy-button {
-  width: 110px;
-  height: 30px;
-  border: none;
-  padding: 0;
-  border-radius: 5px;
-  cursor: pointer;
-  font-size: 0.9rem;
-  font-weight: 600;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-.home-recommended-section .homepage-add-button {
-  background-color: #ddb8b4;
-  color: black;
-}
-.home-recommended-section .homepage-add-button:hover {
-  background-color: #c4a29f;
-}
-
-/* Buy button */
-.home-recommended-section .homepage-buy-button {
-  background-color: rgba(13, 119, 30, 0.514);
-  color: black;
-}
-.home-recommended-section .homepage-buy-button:hover {
-  background-color: rgba(3, 114, 3, 0.63);
-}
-
-/* ---------- BOTTOM SECTION (Purchases + Notifications) ---------- */
-.home-other-section {
-  flex: 0 0 55%; /*Bottom half of screen*/
-  display: flex;
-  flex-direction: row;
-  background-color: #f5f5f5;
-  padding: 10px;
-
-  min-height: 0;
-  overflow: hidden;
-  margin-top: -65px; /*Visual alignment adjustment*/
-}
-
-/* ---------- LEFT COLUMN: Latest Purchases ---------- */
-.home-latest-purchases {
-  flex: 0.55;
-  background-color: white;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-
-  min-height: 0;
-  overflow: hidden;
-}
-
-.latest-purchases-label { /*Title*/
-  font-weight: 500;
-  font-size: 1.1rem;
-  margin-left: 3px;
-  margin-top: -5px;
-  margin-bottom: 10px;
-  color: rgb(54, 54, 54);
-}
-
-.no-purchases-text { /*Shown when empty*/
-  margin-left: 3px;
-  margin-top: 5px;
-  font-size: 0.95rem;
-  color: rgb(54, 54, 54);
-}
-
-/* Scrollable list of purchased items */
-.latest-purchases-scroll {
-  flex: 1;
-  min-height: 0;
-  overflow-y: auto;
-  padding-right: 5px;
-}
-
-/* Scrollbar */
-.latest-purchases-scroll::-webkit-scrollbar {
-  width: 7px;
-}
-.latest-purchases-scroll::-webkit-scrollbar-thumb {
-  background: rgb(149, 149, 149);
-  border-radius: 10px;
-}
-
-/* Purchase item card */
-.purchase-item {
-  width: 690px;
-  height: 150px;
-  background-color: white;
-  border-radius: 10px;
-  border: 2px solid rgb(149, 149, 149);
-  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
-
-  display: flex;
-  flex-direction: row;
-  align-items: center;
-  padding: 15px;
-
-  transition: transform 0.2s;
-  margin-bottom: 10px;
-  overflow: hidden;
-}
-
-.purchase-item:hover {
-  transform: translateY(-2px);
-  box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
-}
-
-/* Purchase item image */
-.purchase-item-image {
-  width: 130px !important;
-  height: 130px !important;
-  max-width: 130px !important;
-  max-height: 130px !important;
-  object-fit: cover;
-
-  flex-shrink: 0;
-  border-radius: 8px;
-  margin-right: 20px;
-  margin-left: 5px;
-  border: 1px solid rgb(149, 149, 149);
-}
-
-/* Purchase item text */
-.purchase-item-content {
-  flex-grow: 1;
-  min-width: 0;
-  display: flex;
-  flex-direction: column;
-}
-
-.purchase-item-title {
-  font-size: 1.2rem;
-  color: #007bff;
-  margin: 0 0 5px 0;
-  white-space: nowrap;
-  overflow: hidden;
-  text-overflow: ellipsis;
-}
-
-.purchase-item-price {
-  font-size: 1.1rem;
-  font-weight: 700;
-  color: rgb(54, 54, 54);
-  margin: 0 0 10px 0;
-}
-
-.purchase-item-description {
-  font-size: 0.9rem;
-  color: rgb(54, 54, 54);
-  overflow: hidden;
-  text-overflow: ellipsis;
-
-  display: -webkit-box;
-  -webkit-line-clamp: 2; /*Limit description lines*/
-  -webkit-box-orient: vertical;
-}
-
-/* ---------- RIGHT COLUMN: Notifications panel ---------- */
-.home-notifications {
-  flex: 0.45;
-  background-color: white;
-  padding: 20px;
-  display: flex;
-  flex-direction: column;
-  gap: 25px;
-  min-height: 0;
-}
-
-.notifications-label {
-  font-weight: 500;
-  font-size: 1.1rem;
-  margin-left: 2px;
-  margin-top: -5px;
-  margin-bottom: 10px;
-  color: rgb(54, 54, 54);
-}
-
-/* Notification grey container */
-.notifications-top-half {
-  flex: 0.8;
-  background-color: #e3e3e3;
-  border: 2px solid rgb(149, 149, 149);
-  border-radius: 6px;
-  margin-top: -30px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* Inner pink content area */
-.notifications-pink-box {
-  background-color: #ddb8b4;
-  width: 95%;
-  height: 75%;
-  border-radius: 6px;
-  border: 1px solid rgb(149, 149, 149);
-
-  display: flex;
-  flex-direction: column;
-  align-items: flex-start;
-  padding: 0;
-}
-
-/* Top text lines */
-.notifications-first-line {
-  flex: 1;
-  display: flex;
-  margin-top: 20px;
-  margin-bottom: -95px;
-  margin-left: 15px;
-  color: rgb(54, 54, 54);
-  font-size: clamp(0.25rem, 1vw, 1.4rem);
-  font-weight: 500;
-}
-
-.notifications-second-line {
-  flex: 1;
-  display: flex;
-  margin-bottom: -70px;
-  margin-left: 15px;
-  color: rgb(54, 54, 54);
-  font-size: clamp(0.1rem, 1vw, 1.25rem);
-  font-weight: 400;
-}
-
-/* Bottom half (2 green boxes) */
-.notifications-bottom-half {
-  flex: 0.6;
-  display: flex;
-  gap: 30px;
-}
-
-.notifications-bottom-left,
-.notifications-bottom-right {
-  flex: 0.5;
-  background-color: rgba(13, 119, 30, 0.514);
-  border: 2px solid rgb(149, 149, 149);
-  border-radius: 6px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-}
-
-/* Notification bottom text */
-.notif-bottom-text {
-  font-size: 1.1rem;
-  font-weight: 500;
-  text-align: center;
-  color: rgb(54, 54, 54);
-  margin: 0;
-}
+/* ============================
+   HOME PAGE LAYOUT CONTAINER
+   ============================ */
+   .home-page {
+    display: flex;
+    flex-direction: column;
+    height: 100vh; /* Lock full viewport height */
+    padding-top: 60px;
+    padding-bottom: 60px;
+    box-sizing: border-box;
+    background-color: white;
+  }
+  
+  /* Main body area between header and footer */
+  .home-body {
+    height: calc(100vh - 120px); /* Space left after header + footer */
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    background-color: white;
+    min-height: 0; /* Critical for flex overflow handling */
+    overflow: hidden;
+  }
+  
+  /* ============================
+     TOP: RECOMMENDED SECTION
+     ============================ */
+  .home-recommended-section {
+    flex: 0 0 45%; /* Fixed 45% vertical space */
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+  
+  .recommended-label {
+    font-weight: 500;
+    font-size: 1.1rem;
+    margin-left: 17px;
+    margin-top: 0;
+    margin-bottom: 5px;
+    color: rgb(54, 54, 54);
+  }
+  
+  /* Shown when no recommended items exist */
+  .no-recommendations-text {
+    margin-left: 17px;
+    margin-top: 5px;
+    font-size: 0.95rem;
+    color: rgb(54, 54, 54);
+  }
+  
+  /* ----- Recommended item card container ----- */
+  .home-recommended-section .homepage-item {
+    width: 690px;
+    height: 150px;
+    background-color: white;
+    border-radius: 10px;
+    border: 2px solid rgb(149, 149, 149);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  
+    display: flex;
+    flex: 1;
+    flex-direction: row;
+    align-items: center;
+    padding: 15px;
+  
+    transition: transform 0.2s;
+    margin-left: 10px;
+    margin-right: 10px;
+    margin-bottom: -170px; /* Keep card position tightly stacked */
+  }
+  
+  /* Hover effect */
+  .home-recommended-section .homepage-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+  
+  /* Image inside recommended card */
+  .home-recommended-section .homepage-item-image {
+    width: 130px;
+    height: 130px;
+    object-fit: cover;
+    border-radius: 8px;
+    margin-right: 20px;
+    margin-left: 5px;
+    border: 1px solid rgb(149, 149, 149);
+  }
+  
+  /* Content column inside card */
+  .home-recommended-section .homepage-item-content {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  .home-recommended-section .homepage-item-title {
+    font-size: 1.2rem;
+    color: #007bff;
+    margin: 0 0 5px 0;
+  }
+  
+  .home-recommended-section .homepage-item-price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: rgb(54, 54, 54);
+    margin: 0 0 10px 0;
+  }
+  
+  .home-recommended-section .homepage-item-description {
+    font-size: 0.9rem;
+    color: rgb(54, 54, 54);
+    margin-bottom: 10px;
+  }
+  
+  /* Buttons column */
+  .home-recommended-section .homepage-item-buttons {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: flex-end;
+    gap: 10px;
+    margin-right: 10px;
+  }
+  
+  .home-recommended-section .homepage-add-button,
+  .home-recommended-section .homepage-buy-button {
+    width: 110px;
+    height: 30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  
+    padding: 0;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    font-size: 0.9rem;
+    font-weight: 600;
+  }
+  
+  /* Add-to-cart button styling */
+  .home-recommended-section .homepage-add-button {
+    background-color: #ddb8b4;
+    color: black;
+  }
+  
+  .home-recommended-section .homepage-add-button:hover {
+    background-color: #c4a29f;
+  }
+  
+  /* Buy button styling */
+  .home-recommended-section .homepage-buy-button {
+    background-color: rgba(13, 119, 30, 0.514);
+    color: black;
+  }
+  
+  .home-recommended-section .homepage-buy-button:hover {
+    background-color: rgba(3, 114, 3, 0.63);
+  }
+  
+  /* ============================
+     BOTTOM SECTION (PURCHASES + NOTIFS)
+     ============================ */
+  .home-other-section {
+    flex: 0 0 55%; /* Remaining 55% */
+    display: flex;
+    flex-direction: row;
+    background-color: #f5f5f5;
+    padding: 10px;
+  
+    min-height: 0;
+    overflow: hidden;
+    margin-top: -65px; /* Pull upwards for compact appearance */
+  }
+  
+  /* ============================
+     LEFT COLUMN: LATEST PURCHASES
+     ============================ */
+  .home-latest-purchases {
+    flex: 0.55;
+    background-color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+  
+    min-height: 0;
+    overflow: hidden;
+  }
+  
+  .latest-purchases-label {
+    font-weight: 500;
+    font-size: 1.1rem;
+    margin-left: 3px;
+    margin-top: -5px;
+    margin-bottom: 10px;
+    color: rgb(54, 54, 54);
+  }
+  
+  /* Shown when no purchases exist */
+  .no-purchases-text {
+    margin-left: 3px;
+    margin-top: 5px;
+    font-size: 0.95rem;
+    color: rgb(54, 54, 54);
+  }
+  
+  /* Scrollable list of past purchases */
+  .latest-purchases-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: auto;
+    padding-right: 5px;
+  }
+  
+  /* Scrollbar styling */
+  .latest-purchases-scroll::-webkit-scrollbar {
+    width: 7px;
+  }
+  
+  .latest-purchases-scroll::-webkit-scrollbar-thumb {
+    background: rgb(149, 149, 149);
+    border-radius: 10px;
+  }
+  
+  /* Purchase item card layout */
+  .purchase-item {
+    width: 690px;
+    height: 150px;
+    background-color: white;
+    border-radius: 10px;
+    border: 2px solid rgb(149, 149, 149);
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
+  
+    display: flex;
+    flex-direction: row;
+    align-items: center;
+    padding: 15px;
+  
+    transition: transform 0.2s;
+    margin-bottom: 10px;
+    overflow: hidden; /* Prevent text overflow */
+  }
+  
+  .purchase-item:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
+  }
+  
+  /* Purchase item image */
+  .purchase-item-image {
+    width: 130px !important;
+    height: 130px !important;
+    max-width: 130px !important;
+    max-height: 130px !important;
+  
+    object-fit: cover;
+    flex-shrink: 0;
+    border-radius: 8px;
+    margin-right: 20px;
+    margin-left: 5px;
+    border: 1px solid rgb(149, 149, 149);
+  }
+  
+  /* Purchase item text container */
+  .purchase-item-content {
+    flex-grow: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+  }
+  
+  /* Title ellipsis handling */
+  .purchase-item-title {
+    font-size: 1.2rem;
+    color: #007bff;
+    margin: 0 0 5px 0;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+  
+  .purchase-item-price {
+    font-size: 1.1rem;
+    font-weight: 700;
+    color: rgb(54, 54, 54);
+    margin: 0 0 10px 0;
+  }
+  
+  /* Truncated description */
+  .purchase-item-description {
+    font-size: 0.9rem;
+    color: rgb(54, 54, 54);
+    overflow: hidden;
+    text-overflow: ellipsis;
+  
+    display: -webkit-box;
+    -webkit-line-clamp: 2;
+    -webkit-box-orient: vertical;
+  }
+  
+  /* ============================
+     RIGHT COLUMN: NOTIFICATIONS
+     ============================ */
+  .home-notifications {
+    flex: 0.45;
+    background-color: white;
+    padding: 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 25px;
+    min-height: 0;
+  }
+  
+  .notifications-label {
+    font-weight: 500;
+    font-size: 1.1rem;
+    margin-left: 2px;
+    margin-top: -5px;
+    margin-bottom: 10px;
+    color: rgb(54, 54, 54);
+  }
+  
+  /* Notifications top grey box */
+  .notifications-top-half {
+    flex: 0.8;
+    background-color: #e3e3e3;
+    border: 2px solid rgb(149, 149, 149);
+    border-radius: 6px;
+    margin-top: -30px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  /* Pink box inside notifications top area */
+  .notifications-pink-box {
+    background-color: #ddb8b4;
+    width: 95%;
+    height: 75%;
+    border-radius: 6px;
+    border: 1px solid rgb(149, 149, 149);
+  
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    align-items: flex-start;
+    padding: 0;
+  }
+  
+  .notifications-first-line {
+    flex: 1;
+    display: flex;
+    margin-top: 20px;
+    margin-bottom: -95px;
+    margin-left: 15px;
+    color: rgb(54, 54, 54);
+    font-size: clamp(0.25rem, 1vw, 1.4rem);
+    font-weight: 500;
+  }
+  
+  .notifications-second-line {
+    flex: 1;
+    display: flex;
+    margin-bottom: -70px;
+    margin-left: 15px;
+    color: rgb(54, 54, 54);
+    font-size: clamp(0.1rem, 1vw, 1.25rem);
+    font-weight: 400;
+  }
+  
+  /* Bottom notification boxes */
+  .notifications-bottom-half {
+    flex: 0.6;
+    display: flex;
+    gap: 30px;
+  }
+  
+  .notifications-bottom-left,
+  .notifications-bottom-right {
+    flex: 0.5;
+    background-color: rgba(13, 119, 30, 0.514);
+    border: 2px solid rgb(149, 149, 149);
+    border-radius: 6px;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+  }
+  
+  .notif-bottom-text {
+    font-size: 1.1rem;
+    font-weight: 500;
+    text-align: center;
+    color: rgb(54, 54, 54);
+    margin: 0;
+  }
+  

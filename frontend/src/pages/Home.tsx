@@ -9,7 +9,7 @@ import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
 
-/* Item shape returned from backend */
+/* Item shape coming from backend */
 interface Item {
   id: number;
   name: string;
@@ -22,41 +22,49 @@ interface Item {
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
-  const { user } = useAuth(); /*Current user*/
-  const { addToCart } = useCart(); /*Cart actions*/
+  const { user } = useAuth();
+  const { addToCart } = useCart();
 
-  /* State */
+  /* Recommended items shown at top */
   const [recommendedItems, setRecommendedItems] = useState<Item[]>([]);
+
+  /* Latest 3 purchases shown in left bottom column */
   const [latestPurchases, setLatestPurchases] = useState<Item[]>([]);
+
+  /* Controls the hover modal for recommended listings */
   const [selectedItem, setSelectedItem] = useState<any | null>(null);
 
-  /* Fetch recommended items on load */
+  /* Fetch recommended items from backend */
   useEffect(() => {
     fetch("http://localhost:5000/items")
       .then((res) => res.json())
-      .then((data) => setRecommendedItems(data.slice(0, 2))) /*Top 2 listings*/
+      .then((data) => {
+        setRecommendedItems(data.slice(0, 2)); // show first 2 items
+      })
       .catch((err) =>
         console.error("Error fetching recommended items:", err)
       );
   }, []);
 
-  /* Fetch last 3 purchases for logged-in user */
+  /* Fetch user’s last 3 purchases */
   useEffect(() => {
     if (user) {
       fetch("http://localhost:5000/MyPurchases", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user_id: user.uid })
+        body: JSON.stringify({ user_id: user.uid }),
       })
         .then((res) => res.json())
-        .then((data: Item[]) => setLatestPurchases(data.slice(0, 3))) /*3 most recent*/
+        .then((data: Item[]) => {
+          setLatestPurchases(data.slice(0, 3)); // limit to 3
+        })
         .catch((err) =>
           console.error("Error fetching purchases:", err)
         );
     }
   }, [user]);
 
-  /* Convert DB item to hover-friendly version */
+  /* Formats item for cart system */
   const formatItem = (item: any) => ({
     id: item.id,
     name: item.name || item.title,
@@ -64,28 +72,32 @@ const Home: React.FC = () => {
     description: item.description,
     owner_id: item.owner_id,
     imageUrl: item.image_path
-      ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
-      : item.imageUrl
+      ? `http://localhost:5000/uploads/${item.image_path
+          .split("/")
+          .pop()}`
+      : item.imageUrl,
   });
 
-  /* Hover → Add to cart */
+  /* Add-to-cart from hover box */
   const handleAddToCart = async () => {
     if (!selectedItem) return;
     const formatted = formatItem(selectedItem);
-
     const success = await addToCart(formatted);
+
     if (success) {
       alert(`Added "${formatted.name}" to cart.`);
     }
   };
 
-  /* Hover → Buy now */
+  /* Buy-now from hover box */
   const handleBuyNow = async () => {
     if (!selectedItem) return;
     const formatted = formatItem(selectedItem);
-
     const success = await addToCart(formatted);
-    if (success) navigate("/cart");
+
+    if (success) {
+      navigate("/cart");
+    }
   };
 
   return (
@@ -93,16 +105,19 @@ const Home: React.FC = () => {
       <Header title="Home" />
 
       <main className="home-body">
-        {/* ---------- TOP SECTION: Recommended Items ---------- */}
+        {/* =======================
+            TOP: Recommended Listings
+            ======================= */}
         <div className="home-recommended-section">
           <p className="recommended-label">Recommended Listings For You:</p>
 
+          {/* Row layout for recommended items */}
           <div
             style={{
               display: "flex",
               flexDirection: "row",
               gap: "15px",
-              flexWrap: "wrap"
+              flexWrap: "wrap",
             }}
           >
             {recommendedItems.length > 0 ? (
@@ -129,7 +144,7 @@ const Home: React.FC = () => {
                         ? `http://localhost:5000/uploads/${item.image_path
                             .split("/")
                             .pop()}`
-                        : "https://placehold.co/180x180?text=No+Image"
+                        : "https://placehold.co/180x180?text=No+Image",
                     })
                   }
                 />
@@ -142,11 +157,15 @@ const Home: React.FC = () => {
           </div>
         </div>
 
-        {/* ---------- BOTTOM SECTION: Purchases + Notifications ---------- */}
+        {/* =======================
+            BOTTOM SECTION (Purchases + Notifs)
+            ======================= */}
         <div className="home-other-section">
-          {/* Latest purchases list */}
+          {/* ---- Left column: Latest purchases ---- */}
           <div className="home-latest-purchases">
-            <p className="latest-purchases-label">Your Latest purchases</p>
+            <p className="latest-purchases-label">
+              Your Latest purchases:
+            </p>
 
             <div className="latest-purchases-scroll">
               {latestPurchases.length > 0 ? (
@@ -165,34 +184,38 @@ const Home: React.FC = () => {
                     price={item.price}
                     description={item.description}
                     owner_id={item.owner_id}
-                    onClick={() => navigate("/MyPurchases")} /*Click → MyPurchases page*/
+                    onClick={() => navigate("/MyPurchases")} // clicking card → purchases page
                   />
                 ))
               ) : (
-                <p className="no-purchases-text">No recent purchases.</p>
+                <p className="no-purchases-text">
+                  No recent purchases.
+                </p>
               )}
             </div>
           </div>
 
-          {/* Notifications panel */}
+          {/* ---- Right column: Notifications ---- */}
           <div className="home-notifications">
             <p className="notifications-label">Notifications:</p>
 
-            {/* Main notification banner */}
+            {/* Main system welcome box */}
             <div className="notifications-top-half">
               <div
                 className="notifications-pink-box"
                 onClick={() => navigate("/notifications")}
                 style={{ cursor: "pointer" }}
               >
-                <p className="notifications-first-line">From: System</p>
+                <p className="notifications-first-line">
+                  From: System
+                </p>
                 <p className="notifications-second-line">
                   Welcome back, {user?.username || "Guest"}!
                 </p>
               </div>
             </div>
 
-            {/* Notification shortcuts */}
+            {/* Two action boxes */}
             <div className="notifications-bottom-half">
               <div
                 className="notifications-bottom-left"
@@ -214,7 +237,7 @@ const Home: React.FC = () => {
         </div>
       </main>
 
-      {/* Hover popup for recommended items */}
+      {/* Hover modal used for recommended listings */}
       <StoreHover
         isOpen={!!selectedItem}
         onClose={() => setSelectedItem(null)}
@@ -233,7 +256,9 @@ const Home: React.FC = () => {
             <div className="hover-box-text">
               <p className="hover-line">
                 <b>Item:</b>{" "}
-                <span className="hover-value-blue">{selectedItem.title}</span>
+                <span className="hover-value-blue">
+                  {selectedItem.title}
+                </span>
               </p>
 
               <p className="hover-line">
@@ -251,16 +276,24 @@ const Home: React.FC = () => {
                 <b>Description:</b>
               </p>
 
+              {/* Description scroll box */}
               <div className="hover-description-box">
                 {selectedItem.description}
               </div>
 
+              {/* Buttons inside hover modal */}
               <div className="hover-box-bottom-buttons">
-                <button className="hover-add-btn" onClick={handleAddToCart}>
+                <button
+                  className="hover-add-btn"
+                  onClick={handleAddToCart}
+                >
                   Add to Cart
                 </button>
 
-                <button className="hover-buy-btn" onClick={handleBuyNow}>
+                <button
+                  className="hover-buy-btn"
+                  onClick={handleBuyNow}
+                >
                   Buy Now
                 </button>
               </div>
