@@ -69,13 +69,13 @@ def initialize_database():
             )
 
             sample_items = [
-                ('Blue Backpack', 'Used once, great condition. Perfect for books.', 
+                ('Blue Backpack', 'Used once, great condition. Perfect for books.',
                  25.00, 100, 'backpack.jpg'),
-                ('Graphing Calculator', 'TI-84 Plus, works perfectly. Includes cover.', 
+                ('Graphing Calculator', 'TI-84 Plus, works perfectly. Includes cover.',
                  60.50, 100, 'calculator.jpg'),
-                ('Desk Lamp', 'LED lamp, white color. Adjustable neck.', 
+                ('Desk Lamp', 'LED lamp, white color. Adjustable neck.',
                  10.00, 100, 'lamp.jpg'),
-                ('UConn Hoodie', 'Size M, lightly worn. Go Huskies!', 
+                ('UConn Hoodie', 'Size M, lightly worn. Go Huskies!',
                  15.00, 100, 'hoodie.jpg'),
             ]
 
@@ -91,8 +91,9 @@ def initialize_database():
             print(f"SQLite error during initialization: {e}")
             if os.path.exists(DATABASE_FILE):
                 try:
-                    conn.close()
-                except:
+                    if conn:
+                        conn.close()
+                except Exception: # pylint: disable=broad-exception-caught
                     pass
                 os.remove(DATABASE_FILE)
         except OSError as e:
@@ -142,7 +143,7 @@ def migrate_database():
     except sqlite3.Error as e:
         print(f"Migration error: {e}")
 
-def insert_item(name: str, description: str, price: float, owner_id: int = None, image_path: 
+def insert_item(name: str, description: str, price: float, owner_id: int = None, image_path:
                 str = None):
     """Inserts a new item into the Items table."""
     try:
@@ -180,7 +181,7 @@ def add_user(username: str, email: str, password: str):
     """Insert a new user into the Users table."""
     conn = get_db_connection()
     cursor = conn.cursor()
-    
+
     cursor.execute(
         "INSERT INTO Users (username, email, password, verified) VALUES (?, ?, ?, ?)",
         (username, email, password, 0)

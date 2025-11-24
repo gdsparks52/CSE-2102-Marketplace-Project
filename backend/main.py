@@ -2,12 +2,12 @@
 Run this file and open localhost:5000 in your browser to see mock data.
 Use the /items or /users endpoints.
 """
-
-from flask import Flask, jsonify, request
+import os
+import time
+from flask import Flask, jsonify, request, send_from_directory
 from flask_cors import CORS
 from flasgger import Swagger
 from werkzeug.utils import secure_filename
-import os
 import database as db
 
 app = Flask(__name__)
@@ -54,10 +54,6 @@ def get_items_route():
               owner_id:
                 type: integer
     """
-    # conn = db.get_db_connection()
-    # items_db = conn.execute('SELECT * FROM Items').fetchall()
-    # conn.close()
-    # return jsonify([dict(row) for row in items_db])
 
     exclude_owner_id = request.args.get('exclude_owner_id')
 
@@ -163,7 +159,6 @@ def purchase_item(item_id):
 @app.route('/uploads/<filename>')
 def uploaded_file(filename):
     """Serve uploaded image files."""
-    from flask import send_from_directory
     return send_from_directory(app.config['UPLOAD_FOLDER'], filename)
 
 @app.route('/users', methods=['GET'])
@@ -214,7 +209,7 @@ def get_user_route(user_id):
           application/json: {"error": "User not found"}
     """
     conn = db.get_db_connection()
-    user = conn.execute('SELECT uid, username, email, verified FROM Users WHERE uid = ?', 
+    user = conn.execute('SELECT uid, username, email, verified FROM Users WHERE uid = ?',
                         (user_id,)).fetchone()
     conn.close()
     if user:
@@ -281,7 +276,6 @@ def create_item():
         file = request.files['image']
         if file and file.filename and allowed_file(file.filename):
             filename = secure_filename(file.filename)
-            import time
             timestamp = int(time.time())
             filename = f"{timestamp}_{filename}"
             filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
@@ -360,7 +354,7 @@ def get_user_purchases():
 
     conn = db.get_db_connection()
     # Fetch all items where the buyer_id matches the user_id and the item is sold
-    items_db = conn.execute('SELECT * FROM Items WHERE buyer_id = ? AND status = "sold"', 
+    items_db = conn.execute('SELECT * FROM Items WHERE buyer_id = ? AND status = "sold"',
                             (user_id,)).fetchall()
     conn.close()
     return jsonify([dict(row) for row in items_db])
