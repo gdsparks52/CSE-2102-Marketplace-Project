@@ -9,48 +9,55 @@ const RequestItem: React.FC = () => {
   const { user } = useAuth();
   const navigate = useNavigate();
 
+  /* Form state */
   const [name, setName] = useState("");
   const [description, setDescription] = useState("");
   const [price, setPrice] = useState("");
   const [tagInput, setTagInput] = useState("");
   const [tags, setTags] = useState<string[]>([]);
 
+  /* Tag entry logic */
   const handleTagKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && tagInput.trim()) {
       e.preventDefault();
-
       if (tagInput.length > 20) return;
       if (tags.length >= 5) return;
       if (!tags.includes(tagInput.trim())) {
         setTags([...tags, tagInput.trim()]);
       }
-
       setTagInput("");
     }
   };
 
-  const removeTag = (tag: string) => setTags(tags.filter((t) => t !== tag));
+  /* Remove tag */
+  const removeTag = (tag: string) => {
+    setTags(tags.filter((t) => t !== tag));
+  };
+
+  /* Submit request */
   const handleRequest = async () => {
     if (!user) return alert("Please log in to request items.");
+
     const formData = new FormData();
-    // Mark it as a request in the title
     formData.append("name", `[REQUEST] ${name}`);
     formData.append("price", price);
     formData.append("description", description);
     formData.append("owner_id", user.uid.toString());
+
     try {
       const res = await fetch("http://localhost:5000/items", {
         method: "POST",
         body: formData,
       });
+
       if (res.ok) {
         alert("Request posted! It will appear in your Listings.");
         navigate("/mylistings");
       } else {
         alert("Failed to post request.");
       }
-    } catch (error) {
-      console.error(error);
+    } catch (err) {
+      console.error(err);
     }
   };
 
@@ -59,8 +66,8 @@ const RequestItem: React.FC = () => {
       <Header title="Request an item" />
 
       <main className="request-content">
-        
-        {/* IMAGE UPLOAD */}
+
+        {/* Left: upload placeholder */}
         <div className="image-upload">
           <label className="image-placeholder">
             +
@@ -68,10 +75,10 @@ const RequestItem: React.FC = () => {
           </label>
         </div>
 
-        {/* RIGHT SIDE */}
+        {/* Right: request form */}
         <div className="form-fields">
 
-          {/* NAME + PRICE */}
+          {/* Name + price */}
           <div className="row-two">
             <label className="half-field">
               Name:
@@ -96,7 +103,7 @@ const RequestItem: React.FC = () => {
             </label>
           </div>
 
-          {/* DESCRIPTION */}
+          {/* Description */}
           <div className="description-wrapper">
             <label>
               Description:
@@ -111,11 +118,10 @@ const RequestItem: React.FC = () => {
                 placeholder="Enter item description..."
               />
             </label>
-
             <span className="char-count">{description.length} / 500</span>
           </div>
 
-          {/* TAG INPUT */}
+          {/* Tag input */}
           <label>
             Tags:
             <div className="tag-input-wrapper">
@@ -135,7 +141,7 @@ const RequestItem: React.FC = () => {
             </div>
           </label>
 
-          {/* TAG LIST BOX */}
+          {/* Tag list */}
           <div className="tag-list-box">
             {tags.map((tag) => (
               <span key={tag} className="tag-bubble">
@@ -145,8 +151,10 @@ const RequestItem: React.FC = () => {
             ))}
           </div>
 
-          {/* REQUEST BUTTON */}
-          <button className="request-button" onClick={handleRequest}>Request Item</button>
+          {/* Submit */}
+          <button className="request-button" onClick={handleRequest}>
+            Request Item
+          </button>
 
         </div>
       </main>

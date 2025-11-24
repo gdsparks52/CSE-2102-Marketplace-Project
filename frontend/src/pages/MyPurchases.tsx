@@ -11,21 +11,22 @@ interface PurchasedItem {
   description: string;
   price: number;
   image_path: string;
-  status?: string; // ignored visually
+  status?: string;          /* status exists in DB but intentionally unused */
 }
 
 const API_BASE_URL = "http://localhost:5000";
 
 const MyPurchases: React.FC = () => {
-  const { user } = useAuth();
+  const { user } = useAuth();                        /* current logged-in user */
 
   const [purchases, setPurchases] = useState<PurchasedItem[]>([]);
-  const [loading, setLoading] = useState(true);
+  const [loading, setLoading] = useState(true);      /* fetch loading state */
   const [error, setError] = useState<string | null>(null);
 
-  // Hover popup state (same placement as MyListings)
+  /* Hover preview popup for selected item */
   const [selectedItem, setSelectedItem] = useState<PurchasedItem | null>(null);
 
+  /* Fetch all items purchased by this user */
   useEffect(() => {
     if (!user) return;
 
@@ -52,6 +53,7 @@ const MyPurchases: React.FC = () => {
     fetchMyPurchases();
   }, [user]);
 
+  /* Loading screen */
   if (loading) {
     return (
       <div className="purchases-page">
@@ -64,6 +66,7 @@ const MyPurchases: React.FC = () => {
     );
   }
 
+  /* Error screen */
   if (error) {
     return (
       <div className="purchases-page">
@@ -83,6 +86,7 @@ const MyPurchases: React.FC = () => {
       <main className="purchases-content">
         <h2>Items I've Purchased ({purchases.length})</h2>
 
+        {/* When user has no purchases yet */}
         {purchases.length === 0 ? (
           <p>You haven't purchased any items yet.</p>
         ) : (
@@ -91,7 +95,7 @@ const MyPurchases: React.FC = () => {
               <div
                 key={item.id}
                 className="purchase-item-card"
-                onClick={() => setSelectedItem(item)}
+                onClick={() => setSelectedItem(item)}        /* open hover popup */
                 style={{ cursor: "pointer" }}
               >
                 <img
@@ -117,7 +121,7 @@ const MyPurchases: React.FC = () => {
                     {item.description || "No description provided."}
                   </p>
 
-                  {/* STATUS REMOVED (requested) */}
+                  {/* Item status intentionally hidden */}
                 </div>
               </div>
             ))}
@@ -125,7 +129,7 @@ const MyPurchases: React.FC = () => {
         )}
       </main>
 
-      {/* HOVER POPUP (kept exactly like MyListings placement) */}
+      {/* Hover popup — structure matches MyListings exactly */}
       <PurchasesHover
         isOpen={!!selectedItem}
         onClose={() => setSelectedItem(null)}

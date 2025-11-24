@@ -2,7 +2,7 @@ import React from "react";
 import "./PurchasesHover.css";
 import { X } from "lucide-react";
 
-interface PurchasesHoverProps {
+interface PurchasesHoverProps { /*Hover modal props*/
   isOpen: boolean;
   onClose: () => void;
   item: any;
@@ -11,25 +11,34 @@ interface PurchasesHoverProps {
 const PurchasesHover: React.FC<PurchasesHoverProps> = ({
   isOpen,
   onClose,
-  item,
+  item
 }) => {
-  if (!isOpen || !item) return null;
+  if (!isOpen || !item) return null; /*Do not render when closed*/
 
   return (
-    <div className="purchases-hover-overlay" onClick={onClose}>
-      <div className="purchases-hover-box" onClick={(e) => e.stopPropagation()}>
-        <button className="purchases-hover-close-btn" onClick={onClose}>
+    <div
+      className="purchases-hover-overlay"
+      onClick={onClose}
+    > {/*Overlay click closes modal*/}
+      <div
+        className="purchases-hover-box"
+        onClick={(e) => e.stopPropagation()} /*Prevent closing on box click*/
+      >
+        <button
+          className="purchases-hover-close-btn"
+          onClick={onClose}
+        > {/*Close button*/}
           <X size={18} />
         </button>
 
-        <div className="purchases-hover-content">
+        <div className="purchases-hover-content"> {/*Left image + right text*/}
           <img
             src={item.imageUrl}
             alt={item.name}
             className="purchases-hover-image"
           />
 
-          <div className="purchases-hover-text">
+          <div className="purchases-hover-text"> {/*Item details*/}
             <p className="hover-line">
               <b>Item:</b>{" "}
               <span className="hover-value-blue">{item.name}</span>
@@ -42,7 +51,7 @@ const PurchasesHover: React.FC<PurchasesHoverProps> = ({
               </span>
             </p>
 
-            {/* STATUS REMOVED AS REQUESTED */}
+            {/* Status intentionally removed */}
 
             <p className="hover-line">
               <b>Description:</b>

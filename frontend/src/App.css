@@ -1,49 +1,50 @@
-/* ---------- ROOT CONTAINER ---------- */
-/* This is the container React renders into.
-   KEEP IT SIMPLE. Do NOT center text here. */
-   #root {
-    width: 100%;
-    margin: 0;
-    padding: 0;
-    background-color: white;
+/* Root mount container for React */
+#root {
+  width: 100%;
+  margin: 0;
+  padding: 0;
+  background-color: white; /* Ensures consistent background */
+}
+
+/* Optional Vite logo styles (not used but safe to keep) */
+.logo {
+  height: 6em;
+  padding: 1.5em;
+  will-change: filter; /* Small performance hint for hover animation */
+  transition: filter 300ms;
+}
+
+.logo:hover {
+  filter: drop-shadow(0 0 2em #646cffaa);
+}
+
+.logo.react:hover {
+  filter: drop-shadow(0 0 2em #61dafbaa);
+}
+
+/* Simple spin animation used in Vite template */
+@keyframes logo-spin {
+  from {
+    transform: rotate(0deg);
   }
-  
-  /* ---------- OPTIONAL: Logo styles (kept exactly the same) ---------- */
-  
-  .logo {
-    height: 6em;
-    padding: 1.5em;
-    will-change: filter;
-    transition: filter 300ms;
+  to {
+    transform: rotate(360deg);
   }
-  .logo:hover {
-    filter: drop-shadow(0 0 2em #646cffaa);
+}
+
+/* Only spin logo when motion is allowed */
+@media (prefers-reduced-motion: no-preference) {
+  a:nth-of-type(2) .logo {
+    animation: logo-spin infinite 20s linear;
   }
-  .logo.react:hover {
-    filter: drop-shadow(0 0 2em #61dafbaa);
-  }
-  
-  @keyframes logo-spin {
-    from {
-      transform: rotate(0deg);
-    }
-    to {
-      transform: rotate(360deg);
-    }
-  }
-  
-  @media (prefers-reduced-motion: no-preference) {
-    a:nth-of-type(2) .logo {
-      animation: logo-spin infinite 20s linear;
-    }
-  }
-  
-  /* ---------- Miscellaneous demo styles (kept, harmless) ---------- */
-  .card {
-    padding: 2em;
-  }
-  
-  .read-the-docs {
-    color: #888;
-  }
-  
+}
+
+/* Template demo class */
+.card {
+  padding: 2em;
+}
+
+/* Template text color */
+.read-the-docs {
+  color: #888;
+}

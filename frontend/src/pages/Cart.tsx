@@ -8,9 +8,17 @@ import "./Cart.css";
 
 const Cart: React.FC = () => {
   const navigate = useNavigate();
-  const { cart, removeFromCart, updateQuantity, clearCart, getTotal, getItemCount, buyItems } = useCart();
+  const {
+    cart,
+    removeFromCart,
+    updateQuantity,
+    clearCart,
+    getTotal,
+    getItemCount,
+    buyItems
+  } = useCart(); /*Cart actions*/
 
-  const handleCheckout = async () => {
+  const handleCheckout = async () => { /*Checkout handler*/
     if (cart.length === 0) return;
 
     const success = await buyItems();
@@ -32,7 +40,10 @@ const Cart: React.FC = () => {
             <ShoppingCartIcon size={64} className="empty-cart-icon" />
             <h2>Your cart is empty</h2>
             <p>Add some items to get started!</p>
-            <button className="shop-button" onClick={() => navigate("/store")}>
+            <button
+              className="shop-button"
+              onClick={() => navigate("/store")}
+            >
               Browse Store
             </button>
           </div>
@@ -48,56 +59,66 @@ const Cart: React.FC = () => {
       <Header title="Cart" />
 
       <div className="cart-container">
-
-        <div className="cart-header">
-          <h2>Your Cart ({getItemCount()} {getItemCount() === 1 ? "item" : "items"})</h2>
-          <button className="clear-cart-button" onClick={clearCart}>Clear Cart</button>
+        <div className="cart-header"> {/*Header row*/}
+          <h2>
+            Your Cart ({getItemCount()}{" "}
+            {getItemCount() === 1 ? "item" : "items"})
+          </h2>
+          <button className="clear-cart-button" onClick={clearCart}>
+            Clear Cart
+          </button>
         </div>
 
-        <div className="cart-items">
+        <div className="cart-items"> {/*All cart items*/}
           {cart.map((item) => (
             <div key={item.id} className="cart-item">
-
-              <div className="cart-item-info">
+              <div className="cart-item-info"> {/*Item text*/}
                 <h3 className="cart-item-name">{item.name}</h3>
+
                 {item.description && (
-                  <p className="cart-item-description">{item.description}</p>
+                  <p className="cart-item-description">
+                    {item.description}
+                  </p>
                 )}
-                <p className="cart-item-price">${item.price.toFixed(2)}</p>
+
+                <p className="cart-item-price">
+                  ${item.price.toFixed(2)}
+                </p>
               </div>
 
-              <div className="cart-item-controls">
-
-                {/* QUANTITY CONTROLS */}
-                <div className="quantity-controls">
+              <div className="cart-item-controls"> {/*Controls row*/}
+                <div className="quantity-controls"> {/*Quantity box*/}
                   <button
                     className="quantity-button"
-                    onClick={() => updateQuantity(item.id, item.quantity - 1)}
+                    onClick={() =>
+                      updateQuantity(item.id, item.quantity - 1)
+                    }
                   >
                     <Minus size={16} color="black" />
                   </button>
 
-                  <span className="quantity-display">{item.quantity}</span>
+                  <span className="quantity-display">
+                    {item.quantity}
+                  </span>
 
                   <button
                     className="quantity-button"
-                    onClick={() => updateQuantity(item.id, item.quantity + 1)}
+                    onClick={() =>
+                      updateQuantity(item.id, item.quantity + 1)
+                    }
                   >
                     <Plus size={16} color="black" />
                   </button>
                 </div>
 
-                {/* PRICE TOTAL */}
-                <div className="cart-item-total">
+                <div className="cart-item-total"> {/*Item total*/}
                   ${(item.price * item.quantity).toFixed(2)}
                 </div>
 
-                {/* UPDATED REMOVE BUTTON */}
                 <button
                   className="remove-button"
                   onClick={() => removeFromCart(item.id)}
                 ></button>
-
               </div>
             </div>
           ))}
@@ -115,11 +136,13 @@ const Cart: React.FC = () => {
             <span>${getTotal().toFixed(2)}</span>
           </div>
 
-          <button className="checkout-button" onClick={handleCheckout}>
+          <button
+            className="checkout-button"
+            onClick={handleCheckout}
+          >
             Proceed to Checkout
           </button>
         </div>
-
       </div>
 
       <Footer />

@@ -6,38 +6,40 @@ import { useAuth } from "../context/AuthContext";
 import "./PostItem.css";
 
 const PostItem: React.FC = () => {
-  const { user } = useAuth(); // Get current user
+  const { user } = useAuth(); // current logged-in user
   const navigate = useNavigate();
 
+  // Form fields
   const [name, setName] = useState("");
   const [price, setPrice] = useState("");
   const [description, setDescription] = useState("");
   const [tagInput, setTagInput] = useState("");
   const [tags, setTags] = useState<string[]>([]);
+
+  // Image upload + preview
   const [image, setImage] = useState<File | null>(null);
   const [imagePreview, setImagePreview] = useState<string | null>(null);
 
-  /* TAG LOGIC */
+  /* Handle Enter key for tag creation (max 5 tags, max 20 chars) */
   const handleTagKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && tagInput.trim()) {
       e.preventDefault();
-
       if (tagInput.length > 20) return;
       if (tags.length >= 5) return;
 
       if (!tags.includes(tagInput.trim())) {
         setTags([...tags, tagInput.trim()]);
       }
-
       setTagInput("");
     }
   };
 
+  /* Remove tag from list */
   const removeTag = (tag: string) => {
     setTags(tags.filter((t) => t !== tag));
   };
 
-  /* IMAGE LOGIC */
+  /* Convert selected file into preview + store file object */
   const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -49,7 +51,7 @@ const PostItem: React.FC = () => {
     }
   };
 
-  /* SUBMIT */
+  /* Submit item to backend using FormData (supports image upload) */
   const handleSubmit = async (e: React.FormEvent) => {
     e.preventDefault();
 
@@ -63,21 +65,17 @@ const PostItem: React.FC = () => {
     formData.append("price", price);
     formData.append("description", description);
     formData.append("tags", JSON.stringify(tags));
-    // ADDED: Pass the hardcoded owner_id (seller ID) to the backend
-    formData.append("owner_id", user.uid.toString());
+    formData.append("owner_id", user.uid.toString()); // seller ID
     if (image) formData.append("image", image);
 
     try {
-      // NOTE: Remove the alert() and use custom UI for messages instead
-      // but keeping it here as it was in your original code.
-
       const res = await fetch("http://localhost:5000/items", {
         method: "POST",
         body: formData,
       });
 
+      /* On any backend failure, surface abbreviated error text */
       if (!res.ok) {
-        // Attempt to parse the error message from the backend
         const errorText = await res.text();
         console.error("Failed to post item:", errorText);
         alert(`Failed to post item. Error: ${errorText.substring(0, 50)}...`);
@@ -85,7 +83,7 @@ const PostItem: React.FC = () => {
       }
 
       alert("Item posted! It will now appear in your Listings and the Store.");
-      navigate("/mylistings");
+      navigate("/mylistings"); // redirect after success
     } catch (err) {
       console.error(err);
       alert("Server error");
@@ -97,8 +95,8 @@ const PostItem: React.FC = () => {
       <Header title="Post an Item" />
 
       <main className="post-item-content">
-        
-        {/* IMAGE UPLOAD */}
+
+        {/* Left side: image upload */}
         <div className="image-upload">
           <label className="image-placeholder">
             {imagePreview ? (
@@ -115,10 +113,10 @@ const PostItem: React.FC = () => {
           </label>
         </div>
 
-        {/* RIGHT SIDE */}
+        {/* Right side: form inputs */}
         <form className="post-form" onSubmit={handleSubmit}>
 
-          {/* NAME + PRICE */}
+          {/* Name + price row */}
           <div className="row-two">
             <label className="half-field">
               Name:
@@ -143,7 +141,7 @@ const PostItem: React.FC = () => {
             </label>
           </div>
 
-          {/* DESCRIPTION */}
+          {/* Description field + character counter */}
           <div className="description-wrapper">
             <label>
               Description:
@@ -158,11 +156,10 @@ const PostItem: React.FC = () => {
                 placeholder="Enter item description..."
               />
             </label>
-
             <span className="char-count">{description.length} / 500</span>
           </div>
 
-          {/* TAG INPUT */}
+          {/* Tag input box */}
           <label>
             Tags:
             <div className="tag-input-wrapper">
@@ -182,7 +179,7 @@ const PostItem: React.FC = () => {
             </div>
           </label>
 
-          {/* TAG LIST BOX */}
+          {/* Existing tags (click × to remove) */}
           <div className="tag-list-box">
             {tags.map((tag) => (
               <span key={tag} className="tag-bubble">
@@ -192,7 +189,7 @@ const PostItem: React.FC = () => {
             ))}
           </div>
 
-          {/* SUBMIT BUTTON */}
+          {/* Submit */}
           <button className="submit-button">Post Item</button>
 
         </form>

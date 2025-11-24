@@ -9,6 +9,7 @@ import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
 
+/* Item shape returned from backend */
 interface Item {
   id: number;
   name: string;
@@ -21,40 +22,41 @@ interface Item {
 
 const Home: React.FC = () => {
   const navigate = useNavigate();
-  const { user } = useAuth();
-  const { addToCart } = useCart();
+  const { user } = useAuth(); /*Current user*/
+  const { addToCart } = useCart(); /*Cart actions*/
 
+  /* State */
   const [recommendedItems, setRecommendedItems] = useState<Item[]>([]);
   const [latestPurchases, setLatestPurchases] = useState<Item[]>([]);
   const [selectedItem, setSelectedItem] = useState<any | null>(null);
 
-  // Fetch recommended items
+  /* Fetch recommended items on load */
   useEffect(() => {
     fetch("http://localhost:5000/items")
       .then((res) => res.json())
-      .then((data) => {
-        setRecommendedItems(data.slice(0, 2));
-      })
-      .catch((err) => console.error("Error fetching recommended items:", err));
+      .then((data) => setRecommendedItems(data.slice(0, 2))) /*Top 2 listings*/
+      .catch((err) =>
+        console.error("Error fetching recommended items:", err)
+      );
   }, []);
 
-  // Fetch last 3 purchases (top 3 rows in DB order)
+  /* Fetch last 3 purchases for logged-in user */
   useEffect(() => {
     if (user) {
       fetch("http://localhost:5000/MyPurchases", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({ user_id: user.uid }),
+        body: JSON.stringify({ user_id: user.uid })
       })
         .then((res) => res.json())
-        .then((data: Item[]) => {
-          // Take exactly the first 3 in DB order
-          setLatestPurchases(data.slice(0, 3));
-        })
-        .catch((err) => console.error("Error fetching purchases:", err));
+        .then((data: Item[]) => setLatestPurchases(data.slice(0, 3))) /*3 most recent*/
+        .catch((err) =>
+          console.error("Error fetching purchases:", err)
+        );
     }
   }, [user]);
 
+  /* Convert DB item to hover-friendly version */
   const formatItem = (item: any) => ({
     id: item.id,
     name: item.name || item.title,
@@ -63,25 +65,27 @@ const Home: React.FC = () => {
     owner_id: item.owner_id,
     imageUrl: item.image_path
       ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
-      : item.imageUrl,
+      : item.imageUrl
   });
 
+  /* Hover → Add to cart */
   const handleAddToCart = async () => {
     if (!selectedItem) return;
     const formatted = formatItem(selectedItem);
+
     const success = await addToCart(formatted);
     if (success) {
       alert(`Added "${formatted.name}" to cart.`);
     }
   };
 
+  /* Hover → Buy now */
   const handleBuyNow = async () => {
     if (!selectedItem) return;
     const formatted = formatItem(selectedItem);
+
     const success = await addToCart(formatted);
-    if (success) {
-      navigate("/cart");
-    }
+    if (success) navigate("/cart");
   };
 
   return (
@@ -89,8 +93,7 @@ const Home: React.FC = () => {
       <Header title="Home" />
 
       <main className="home-body">
-
-        {/* TOP SECTION */}
+        {/* ---------- TOP SECTION: Recommended Items ---------- */}
         <div className="home-recommended-section">
           <p className="recommended-label">Recommended Listings For You:</p>
 
@@ -99,7 +102,7 @@ const Home: React.FC = () => {
               display: "flex",
               flexDirection: "row",
               gap: "15px",
-              flexWrap: "wrap",
+              flexWrap: "wrap"
             }}
           >
             {recommendedItems.length > 0 ? (
@@ -109,7 +112,9 @@ const Home: React.FC = () => {
                   id={item.id}
                   imageUrl={
                     item.image_path
-                      ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
+                      ? `http://localhost:5000/uploads/${item.image_path
+                          .split("/")
+                          .pop()}`
                       : "https://placehold.co/180x180?text=No+Image"
                   }
                   title={item.name}
@@ -121,8 +126,10 @@ const Home: React.FC = () => {
                       ...item,
                       title: item.name,
                       imageUrl: item.image_path
-                        ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
-                        : "https://placehold.co/180x180?text=No+Image",
+                        ? `http://localhost:5000/uploads/${item.image_path
+                            .split("/")
+                            .pop()}`
+                        : "https://placehold.co/180x180?text=No+Image"
                     })
                   }
                 />
@@ -135,10 +142,9 @@ const Home: React.FC = () => {
           </div>
         </div>
 
-        {/* BOTTOM SECTION */}
+        {/* ---------- BOTTOM SECTION: Purchases + Notifications ---------- */}
         <div className="home-other-section">
-
-          {/* LATEST PURCHASES */}
+          {/* Latest purchases list */}
           <div className="home-latest-purchases">
             <p className="latest-purchases-label">Your Latest purchases</p>
 
@@ -150,14 +156,16 @@ const Home: React.FC = () => {
                     id={item.id}
                     imageUrl={
                       item.image_path
-                        ? `http://localhost:5000/uploads/${item.image_path.split("/").pop()}`
+                        ? `http://localhost:5000/uploads/${item.image_path
+                            .split("/")
+                            .pop()}`
                         : "https://placehold.co/180x180?text=No+Image"
                     }
                     title={item.name}
                     price={item.price}
                     description={item.description}
                     owner_id={item.owner_id}
-                    onClick={() => navigate("/MyPurchases")}  // Click → MyPurchases
+                    onClick={() => navigate("/MyPurchases")} /*Click → MyPurchases page*/
                   />
                 ))
               ) : (
@@ -166,10 +174,11 @@ const Home: React.FC = () => {
             </div>
           </div>
 
-          {/* NOTIFICATIONS */}
+          {/* Notifications panel */}
           <div className="home-notifications">
             <p className="notifications-label">Notifications:</p>
 
+            {/* Main notification banner */}
             <div className="notifications-top-half">
               <div
                 className="notifications-pink-box"
@@ -183,6 +192,7 @@ const Home: React.FC = () => {
               </div>
             </div>
 
+            {/* Notification shortcuts */}
             <div className="notifications-bottom-half">
               <div
                 className="notifications-bottom-left"
@@ -204,8 +214,11 @@ const Home: React.FC = () => {
         </div>
       </main>
 
-      {/* Hover kept ONLY for recommended section */}
-      <StoreHover isOpen={!!selectedItem} onClose={() => setSelectedItem(null)}>
+      {/* Hover popup for recommended items */}
+      <StoreHover
+        isOpen={!!selectedItem}
+        onClose={() => setSelectedItem(null)}
+      >
         {selectedItem && (
           <div className="hover-box-content">
             <img

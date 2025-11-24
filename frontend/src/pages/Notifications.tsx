@@ -3,6 +3,7 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./Notifications.css";
 
+/* Temporary mock notifications for display */
 const mockNotifications = [
   {
     sender: "Liamprt",
@@ -21,15 +22,16 @@ const mockNotifications = [
     message: "New listing matches your saved search.",
     date: "Wed, Sept 29",
     unread: true,
-  }
+  },
 ];
 
 const Notifications: React.FC = () => {
   return (
     <div className="notifications-page">
-      <Header title="Notifications" />
+      <Header title="Notifications" />   {/* Page header */}
 
       <main className="notifications-body">
+        {/* Render each notification */}
         {mockNotifications.map((note, index) => (
           <div
             key={index}
@@ -45,7 +47,7 @@ const Notifications: React.FC = () => {
         ))}
       </main>
 
-      <Footer />
+      <Footer />   {/* Page footer */}
     </div>
   );
 };

@@ -10,6 +10,7 @@ const Profile: React.FC = () => {
   const [profilePic, setProfilePic] = useState<string | null>(null);
   const navigate = useNavigate();
 
+  /* handles profile picture upload + preview */
   const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
     if (file) {
@@ -24,9 +25,10 @@ const Profile: React.FC = () => {
 
       <div className="profile-container">
 
+        {/* wrapper controlling layout of picture + buttons */}
         <div className="profile-content-wrapper">
 
-          {/* Profile section */}
+          {/* LEFT: profile image + upload */}
           <div className="profile-left">
             <div className="profile-pic-wrapper">
               {profilePic ? (
@@ -63,23 +65,30 @@ const Profile: React.FC = () => {
             />
           </div>
 
-      {/* Buttons section */}
-      <div className="profile-right">
-        <button className="profile-button" onClick={() => navigate("/MyPurchases")}> {/*My Purchases Button*/}
-          <span>My Purchases</span>
-          <ShoppingCart className="icon" />
-        </button>
+          {/* RIGHT: account navigation buttons */}
+          <div className="profile-right">
+            <button
+              className="profile-button"
+              onClick={() => navigate("/MyPurchases")}
+            >
+              <span>My Purchases</span>
+              <ShoppingCart className="icon" />
+            </button>
 
-        <button className="profile-button" onClick={() => navigate("/MyListings")}> {/*My Listings Button*/}
-          <span>My Listings</span>
-          <Tag className="icon" />
-        </button>
+            <button
+              className="profile-button"
+              onClick={() => navigate("/MyListings")}
+            >
+              <span>My Listings</span>
+              <Tag className="icon" />
+            </button>
 
             <button className="profile-button">
               <span>Enter UConn email to verify account</span>
               <ShieldCheck className="icon" />
             </button>
           </div>
+
         </div>
       </div>
 

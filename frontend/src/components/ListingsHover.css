@@ -1,5 +1,5 @@
 /* OVERLAY */
-.listings-hover-overlay {
+.listings-hover-overlay { /*Dark background overlay*/
     position: fixed;
     inset: 0;
     width: 100vw;
@@ -16,7 +16,7 @@
 }
 
 /* MAIN BOX */
-.listings-hover-box {
+.listings-hover-box { /*Hover modal*/
     width: 1000px;
     height: 488px;
     background: white;
@@ -30,7 +30,7 @@
 }
 
 /* CLOSE BUTTON */
-.listings-hover-close-btn {
+.listings-hover-close-btn { /*Top-right close button*/
     position: absolute;
     top: 15px;
     right: 15px;
@@ -42,8 +42,7 @@
     transition: background 0.15s ease;
 }
 
-/* MAKE X ICON BLACK */
-.listings-hover-close-btn svg {
+.listings-hover-close-btn svg { /*Black X icon*/
     color: black;
 }
 
@@ -52,13 +51,13 @@
 }
 
 /* CONTENT LAYOUT */
-.listings-hover-content {
+.listings-hover-content { /*Left image + right text*/
     display: flex;
     flex-direction: row;
     flex: 1;
 }
 
-.listings-hover-image {
+.listings-hover-image { /*Product image*/
     width: 488px;
     height: 488px;
     object-fit: cover;
@@ -66,7 +65,7 @@
 }
 
 /* RIGHT SIDE TEXT */
-.listings-hover-text {
+.listings-hover-text { /*Text column*/
     display: flex;
     flex-direction: column;
     margin-left: 30px;
@@ -74,24 +73,24 @@
     width: 380px;
 }
 
-.hover-line {
+.hover-line { /*Label rows*/
     font-size: 1rem;
     color: rgb(54, 54, 54);
     margin-bottom: 6px;
 }
 
-.hover-value-blue {
+.hover-value-blue { /*Blue value*/
     color: #007bff;
     font-weight: 700;
 }
 
-.hover-value-bold {
+.hover-value-bold { /*Green value*/
     color: rgb(31, 141, 21);
     font-weight: 700;
 }
 
 /* DESCRIPTION BOX */
-.hover-description-box {
+.hover-description-box { /*Scrollable description*/
     width: 360px;
     height: 150px;
     padding: 10px;
@@ -101,7 +100,7 @@
     overflow-y: auto;
 }
 
-/* SCROLLBAR (track removed) */
+/* SCROLLBAR */
 .hover-description-box::-webkit-scrollbar {
     width: 10px;
 }
@@ -118,14 +117,14 @@
 }
 
 /* BUTTONS */
-.hover-buttons-row {
+.hover-buttons-row { /*Row of edit/remove buttons*/
     display: flex;
     flex-direction: row;
     gap: 20px;
     margin-top: 20px;
 }
 
-.hover-remove-btn {
+.hover-remove-btn { /*Delete button*/
     width: 175px;
     height: 40px;
     background-color: #e74c3c;
@@ -139,7 +138,7 @@
     background-color: #c0392b;
 }
 
-.hover-edit-btn {
+.hover-edit-btn { /*Edit button*/
     width: 150px;
     height: 40px;
     background-color: #3498db;

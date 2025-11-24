@@ -1,3 +1,4 @@
+/* Cart page layout */
 .cart-page {
   min-height: 90vh;
   display: flex;
@@ -6,6 +7,7 @@
   padding-top: 70px;
 }
 
+/* Main container */
 .cart-container {
   flex: 1;
   max-width: 800px;
@@ -14,6 +16,7 @@
   width: 100%;
 }
 
+/* Header */
 .cart-header {
   display: flex;
   justify-content: space-between;
@@ -27,6 +30,7 @@
   color: #333;
 }
 
+/* Clear cart button */
 .clear-cart-button {
   background-color: #ff4444;
   color: white;
@@ -37,11 +41,11 @@
   font-size: 0.9rem;
   transition: background-color 0.2s;
 }
-
 .clear-cart-button:hover {
   background-color: #cc0000;
 }
 
+/* Empty cart view */
 .empty-cart {
   display: flex;
   flex-direction: column;
@@ -67,6 +71,7 @@
   color: rgb(149, 149, 149);
 }
 
+/* Shop now button */
 .shop-button {
   background-color: #007bff;
   color: white;
@@ -77,11 +82,11 @@
   font-size: 1rem;
   transition: background-color 0.2s;
 }
-
 .shop-button:hover {
   background-color: #0056b3;
 }
 
+/* Cart items list */
 .cart-items {
   display: flex;
   flex-direction: column;
@@ -89,6 +94,7 @@
   margin-bottom: 24px;
 }
 
+/* Individual cart item */
 .cart-item {
   background-color: white;
   border: 1px solid #b5b5b5;
@@ -129,14 +135,14 @@
   font-size: 1rem;
 }
 
+/* Controls (quantity + remove) */
 .cart-item-controls {
   display: flex;
   align-items: center;
   gap: 16px;
 }
 
-/* ====== QUANTITY CONTROLS ====== */
-
+/* Quantity controls box */
 .quantity-controls {
   display: flex;
   align-items: center;
@@ -147,6 +153,7 @@
   padding: 4px;
 }
 
+/* Quantity buttons */
 .quantity-button {
   background-color: #f8f9fa;
   border: none;
@@ -160,7 +167,6 @@
   transition: background-color 0.2s;
   padding: 0;
 }
-
 .quantity-button:hover {
   background-color: #e9ecef;
 }
@@ -172,8 +178,7 @@
   font-size: 0.95rem;
 }
 
-/* ====== ITEM TOTAL ====== */
-
+/* Item total price */
 .cart-item-total {
   font-weight: 700;
   font-size: 1.1rem;
@@ -182,8 +187,7 @@
   text-align: right;
 }
 
-/* ====== REMOVE BUTTON WITH WHITE BOLD X (UPDATED) ====== */
-
+/* Remove button (white bold X) */
 .remove-button {
   background-color: #ff4444;
   width: 30px;
@@ -195,8 +199,8 @@
   justify-content: center;
   cursor: pointer;
   transition: background-color 0.2s;
-
   position: relative;
+
   font-weight: 300;
   font-size: 15px;
   color: white;
@@ -206,7 +210,7 @@
   background-color: #cc0000;
 }
 
-.remove-button::after {
+.remove-button::after { /*White X*/
   content: "X";
   position: absolute;
   top: 50%;
@@ -218,8 +222,7 @@
   pointer-events: none;
 }
 
-/* ====== SUMMARY ====== */
-
+/* Summary section */
 .cart-summary {
   background-color: white;
   border: 1px solid #ddd;
@@ -236,6 +239,7 @@
   color: #333;
 }
 
+/* Total row */
 .summary-row.total {
   font-size: 1.3rem;
   font-weight: 700;
@@ -245,6 +249,7 @@
   margin-bottom: 20px;
 }
 
+/* Checkout button */
 .checkout-button {
   width: 100%;
   background-color: rgba(13, 119, 30, 0.514);
@@ -266,8 +271,7 @@
   transform: scale(0.98);
 }
 
-/* ====== MOBILE ====== */
-
+/* Mobile */
 @media (max-width: 768px) {
   .cart-item {
     flex-direction: column;

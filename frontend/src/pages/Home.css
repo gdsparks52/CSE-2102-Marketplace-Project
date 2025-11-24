@@ -1,44 +1,43 @@
-/* Entire Home page container */  
+/* Entire Home page container (page-level wrapper) */
 .home-page {
   display: flex;
   flex-direction: column;
-  height: 100vh; /* Lock full viewport height */
-  padding-top: 60px;
-  padding-bottom: 60px;
+  height: 100vh; /*Full viewport height*/
+  padding-top: 60px;  /*Header space*/
+  padding-bottom: 60px; /*Footer space*/
   box-sizing: border-box;
   background-color: white;
 }
 
-/* Main body */
+/* Main body (scroll-safe flex container) */
 .home-body {
-  height: calc(100vh - 120px); /* Stay between header + footer */
+  height: calc(100vh - 120px); /*Between header + footer*/
   flex: 1;
   display: flex;
   flex-direction: column;
   background-color: white;
   min-height: 0;
-  overflow: hidden;
+  overflow: hidden; /*Prevents expansion issues*/
 }
 
-/* ---------- TOP SECTION ---------- */
+/* ---------- TOP SECTION (Recommended Items) ---------- */
 .home-recommended-section {
-  flex: 0 0 45%;
+  flex: 0 0 45%; /*Fixed height ratio*/
   padding: 20px;
   display: flex;
   flex-direction: column;
   min-height: 0;
 }
 
-.recommended-label {
+.recommended-label { /*Section title*/
   font-weight: 500;
   font-size: 1.1rem;
   margin-left: 17px;
-  margin-top: 0px;
   margin-bottom: 5px;
   color: rgb(54, 54, 54);
 }
 
-/* ----- NO RECOMMENDATIONS TEXT ----- */
+/* When no recommended items exist */
 .no-recommendations-text {
   margin-left: 17px;
   margin-top: 5px;
@@ -46,17 +45,16 @@
   color: rgb(54, 54, 54);
 }
 
-/* ---------- RECOMMENDED ITEM CARD ---------- */
+/* ---------- Recommended item card (upper list) ---------- */
 .home-recommended-section .homepage-item {
   width: 690px;
   height: 150px;
-  background-color:white;
+  background-color: white;
   border-radius: 10px;
   border: 2px solid rgb(149, 149, 149);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.08);
 
   display: flex;
-  flex: 1;
   flex-direction: row;
   align-items: center;
   padding: 15px;
@@ -64,7 +62,7 @@
   transition: transform 0.2s;
   margin-left: 10px;
   margin-right: 10px;
-  margin-bottom: -170px;
+  margin-bottom: -170px; /*Pulls card upward to maintain layout*/
 }
 
 .home-recommended-section .homepage-item:hover {
@@ -72,6 +70,7 @@
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
+/* Recommended item image */
 .home-recommended-section .homepage-item-image {
   width: 130px;
   height: 130px;
@@ -79,9 +78,10 @@
   border-radius: 8px;
   margin-right: 20px;
   margin-left: 5px;
-  border:1px solid rgb(149, 149, 149);
+  border: 1px solid rgb(149, 149, 149);
 }
 
+/* Recommended item text block */
 .home-recommended-section .homepage-item-content {
   flex-grow: 1;
   display: flex;
@@ -107,52 +107,52 @@
   margin-bottom: 10px;
 }
 
+/* Recommended item buttons (Add/Buy) */
 .home-recommended-section .homepage-item-buttons {
   display: flex;
   flex-direction: column;
-  justify-content: center;
   align-items: flex-end;
+  justify-content: center;
   gap: 10px;
   margin-right: 10px;
 }
 
+/* Add button */
 .home-recommended-section .homepage-add-button,
 .home-recommended-section .homepage-buy-button {
   width: 110px;
   height: 30px;
-  display: flex;
-  justify-content: center;
-  align-items: center;
-
-  padding: 0;
   border: none;
+  padding: 0;
   border-radius: 5px;
   cursor: pointer;
   font-size: 0.9rem;
   font-weight: 600;
+  display: flex;
+  justify-content: center;
+  align-items: center;
 }
 
 .home-recommended-section .homepage-add-button {
   background-color: #ddb8b4;
   color: black;
 }
-
 .home-recommended-section .homepage-add-button:hover {
   background-color: #c4a29f;
 }
 
+/* Buy button */
 .home-recommended-section .homepage-buy-button {
   background-color: rgba(13, 119, 30, 0.514);
   color: black;
 }
-
 .home-recommended-section .homepage-buy-button:hover {
   background-color: rgba(3, 114, 3, 0.63);
 }
 
-/* ---------- BOTTOM SECTION ---------- */
+/* ---------- BOTTOM SECTION (Purchases + Notifications) ---------- */
 .home-other-section {
-  flex: 0 0 55%;
+  flex: 0 0 55%; /*Bottom half of screen*/
   display: flex;
   flex-direction: row;
   background-color: #f5f5f5;
@@ -160,10 +160,10 @@
 
   min-height: 0;
   overflow: hidden;
-  margin-top: -65px;
+  margin-top: -65px; /*Visual alignment adjustment*/
 }
 
-/* ---------- LEFT COLUMN: PURCHASES ---------- */
+/* ---------- LEFT COLUMN: Latest Purchases ---------- */
 .home-latest-purchases {
   flex: 0.55;
   background-color: white;
@@ -175,7 +175,7 @@
   overflow: hidden;
 }
 
-.latest-purchases-label {
+.latest-purchases-label { /*Title*/
   font-weight: 500;
   font-size: 1.1rem;
   margin-left: 3px;
@@ -184,14 +184,14 @@
   color: rgb(54, 54, 54);
 }
 
-/* ----- NO PURCHASES TEXT ----- */
-.no-purchases-text {
+.no-purchases-text { /*Shown when empty*/
   margin-left: 3px;
   margin-top: 5px;
   font-size: 0.95rem;
   color: rgb(54, 54, 54);
 }
 
+/* Scrollable list of purchased items */
 .latest-purchases-scroll {
   flex: 1;
   min-height: 0;
@@ -204,7 +204,7 @@
   width: 7px;
 }
 .latest-purchases-scroll::-webkit-scrollbar-thumb {
-  background: rgb(149,149,149);
+  background: rgb(149, 149, 149);
   border-radius: 10px;
 }
 
@@ -224,7 +224,6 @@
 
   transition: transform 0.2s;
   margin-bottom: 10px;
-
   overflow: hidden;
 }
 
@@ -233,13 +232,14 @@
   box-shadow: 0 6px 16px rgba(0, 0, 0, 0.12);
 }
 
+/* Purchase item image */
 .purchase-item-image {
   width: 130px !important;
   height: 130px !important;
   max-width: 130px !important;
   max-height: 130px !important;
-
   object-fit: cover;
+
   flex-shrink: 0;
   border-radius: 8px;
   margin-right: 20px;
@@ -247,6 +247,7 @@
   border: 1px solid rgb(149, 149, 149);
 }
 
+/* Purchase item text */
 .purchase-item-content {
   flex-grow: 1;
   min-width: 0;
@@ -277,11 +278,11 @@
   text-overflow: ellipsis;
 
   display: -webkit-box;
-  -webkit-line-clamp: 2;
+  -webkit-line-clamp: 2; /*Limit description lines*/
   -webkit-box-orient: vertical;
 }
 
-/* ---------- RIGHT COLUMN: NOTIFICATIONS ---------- */
+/* ---------- RIGHT COLUMN: Notifications panel ---------- */
 .home-notifications {
   flex: 0.45;
   background-color: white;
@@ -301,6 +302,7 @@
   color: rgb(54, 54, 54);
 }
 
+/* Notification grey container */
 .notifications-top-half {
   flex: 0.8;
   background-color: #e3e3e3;
@@ -312,6 +314,7 @@
   align-items: center;
 }
 
+/* Inner pink content area */
 .notifications-pink-box {
   background-color: #ddb8b4;
   width: 95%;
@@ -321,11 +324,11 @@
 
   display: flex;
   flex-direction: column;
-  justify-content: flex-start;
   align-items: flex-start;
   padding: 0;
 }
 
+/* Top text lines */
 .notifications-first-line {
   flex: 1;
   display: flex;
@@ -347,6 +350,7 @@
   font-weight: 400;
 }
 
+/* Bottom half (2 green boxes) */
 .notifications-bottom-half {
   flex: 0.6;
   display: flex;
@@ -364,6 +368,7 @@
   align-items: center;
 }
 
+/* Notification bottom text */
 .notif-bottom-text {
   font-size: 1.1rem;
   font-weight: 500;

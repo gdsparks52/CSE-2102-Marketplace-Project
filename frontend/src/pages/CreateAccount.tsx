@@ -3,13 +3,14 @@ import { useNavigate } from "react-router-dom";
 import "./CreateAccount.css";
 
 const CreateAccount: React.FC = () => {
-  const [username, setUsername] = useState("");
+  const [username, setUsername] = useState(""); /*Form fields*/
   const [email, setEmail] = useState("");
   const [password, setPassword] = useState("");
   const [confirmPassword, setConfirmPassword] = useState("");
+
   const navigate = useNavigate();
 
-  const handleSubmit = async (e: React.FormEvent) => {
+  const handleSubmit = async (e: React.FormEvent) => { /*Account creation*/
     e.preventDefault();
 
     if (password !== confirmPassword) {
@@ -20,14 +21,14 @@ const CreateAccount: React.FC = () => {
     const res = await fetch("http://localhost:5000/create-account", {
       method: "POST",
       headers: { "Content-Type": "application/json" },
-      body: JSON.stringify({ username, email, password }),
+      body: JSON.stringify({ username, email, password })
     });
 
     const data = await res.json();
 
     if (res.ok) {
       alert("Account created successfully");
-      navigate("/");  // redirect to login
+      navigate("/"); /*Redirect to login*/
     } else {
       alert(data.error);
     }
@@ -35,11 +36,11 @@ const CreateAccount: React.FC = () => {
 
   return (
     <div>
-      {/* HEADER (same structure, new styling) */}
+      {/* Header bar */}
       <div className="header"></div>
       <h1 className="header-title">Marketplace</h1>
 
-      {/* CONTENT */}
+      {/* Main content */}
       <div className="create-container">
         <div className="create-box">
           <h2>Create Account</h2>
@@ -47,7 +48,7 @@ const CreateAccount: React.FC = () => {
           <form onSubmit={handleSubmit}>
             <input
               value={username}
-              onChange={e => setUsername(e.target.value)}
+              onChange={(e) => setUsername(e.target.value)}
               type="text"
               placeholder="Username"
               required
@@ -55,7 +56,7 @@ const CreateAccount: React.FC = () => {
 
             <input
               value={email}
-              onChange={e => setEmail(e.target.value)}
+              onChange={(e) => setEmail(e.target.value)}
               type="email"
               placeholder="Email"
               required
@@ -63,7 +64,7 @@ const CreateAccount: React.FC = () => {
 
             <input
               value={password}
-              onChange={e => setPassword(e.target.value)}
+              onChange={(e) => setPassword(e.target.value)}
               type="password"
               placeholder="Password"
               required
@@ -71,7 +72,7 @@ const CreateAccount: React.FC = () => {
 
             <input
               value={confirmPassword}
-              onChange={e => setConfirmPassword(e.target.value)}
+              onChange={(e) => setConfirmPassword(e.target.value)}
               type="password"
               placeholder="Confirm Password"
               required
@@ -86,7 +87,7 @@ const CreateAccount: React.FC = () => {
         </div>
       </div>
 
-      {/* FOOTER (matches login) */}
+      {/* Footer */}
       <div className="footer">
         <h2 className="footer-title">CSE 2102 Fall 2025 Team 21</h2>
       </div>

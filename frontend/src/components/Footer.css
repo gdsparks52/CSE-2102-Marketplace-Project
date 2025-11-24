@@ -9,7 +9,7 @@
   z-index: 1000;
 }
 
-.footer-nav { /*Footer navigation style*/
+.footer-nav { /*Footer navigation*/
   display: flex;
   justify-content: space-evenly;
   align-items: center;
@@ -19,10 +19,11 @@
 }
 
 .footer-nav,
-.footer { /*Footer nav and footer shared style*/
-  text-align: left;}
+.footer { /*Shared alignment*/
+  text-align: left;
+}
 
-.footer-btn { /*Footer button style*/
+.footer-btn { /*Footer button*/
   display: inline-flex;
   flex-direction: column;
   align-items: center;
@@ -38,11 +39,18 @@
   transition: all 0.3s ease;
 }
 
-.footer-btn svg { /*Footer button SVG style*/
-  font-size: 20px;}
-.footer-btn:focus { /*Footer button focus style*/
-  outline: none;}
-.footer-btn:hover span { /*Footer button hover span style*/
-  text-shadow: 0 0 10px #E3E3E3;}
-.footer-btn:hover svg { /*Footer button hover SVG style*/
-  filter: drop-shadow(0 0 10px #E3E3E3);}
+.footer-btn svg { /*Button icon*/
+  font-size: 20px;
+}
+
+.footer-btn:focus { /*Focus reset*/
+  outline: none;
+}
+
+.footer-btn:hover span { /*Hover text*/
+  text-shadow: 0 0 10px #E3E3E3;
+}
+
+.footer-btn:hover svg { /*Hover icon*/
+  filter: drop-shadow(0 0 10px #E3E3E3);
+}

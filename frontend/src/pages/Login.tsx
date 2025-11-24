@@ -4,16 +4,17 @@ import { useAuth } from "../context/AuthContext";
 import "./Login.css";
 
 const Login: React.FC = () => {
-  const [usernameOrEmail, setUsernameOrEmail] = useState("");
-  const [password, setPassword] = useState("");
+  const [usernameOrEmail, setUsernameOrEmail] = useState("");   /*Login input*/
+  const [password, setPassword] = useState("");                 /*Password input*/
   const navigate = useNavigate();
-  const { login } = useAuth();
+  const { login } = useAuth();                                  /*Auth handler*/
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();
+    e.preventDefault();                                         /*Stop page reload*/
     console.log("Attempting login...");
 
     try {
+      /*Send login request to backend*/
       const res = await fetch("http://localhost:5000/login", {
         method: "POST",
         headers: { "Content-Type": "application/json" },
@@ -24,12 +25,14 @@ const Login: React.FC = () => {
       console.log("Server Response:", res.status, data);
 
       if (res.ok) {
+        /*Store logged-in user in context*/
         login({
           uid: data.uid,
           username: data.username,
           verified: data.verified,
         });
 
+        /*Tiny delay so login state syncs before redirect*/
         setTimeout(() => {
           navigate("/home");
         }, 100);
@@ -44,11 +47,11 @@ const Login: React.FC = () => {
 
   return (
     <div className="login-page">
-      {/* NEW HEADER LOOK BUT SAME STRUCTURE */}
+      {/*Header bar + centered title (shared site layout)*/}
       <div className="header"></div>
       <h1 className="header-title">Marketplace</h1>
 
-      {/* SAME HTML STRUCTURE FROM ORIGINAL */}
+      {/*Centered login form box*/}
       <div className="login-container">
         <div className="login-box">
           <h2>Login</h2>
@@ -73,13 +76,14 @@ const Login: React.FC = () => {
             <button type="submit">Sign In</button>
           </form>
 
+          {/*Signup redirect link*/}
           <p className="signup-text">
             New here? <Link to="/createaccount">Create an account here!</Link>
           </p>
         </div>
       </div>
 
-      {/* NEW FOOTER LOOK BUT SAME STRUCTURE */}
+      {/*Footer bar (shared site layout)*/}
       <div className="footer">
         <h2 className="footer-title">CSE 2102 Fall 2025 Team 21</h2>
       </div>
