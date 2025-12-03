@@ -1,23 +1,95 @@
-import React, { useState } from "react";
+import React, { useState, useEffect } from "react";
 import type { ChangeEvent } from "react";
 import { ShoppingCart, Tag, ShieldCheck } from "lucide-react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./Profile.css";
 import { useNavigate } from "react-router-dom";
+import { useAuth } from "../context/AuthContext";
+
+const API_BASE_URL = "http://localhost:5000";
 
 const Profile: React.FC = () => {
-  const [profilePic, setProfilePic] = useState<string | null>(null);
   const navigate = useNavigate();
+  const { user, updateProfilePic, verifyUser } = useAuth();
+  const [verificationStatus, setVerificationStatus] = useState<'idle' | 'success' | 'failed'>('idle');
+
+  useEffect(() => {
+    if (user?.verified) {
+        setVerificationStatus('success');
+    }
+  }, [user]);
 
   /* handles profile picture upload + preview */
-  const handleImageUpload = (e: ChangeEvent<HTMLInputElement>) => {
+  const handleImageUpload = async(e: ChangeEvent<HTMLInputElement>) => {
     const file = e.target.files?.[0];
-    if (file) {
-      const imageUrl = URL.createObjectURL(file);
-      setProfilePic(imageUrl);
+    if (file && user) {
+      const formData = new FormData();
+        formData.append("image", file);
+        try {
+            const res = await fetch(`${API_BASE_URL}/users/${user.uid}/upload-pic`, {
+                method: "POST",
+                body: formData,
+            });
+            if (res.ok) {
+                const data = await res.json();
+                // Update global state so it persists on refresh
+                updateProfilePic(data.image_path);
+                alert("Profile picture updated!");
+            } else {
+                alert("Failed to upload image");
+            }
+        } catch (err) {
+            console.error(err);
+            alert("Server error during upload");
+        }
     }
   };
+
+  const handleVerification = async () => {
+    if (!user) return;
+    
+    // If already verified, do nothing
+    if (user.verified) return;
+
+    try {
+        const res = await fetch(`${API_BASE_URL}/users/${user.uid}/verify`, {
+            method: "POST",
+        });
+
+        const data = await res.json();
+
+        if (res.ok) {
+            // Success: Green Icon + Global Update
+            setVerificationStatus('success');
+            verifyUser(); // Updates AuthContext
+            alert("Approved! Your account is now verified.");
+        } else {
+            // Failure: Red Icon
+            setVerificationStatus('failed');
+            alert(data.message || "Verification failed.");
+        }
+    } catch (err) {
+        console.error(err);
+        setVerificationStatus('failed');
+        alert("Server error during verification.");
+    }
+  };
+
+  // Helper to determine icon color
+  const getShieldColor = () => {
+    if (verificationStatus === 'success') return "text-green-500"; // Green
+    if (verificationStatus === 'failed') return "text-red-500";   // Red
+    return "text-gray-400"; // Grey (Default)
+  };
+
+  const getProfileSrc = () => {
+    if (user?.profile_pic) {
+        return `${API_BASE_URL}/uploads/${user.profile_pic.split('/').pop()}`;
+    }
+    return null;
+  };
+  const currentImage = getProfileSrc();
 
   return (
     <>
@@ -31,8 +103,8 @@ const Profile: React.FC = () => {
           {/* LEFT: profile image + upload */}
           <div className="profile-left">
             <div className="profile-pic-wrapper">
-              {profilePic ? (
-                <img src={profilePic} alt="Profile" className="profile-pic" />
+              {currentImage ? (
+                <img src={currentImage} alt="Profile" className="profile-pic" />
               ) : (
                 <div className="profile-placeholder">
                   <svg
@@ -83,9 +155,15 @@ const Profile: React.FC = () => {
               <Tag className="icon" />
             </button>
 
-            <button className="profile-button">
-              <span>Enter UConn email to verify account</span>
-              <ShieldCheck className="icon" />
+            <button 
+                className="profile-button" 
+                onClick={handleVerification}
+                style={{ cursor: user?.verified ? 'default' : 'pointer' }}
+            >
+              <span>
+                {verificationStatus === 'success' ? "Account Verified" : "Verify Account (UConn)"}
+              </span>
+              <ShieldCheck className={`icon ${getShieldColor()}`} />
             </button>
           </div>
 

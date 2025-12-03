@@ -30,6 +30,7 @@ const Login: React.FC = () => {
           uid: data.uid,
           username: data.username,
           verified: data.verified,
+          profile_pic: data.profile_pic,
         });
 
         /*Tiny delay so login state syncs before redirect*/

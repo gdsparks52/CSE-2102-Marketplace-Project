@@ -1,10 +1,4 @@
-import React, {
-  createContext,
-  useContext,
-  useState,
-  useEffect,
-  type ReactNode
-} from "react";
+import React, {createContext, useContext, useState, useEffect, type ReactNode} from "react";
 
 /* User shape (mirrors DB schema) */
 export interface User {
@@ -12,12 +6,15 @@ export interface User {
   username: string;
   email?: string;
   verified: boolean;
+  profile_pic?: string;
 }
 
 interface AuthContextType { /*Auth context values*/
   user: User | null;
   login: (userData: User) => void;
   logout: () => void;
+  updateProfilePic: (filename: string) => void;
+  verifyUser: () => void;
   isAuthenticated: boolean;
 }
 
@@ -59,12 +56,30 @@ export const AuthProvider: React.FC<{ children: ReactNode }> = ({
     localStorage.removeItem("marketplace_user");
   };
 
+  const updateProfilePic = (filename: string) => {
+    if (user) {
+        const updatedUser = { ...user, profile_pic: filename };
+        setUser(updatedUser);
+        localStorage.setItem('marketplace_user', JSON.stringify(updatedUser));
+    }
+  };
+
+  const verifyUser = () => {
+    if (user) {
+        const updatedUser = { ...user, verified: true };
+        setUser(updatedUser);
+        localStorage.setItem('marketplace_user', JSON.stringify(updatedUser));
+    }
+  };
+
   return (
     <AuthContext.Provider
       value={{
         user,
         login,
         logout,
+        updateProfilePic,
+        verifyUser,
         isAuthenticated: !!user /*Boolean form*/
       }}
     >
