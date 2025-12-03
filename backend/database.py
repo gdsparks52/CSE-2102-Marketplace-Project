@@ -2,8 +2,45 @@
 
 import sqlite3
 import os
+import urllib.request
 
 DATABASE_FILE = 'marketplace.db'
+UPLOAD_FOLDER = 'uploads'
+
+SEED_ITEMS = [
+    {
+        "name": "Blue Backpack",
+        "description": "Used once, great condition. Perfect for books.",
+        "price": 25.00,
+        "owner_id": 100,
+        "image_path": "backpack.jpg",
+        "image_url": "https://images.footballfanatics.com/uconn-huskies/university-of-connecticut-everywhere-backpack_ss10_p-101391014+u-r7jiz1xdsnwbclnxmoxk+v-ydxr1u5bohsbzabodfk0.jpg?_hv=2"
+    },
+    {
+        "name": "Graphing Calculator",
+        "description": "TI-84 Plus, works perfectly. Includes cover.",
+        "price": 60.50,
+        "owner_id": 100,
+        "image_path": "calculator.jpg",
+        "image_url": "https://i5.walmartimages.com/seo/Texas-Instruments-TI-84-Plus-Graphing-Calculator-10-Digit-LCD_193f9f4d-8302-4c30-aae5-d88fe408b215.c28afd0adf70ca5dea22ccb82505bd99.jpeg"
+    },
+    {
+        "name": "Desk Lamp",
+        "description": "LED lamp, white color. Adjustable neck.",
+        "price": 10.00,
+        "owner_id": 100,
+        "image_path": "lamp.jpg",
+        "image_url": "https://images.thdstatic.com/productImages/cc42dee0-c0dc-49d5-b340-7ee4af649328/svn/matte-white-globe-electric-desk-lamps-52024-64_1000.jpg"
+    },
+    {
+        "name": "UConn Hoodie",
+        "description": "Size M, lightly worn. Go Huskies!",
+        "price": 15.00,
+        "owner_id": 100,
+        "image_path": "hoodie.jpg",
+        "image_url": "https://bkstr.scene7.com/is/image/Bkstr/6-33-F1--G0--Navy?$HomePageRecs_ET$"
+    }
+]
 
 def get_db_connection():
     """Establishes and returns a connection to the SQLite database."""
@@ -12,8 +49,25 @@ def get_db_connection():
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
+def ensure_seed_images():
+    """Downloads images for seed items if they don't exist locally."""
+    if not os.path.exists(UPLOAD_FOLDER):
+        os.makedirs(UPLOAD_FOLDER)
+        print(f"Created directory: {UPLOAD_FOLDER}")
+    for item in SEED_ITEMS:
+        filename = item['image_path']
+        url = item['image_url']
+        file_path = os.path.join(UPLOAD_FOLDER, filename)
+        if not os.path.exists(file_path):
+            print(f"Downloading seed image: {filename}...")
+            try:
+                urllib.request.urlretrieve(url, file_path)
+            except Exception as err:  # pylint: disable=broad-exception-caught
+                print(f"Failed to download {filename}: {err}")
+
 def initialize_database():
     """Initializes the database with required tables and seed data."""
+    ensure_seed_images()
     if not os.path.exists(DATABASE_FILE):
         print("Database not found. Initializing...")
         try:
@@ -27,7 +81,8 @@ def initialize_database():
                 username TEXT NOT NULL UNIQUE,
                 email TEXT NOT NULL UNIQUE,
                 password TEXT NOT NULL,
-                verified INTEGER DEFAULT 0
+                verified INTEGER DEFAULT 0,
+                profile_pic TEXT
             );
             ''')
 
@@ -63,26 +118,20 @@ def initialize_database():
 
             # Seed sample data
             cursor.execute(
-                "INSERT INTO Users (uid, username, email, password, verified) "
-                "VALUES (?, ?, ?, ?, ?)",
-                (100, 'admin', 'admin@example.com', 'admin_pass', 1)
+                "INSERT INTO Users (uid, username, email, password, verified, profile_pic) "
+                "VALUES (?, ?, ?, ?, ?, ?)",
+                (100, 'admin', 'admin@example.com', 'admin_pass', 1, None)
             )
 
-            sample_items = [
-                ('Blue Backpack', 'Used once, great condition. Perfect for books.',
-                 25.00, 100, 'backpack.jpg'),
-                ('Graphing Calculator', 'TI-84 Plus, works perfectly. Includes cover.',
-                 60.50, 100, 'calculator.jpg'),
-                ('Desk Lamp', 'LED lamp, white color. Adjustable neck.',
-                 10.00, 100, 'lamp.jpg'),
-                ('UConn Hoodie', 'Size M, lightly worn. Go Huskies!',
-                 15.00, 100, 'hoodie.jpg'),
+            db_rows = [
+                (i['name'], i['description'], i['price'], i['owner_id'], i['image_path'])
+                for i in SEED_ITEMS
             ]
 
             cursor.executemany(
                 "INSERT INTO Items (name, description, price, owner_id, image_path)"
                 "VALUES (?, ?, ?, ?, ?)",
-                sample_items
+                db_rows
             )
 
             conn.commit()
@@ -111,6 +160,13 @@ def migrate_database():
     try:
         conn = get_db_connection()
         cursor = conn.cursor()
+
+        # Check and add new columns to Users table
+        cursor.execute("PRAGMA table_info(Users)")
+        user_columns = [column[1] for column in cursor.fetchall()]
+        if 'profile_pic' not in user_columns:
+            cursor.execute('ALTER TABLE Users ADD COLUMN profile_pic TEXT')
+            print("Added profile_pic column to Users table.")
 
         # Check and add new columns to Items table
         cursor.execute("PRAGMA table_info(Items)")
@@ -203,6 +259,17 @@ def validate_user(username_or_email: str, password: str) -> bool:
     if user:
         return dict(user)  # return the row as a dict with id, username, etc.
     return None
+
+def update_user_profile_pic(user_id, filename):
+    """Updates the profile picture filename for a specific user."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "UPDATE Users SET profile_pic = ? WHERE uid = ?",
+        (filename, user_id)
+    )
+    conn.commit()
+    conn.close()
 
 # --- CART FUNCTIONS ---
 

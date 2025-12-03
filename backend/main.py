@@ -167,7 +167,7 @@ def get_users_route():
     """
     conn = db.get_db_connection()
     cursor = conn.cursor()
-    cursor.execute("SELECT uid, username, email, verified FROM Users")
+    cursor.execute("SELECT uid, username, email, verified, profile_pic FROM Users")
     users_data = cursor.fetchall()
     conn.close()
     return jsonify([dict(user) for user in users_data])
@@ -195,12 +195,149 @@ def get_user_route(user_id):
           application/json: {"error": "User not found"}
     """
     conn = db.get_db_connection()
-    user = conn.execute('SELECT uid, username, email, verified FROM Users WHERE uid = ?',
+    user = conn.execute('SELECT uid, username, email, verified, profile_pic FROM Users WHERE uid = ?',
                         (user_id,)).fetchone()
     conn.close()
     if user:
         return jsonify(dict(user))
     return jsonify({"error": "User not found"}), 404
+
+@app.route('/users/<int:user_id>/upload-pic', methods=['POST'])
+def upload_profile_pic(user_id):
+    """
+    Upload a profile picture for a user.
+    ---
+    tags:
+      - Users
+    consumes:
+      - multipart/form-data
+    parameters:
+      - name: user_id
+        in: path
+        type: integer
+        required: true
+        description: ID of the user to update
+      - in: formData
+        name: image
+        type: file
+        required: true
+        description: The image file to upload
+    responses:
+      200:
+        description: Profile picture updated successfully
+        examples:
+          application/json: {
+            "message": "Profile picture updated",
+            "image_path": "user_101_profile_123456_me.jpg"
+          }
+      400:
+        description: Invalid file or missing image
+        examples:
+          application/json: {"error": "Invalid file type"}
+    """
+    if 'image' not in request.files:
+        return jsonify({"error": "No image part"}), 400
+
+    file = request.files['image']
+    if file.filename == '':
+        return jsonify({"error": "No selected file"}), 400
+
+    if file and allowed_file(file.filename):
+        filename = secure_filename(file.filename)
+        import time
+        timestamp = int(time.time())
+        filename = f"user_{user_id}_profile_{timestamp}_{filename}"
+
+        filepath = os.path.join(app.config['UPLOAD_FOLDER'], filename)
+        file.save(filepath)
+
+        db.update_user_profile_pic(user_id, filename)
+
+        return jsonify({
+            "message": "Profile picture updated", 
+            "image_path": filename
+        }), 200
+
+    return jsonify({"error": "Invalid file type"}), 400
+
+@app.route('/users/<int:user_id>/profile-pic', methods=['GET'])
+def get_user_profile_pic(user_id):
+    """
+    Get a user's profile picture filename.
+    ---
+    tags:
+      - Users
+    parameters:
+      - name: user_id
+        in: path
+        type: integer
+        required: true
+        description: ID of the user to retrieve
+    responses:
+      200:
+        description: Profile picture filename returned successfully
+        examples:
+          application/json: {
+            "profile_pic": "user_101_profile_123456_me.jpg"
+          }
+      404:
+        description: User not found
+        examples:
+          application/json: {"error": "User not found"}
+    """
+    conn = db.get_db_connection()
+    row = conn.execute(
+        'SELECT profile_pic FROM Users WHERE uid = ?',
+        (user_id,)
+    ).fetchone()
+    conn.close()
+
+    if row:
+        return jsonify({"profile_pic": row["profile_pic"]}), 200
+    return jsonify({"error": "User not found"}), 404
+
+@app.route('/users/<int:user_id>/verify', methods=['POST'])
+def verify_user_email(user_id):
+    """
+    Verify user account if email matches specific domain.
+    ---
+    tags:
+      - Users
+    parameters:
+      - name: user_id
+        in: path
+        type: integer
+        required: true
+        description: ID of the user to verify
+    responses:
+      200:
+        description: User verified successfully
+      400:
+        description: Email domain not allowed
+      404:
+        description: User not found
+    """
+    conn = db.get_db_connection()
+    cursor = conn.cursor()
+
+    user = cursor.execute('SELECT email FROM Users WHERE uid = ?', (user_id,)).fetchone()
+
+    if not user:
+        conn.close()
+        return jsonify({"error": "User not found"}), 404
+
+    email = user['email']
+
+    REQUIRED_DOMAIN = "@uconn.edu"
+
+    if email.endswith(REQUIRED_DOMAIN):
+        cursor.execute('UPDATE Users SET verified = 1 WHERE uid = ?', (user_id,))
+        conn.commit()
+        conn.close()
+        return jsonify({"message": "Approved", "verified": True}), 200
+    else:
+        conn.close()
+        return jsonify({"message": f"Not Approved. Email must end in {REQUIRED_DOMAIN}", "verified": False}), 400
 
 @app.route('/items', methods=['POST'])
 def create_item():
@@ -447,7 +584,8 @@ def login():
             "message": "Login successful",
             "uid": user["uid"],
             "username": user["username"],
-            "verified": bool(user["verified"])
+            "verified": bool(user["verified"]),
+            "profile_pic": user["profile_pic"]
         }), 200
 
     return jsonify({"error": "Invalid credentials"}), 401
