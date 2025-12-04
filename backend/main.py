@@ -56,20 +56,50 @@ def get_items_route():
     """
 
     exclude_owner_id = request.args.get('exclude_owner_id')
+    search_query = request.args.get('search')
+    min_price = request.args.get('min_price')
+    max_price = request.args.get('max_price')
+    tag = request.args.get('tag')
+    sort_order = request.args.get('sort', 'desc')
+    item_type = request.args.get('type')
 
     conn = db.get_db_connection()
     cursor = conn.cursor()
 
-    if exclude_owner_id:
-        # Filter: Show items NOT owned by this user AND are available
-        cursor.execute(
-            'SELECT * FROM Items WHERE owner_id != ? AND status = "available"', 
-            (exclude_owner_id,)
-        )
-    else:
-        # Show all available items
-        cursor.execute('SELECT * FROM Items WHERE status = "available"')
+    sql = 'SELECT * FROM Items WHERE status = "available"'
+    params = []
 
+    if exclude_owner_id:
+        sql += ' AND owner_id != ?'
+        params.append(exclude_owner_id)
+
+    if search_query:
+        sql += ' AND (name LIKE ? OR description LIKE ?)'
+        wildcard = f"%{search_query}%"
+        params.extend([wildcard, wildcard])
+
+    if min_price:
+        sql += ' AND price >= ?'
+        params.append(min_price)
+    if max_price:
+        sql += ' AND price <= ?'
+        params.append(max_price)
+
+    if tag:
+        sql += ' AND tags LIKE ?'
+        params.append(f'%"{tag}"%')
+
+    if item_type == 'request':
+        sql += ' AND name LIKE "[REQUEST]%"'
+    elif item_type == 'listing':
+        sql += ' AND name NOT LIKE "[REQUEST]%"'
+
+    if sort_order == 'asc':
+        sql += ' ORDER BY created_at ASC'
+    else:
+        sql += ' ORDER BY created_at DESC'
+    
+    cursor.execute(sql, params)
     items_db = cursor.fetchall()
     conn.close()
     return jsonify([dict(row) for row in items_db])
@@ -385,6 +415,7 @@ def create_item():
     description = request.form.get('description')
     price_str = request.form.get('price')
     owner_id_str = request.form.get('owner_id')
+    tags = request.form.get('tags')
 
     # Convert price and owner_id
     try:
@@ -408,7 +439,7 @@ def create_item():
     if not name or price is None or not owner_id:
         return jsonify({"error": "Missing required fields: name, price, owner_id"}), 400
 
-    db.insert_item(name, description, price, owner_id, image_path)
+    db.insert_item(name, description, price, owner_id, image_path, tags)
     return jsonify({'message': 'Item created successfully'}), 201
 
 @app.route('/MyListings', methods=['POST'])
