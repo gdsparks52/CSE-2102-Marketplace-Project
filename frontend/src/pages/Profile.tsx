@@ -6,10 +6,12 @@ import Footer from "../components/Footer";
 import "./Profile.css";
 import { useNavigate } from "react-router-dom";
 import { useAuth } from "../context/AuthContext";
+import { useNotification } from "../context/NotificationContext";
 
 const API_BASE_URL = "http://localhost:5000";
 
 const Profile: React.FC = () => {
+  const { addNotification } = useNotification();
   const navigate = useNavigate();
   const { user, updateProfilePic, verifyUser } = useAuth();
   const [verificationStatus, setVerificationStatus] = useState<'idle' | 'success' | 'failed'>('idle');
@@ -35,12 +37,27 @@ const Profile: React.FC = () => {
                 const data = await res.json();
                 // Update global state so it persists on refresh
                 updateProfilePic(data.image_path);
+                addNotification(
+                  "Profile Update",
+                  "Your profile picture has been successfully updated.",
+                  "success"
+                );
                 alert("Profile picture updated!");
             } else {
+                addNotification(
+                  "Profile Update",
+                  "Your profile picture failed to update.",
+                  "error"
+                );
                 alert("Failed to upload image");
             }
         } catch (err) {
             console.error(err);
+            addNotification(
+              "Profile Update",
+              "Server side error. Please try again later.",
+              "error"
+            );
             alert("Server error during upload");
         }
     }
@@ -63,15 +80,30 @@ const Profile: React.FC = () => {
             // Success: Green Icon + Global Update
             setVerificationStatus('success');
             verifyUser(); // Updates AuthContext
+            addNotification(
+              "Account Security",
+              "Your account has been successfully verified via email.",
+              "success"
+            );
             alert("Approved! Your account is now verified.");
         } else {
             // Failure: Red Icon
             setVerificationStatus('failed');
+            addNotification(
+                "Account Security",
+                `Verification failed: ${data.message || "Email domain not allowed."}`,
+                "error"
+            );
             alert(data.message || "Verification failed.");
         }
     } catch (err) {
         console.error(err);
         setVerificationStatus('failed');
+        addNotification(
+          "System",
+          "Server error during verification.",
+          "error"
+        );
         alert("Server error during verification.");
     }
   };
