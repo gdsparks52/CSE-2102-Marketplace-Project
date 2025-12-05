@@ -44,16 +44,14 @@ const PurchasesHover: React.FC<PurchasesHoverProps> = ({
               <span className="hover-value-blue">{item.name}</span>
             </p>
 
-            <p className="hover-line">
+            <p className="hover-line"> {/*Price line*/}
               <b>Price:</b>{" "}
               <span className="hover-value-bold">
                 ${item.price.toFixed(2)}
               </span>
             </p>
 
-            {/* Status intentionally removed */}
-
-            <p className="hover-line">
+            <p className="hover-line"> {/*Description line*/}
               <b>Description:</b>
             </p>
 

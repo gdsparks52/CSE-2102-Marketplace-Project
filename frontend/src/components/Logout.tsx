@@ -6,11 +6,11 @@ const Logout: React.FC = () => {
   const { logout } = useAuth();
 
   useEffect(() => {
-    // 1. Run the logout function (clears Context + LocalStorage)
+    //Run the logout function (clears Context + LocalStorage)
     logout();
   }, [logout]);
 
-  // 2. Redirect user to Login page
+  //Redirect user to Login page
   return <Navigate to="/" replace />;
 };
 

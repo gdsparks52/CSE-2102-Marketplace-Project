@@ -11,7 +11,7 @@ interface PurchasedItem {
   description: string;
   price: number;
   image_path: string;
-  status?: string;          /* status exists in DB but intentionally unused */
+  status?: string; /* status exists in DB but intentionally unused because purchases are always "sold" */
 }
 
 const API_BASE_URL = "http://localhost:5000";
@@ -95,7 +95,7 @@ const MyPurchases: React.FC = () => {
               <div
                 key={item.id}
                 className="purchase-item-card"
-                onClick={() => setSelectedItem(item)}        /* open hover popup */
+                onClick={() => setSelectedItem(item)} /* open hover popup */
                 style={{ cursor: "pointer" }}
               >
                 <img

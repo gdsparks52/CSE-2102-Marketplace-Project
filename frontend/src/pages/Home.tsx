@@ -8,6 +8,7 @@ import StoreHover from "../components/StoreHover";
 import { useNavigate } from "react-router-dom";
 import { useCart } from "../context/CartContext";
 import { useAuth } from "../context/AuthContext";
+import { useNotification } from "../context/NotificationContext";
 
 /* Item shape coming from backend */
 interface Item {
@@ -24,6 +25,7 @@ const Home: React.FC = () => {
   const navigate = useNavigate();
   const { user } = useAuth();
   const { addToCart } = useCart();
+  const { notifications } = useNotification();
 
   /* Recommended items shown at top */
   const [recommendedItems, setRecommendedItems] = useState<Item[]>([]);
@@ -100,14 +102,14 @@ const Home: React.FC = () => {
     }
   };
 
+  const latestNotification = notifications.length > 0 ? notifications[0] : null;
+
   return (
     <div className="home-page">
       <Header title="Home" />
 
       <main className="home-body">
-        {/* =======================
-            TOP: Recommended Listings
-            ======================= */}
+        {/*TOP: Recommended Listings*/}
         <div className="home-recommended-section">
           <p className="recommended-label">Recommended Listings For You:</p>
 
@@ -157,9 +159,7 @@ const Home: React.FC = () => {
           </div>
         </div>
 
-        {/* =======================
-            BOTTOM SECTION (Purchases + Notifs)
-            ======================= */}
+        {/*BOTTOM SECTION (Purchases + Notifs)*/}
         <div className="home-other-section">
           {/* ---- Left column: Latest purchases ---- */}
           <div className="home-latest-purchases">
@@ -195,7 +195,7 @@ const Home: React.FC = () => {
             </div>
           </div>
 
-          {/* ---- Right column: Notifications ---- */}
+          {/*Right column: Notifications*/}
           <div className="home-notifications">
             <p className="notifications-label">Notifications:</p>
 
@@ -207,10 +207,12 @@ const Home: React.FC = () => {
                 style={{ cursor: "pointer" }}
               >
                 <p className="notifications-first-line">
-                  From: System
+                  From: {latestNotification ? latestNotification.sender : "System"}
                 </p>
                 <p className="notifications-second-line">
-                  Welcome back, {user?.username || "Guest"}!
+                  {latestNotification
+                    ? latestNotification.message
+                    : `Welcome back, ${user?.username || "Guest"}!`}
                 </p>
               </div>
             </div>

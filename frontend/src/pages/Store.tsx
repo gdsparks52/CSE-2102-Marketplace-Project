@@ -19,11 +19,37 @@ interface StoreItem {
 const Store: React.FC = () => {
   const [items, setItems] = useState<StoreItem[]>([]);
   const { user } = useAuth();
+  const { addToCart, buyItems } = useCart();
+  
+  // FILTER STATES
+  const [search, setSearch] = useState("");
+  const [minPrice, setMinPrice] = useState("");
+  const [maxPrice, setMaxPrice] = useState("");
+  const [tag, setTag] = useState("");
+  const [sortOrder, setSortOrder] = useState("desc");
+  const [itemType, setItemType] = useState("all");
 
   // Tracks which item is selected for the hover popup
   const [selectedItem, setSelectedItem] = useState<any | null>(null);
 
-  const { addToCart, buyItems } = useCart();
+  useEffect(() => {
+    let url = `http://localhost:5000/items?sort=${sortOrder}`;
+    
+    if (user) url += `&exclude_owner_id=${user.uid}`;
+    if (search) url += `&search=${encodeURIComponent(search)}`;
+    if (minPrice) url += `&min_price=${minPrice}`;
+    if (maxPrice) url += `&max_price=${maxPrice}`;
+    if (tag) url += `&tag=${encodeURIComponent(tag)}`;
+    if (itemType !== "all") url += `&type=${itemType}`;
+
+    fetch(url)
+      .then((res) => res.json())
+      .then((data) => {
+        setItems(data);
+      })
+      .catch((err) => console.error("Failed to load store items:", err));
+  }, [user, search, minPrice, maxPrice, tag, sortOrder, itemType]);
+
 
   // Normalize item object so hover + cart both use same shape
   const formatItem = (item: any) => ({
@@ -38,18 +64,18 @@ const Store: React.FC = () => {
   });
 
   // Add selected item into cart
-  const handleAddToCart = () => {
+  const handleAddToCart = async () => {
     if (!selectedItem) return;
     const formattedItem = formatItem(selectedItem);
-    addToCart(formattedItem);
-    alert(`Added "${formattedItem.name}" to cart.`);
+    const success = await addToCart(formattedItem);
+    if (success) alert(`Added "${formattedItem.name}" to cart.`);
   };
 
   // Buy Now = add to cart + instant checkout
   const handleBuyNow = async () => {
     if (!selectedItem) return;
     const formattedItem = formatItem(selectedItem);
-    addToCart(formattedItem);
+    await addToCart(formattedItem);
     const success = await buyItems();
     alert(success ? `Successfully bought ${formattedItem.name}!` : "Failed to complete purchase.");
   };
@@ -71,6 +97,56 @@ const Store: React.FC = () => {
   return (
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <Header title="Store" />
+      
+      {/* FILTER BAR */}
+      <div className="filter-bar" style={{ marginTop: "60px", padding: "40px 40px 30px 40px", background: "#f8f9fa", display: "flex", gap: "10px", flexWrap: "wrap", justifyContent: "center" }}>
+        
+        <input
+          type="text"
+          placeholder="Search items..."
+          value={search}
+          onChange={(e) => setSearch(e.target.value)}
+          style={{padding: "8px", borderRadius: "4px", border: "1px solid #ddd"}}
+        />
+        <input
+          type="number"
+          placeholder="Min Price"
+          value={minPrice}
+          onChange={(e) => setMinPrice(e.target.value)}
+          style={{padding: "8px", width: "100px", borderRadius: "4px", border: "1px solid #ddd"}}
+        />
+        <input
+          type="number"
+          placeholder="Max Price"
+          value={maxPrice}
+          onChange={(e) => setMaxPrice(e.target.value)}
+          style={{padding: "8px", width: "100px", borderRadius: "4px", border: "1px solid #ddd"}}
+        />
+        <input
+          type="text"
+          placeholder="Filter by Tag"
+          value={tag}
+          onChange={(e) => setTag(e.target.value)}
+          style={{padding: "8px", borderRadius: "4px", border: "1px solid #ddd"}}
+        />
+        <select
+          value={itemType}
+          onChange={(e) => setItemType(e.target.value)}
+          style={{padding: "8px", borderRadius: "4px", border: "1px solid #ddd"}}
+        >
+          <option value="all">All Items</option>
+          <option value="listing">For Sale Only</option>
+          <option value="request">Requests Only</option>
+        </select>
+        <select
+          value={sortOrder}
+          onChange={(e) => setSortOrder(e.target.value)}
+          style={{padding: "8px", borderRadius: "4px", border: "1px solid #ddd"}}
+        >
+          <option value="desc">Newest First</option>
+          <option value="asc">Oldest First</option>
+        </select>
+      </div>
 
       {/* Main store scrollable area */}
       <div className="store-body">

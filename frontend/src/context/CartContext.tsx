@@ -15,6 +15,7 @@ interface CartItem extends StoreItem {
   quantity: number;
 }
 
+//define Context Type
 interface CartContextType {
   cart: CartItem[];
   addToCart: (item: StoreItem) => Promise<boolean>;
@@ -40,7 +41,7 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const { user } = useAuth();
   const [cart, setCart] = useState<CartItem[]>([]);
 
-  // 1. Fetch Cart on Load/Login
+  //Fetch Cart on Load/Login
   useEffect(() => {
     if (user) {
       console.log(`Fetching cart for User UID: ${user.uid}`);
@@ -69,7 +70,7 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   }, [user]);
 
-  // 2. Add to Cart (FIXED ERROR HANDLING)
+  //Add to Cart (logging debug)
   const addToCart = async (item: StoreItem): Promise<boolean> => {
     if (!user) {
       alert("Please log in to add items.");
@@ -95,7 +96,7 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
         });
 
         if (!res.ok) {
-            // FIX: Only call res.json() ONCE
+            // Only call res.json() ONCE
             const errorData = await res.json();
             console.error("Server failed to save to cart:", errorData);
             alert(`Error adding to cart: ${errorData.error || res.statusText}`);
@@ -114,7 +115,7 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
-  // 3. Remove from Cart
+  //Remove from Cart
   const removeFromCart = async (itemId: number) => {
     setCart(prev => prev.filter(i => i.id !== itemId));
     if (user) {
@@ -128,7 +129,7 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     }
   };
 
-  // 4. Update Quantity (Prevents Negatives)
+  //Update Quantity (Prevents Negatives)
   const updateQuantity = (itemId: number, newQuantity: number) => {
     if (newQuantity <= 0) {
         removeFromCart(itemId);
@@ -137,7 +138,7 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
     setCart(prev => prev.map(item => item.id === itemId ? { ...item, quantity: newQuantity } : item));
   };
 
-  // 5. Clear Cart
+  //Clear Cart
   const clearCart = async () => {
     setCart([]); 
     if (user) {
@@ -152,15 +153,14 @@ export const CartProvider: React.FC<{ children: ReactNode }> = ({ children }) =>
   const getTotal = () => cart.reduce((acc, item) => acc + item.price * item.quantity, 0);
   const getItemCount = () => cart.reduce((acc, item) => acc + item.quantity, 0);
 
-  // 6. Buy Items (ADDED DETAILED LOGGING)
+  //Buy Items (logging for debug)
   const buyItems = async (): Promise<boolean> => {
     if (cart.length === 0 || !user) return false;
 
     try {
         console.log("Starting checkout for user:", user.uid);
         
-        // We process items one by one or via Promise.all. 
-        // We'll use Promise.all but with individual logging.
+        // We process items one by one or via Promise.all. We'll use Promise.all but with individual logging.
         const results = await Promise.all(
             cart.map(async (item) => {
                 const response = await fetch(`${API_BASE_URL}/items/${item.id}/purchase`, { 

@@ -1,53 +1,59 @@
-import React from "react";
+import React, { useEffect } from "react";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import "./Notifications.css";
-
-/* Temporary mock notifications for display */
-const mockNotifications = [
-  {
-    sender: "Liamprt",
-    message: "Your item has been shipped. Estimated Delivery: 10 Oct 2025",
-    date: "Fri, Oct 1",
-    unread: true,
-  },
-  {
-    sender: "Jxlia",
-    message: "Your item has been delivered.",
-    date: "Thu, Sept 30",
-    unread: false,
-  },
-  {
-    sender: "StoreBot",
-    message: "New listing matches your saved search.",
-    date: "Wed, Sept 29",
-    unread: true,
-  },
-];
+import { useNotification } from "../context/NotificationContext"; // Import Context
 
 const Notifications: React.FC = () => {
+  const { notifications, markAllAsRead, clearNotifications } = useNotification();
+
+  // Mark as read automatically when visiting the page
+  useEffect(() => {
+    markAllAsRead();
+  }, []); 
+
   return (
     <div className="notifications-page">
-      <Header title="Notifications" />   {/* Page header */}
+      <Header title="Notifications" />
 
       <main className="notifications-body">
-        {/* Render each notification */}
-        {mockNotifications.map((note, index) => (
-          <div
-            key={index}
-            className={`notification-card ${note.unread ? "unread" : ""}`}
-          >
-            <div className="notification-content">
-              <p className="sender">{note.sender}</p>
-              <p className="message">{note.message}</p>
-            </div>
+        
+        {/* Header Controls */}
+        <div style={{display: 'flex', justifyContent: 'space-between', marginBottom: '15px'}}>
+            <h3 style={{color: 'black'}}>Your Updates</h3>
+            {notifications.length > 0 && (
+                <button 
+                    onClick={clearNotifications}
+                    style={{background: 'none', border: 'none', color: 'red', cursor: 'pointer', textDecoration: 'underline'}}
+                >
+                    Clear All
+                </button>
+            )}
+        </div>
+  {/* When no notifications exist */}
+        {notifications.length === 0 ? (
+            <p style={{textAlign: 'center', marginTop: '50px', color: '#666'}}>
+                No new notifications.
+            </p>
+        ) : (
+            notifications.map((note) => (
+            <div
+                key={note.id}
+                className={`notification-card ${note.unread ? "unread" : ""}`}
+                style={{ borderLeft: note.type === 'error' ? '5px solid red' : note.type === 'success' ? '5px solid green' : '5px solid #007bff' }}
+            >
+                <div className="notification-content">
+                <p className="sender">{note.sender}</p>
+                <p className="message">{note.message}</p>
+                </div>
 
-            <div className="notification-date">{note.date}</div>
-          </div>
-        ))}
+                <div className="notification-date">{note.date}</div>
+            </div>
+            ))
+        )}
       </main>
 
-      <Footer />   {/* Page footer */}
+      <Footer />
     </div>
   );
 };

@@ -26,7 +26,7 @@ def test_get_all_items(client):
     assert response.status_code == 200
     json_data = response.get_json()
     assert isinstance(json_data, list)
-    assert len(json_data) == 4
+    assert len(json_data) == 10
 
     first_item = json_data[0]
     assert first_item['name'] == 'Blue Backpack'

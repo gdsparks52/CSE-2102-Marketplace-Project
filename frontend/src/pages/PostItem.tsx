@@ -4,8 +4,10 @@ import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useAuth } from "../context/AuthContext";
 import "./PostItem.css";
+import { useNotification } from "../context/NotificationContext";
 
 const PostItem: React.FC = () => {
+  const { addNotification } = useNotification();
   const { user } = useAuth(); // current logged-in user
   const navigate = useNavigate();
 
@@ -78,10 +80,20 @@ const PostItem: React.FC = () => {
       if (!res.ok) {
         const errorText = await res.text();
         console.error("Failed to post item:", errorText);
+        addNotification(
+          "Item Posting Failed",
+          "Your item could not be posted. Please try again.",
+          "error"
+        );
         alert(`Failed to post item. Error: ${errorText.substring(0, 50)}...`);
         return;
       }
 
+      addNotification(
+        "Item Posted Successfully",
+        "Your item has been successfully posted.",
+        "error"
+      );
       alert("Item posted! It will now appear in your Listings and the Store.");
       navigate("/mylistings"); // redirect after success
     } catch (err) {
