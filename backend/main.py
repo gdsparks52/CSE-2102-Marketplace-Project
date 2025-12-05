@@ -98,7 +98,7 @@ def get_items_route():
         sql += ' ORDER BY created_at ASC'
     else:
         sql += ' ORDER BY created_at DESC'
-    
+
     cursor.execute(sql, params)
     items_db = cursor.fetchall()
     conn.close()
@@ -225,7 +225,8 @@ def get_user_route(user_id):
           application/json: {"error": "User not found"}
     """
     conn = db.get_db_connection()
-    user = conn.execute('SELECT uid, username, email, verified, profile_pic FROM Users WHERE uid = ?',
+    user = conn.execute('SELECT uid, username, email, verified, profile_pic FROM Users'
+                        'WHERE uid = ?',
                         (user_id,)).fetchone()
     conn.close()
     if user:
@@ -274,7 +275,6 @@ def upload_profile_pic(user_id):
 
     if file and allowed_file(file.filename):
         filename = secure_filename(file.filename)
-        import time
         timestamp = int(time.time())
         filename = f"user_{user_id}_profile_{timestamp}_{filename}"
 
@@ -367,7 +367,8 @@ def verify_user_email(user_id):
         return jsonify({"message": "Approved", "verified": True}), 200
     else:
         conn.close()
-        return jsonify({"message": f"Not Approved. Email must end in {REQUIRED_DOMAIN}", "verified": False}), 400
+        return jsonify({"message": f"Not Approved. Email must end in {REQUIRED_DOMAIN}", 
+                        "verified": False}), 400
 
 @app.route('/items', methods=['POST'])
 def create_item():
