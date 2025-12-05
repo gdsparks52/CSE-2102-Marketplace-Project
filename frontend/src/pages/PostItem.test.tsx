@@ -1,6 +1,5 @@
 /// <reference types="vitest" />
 
-/* Testing imports */
 import { render, screen, fireEvent, waitFor } from "@testing-library/react";
 import { describe, it, expect, vi, beforeEach } from "vitest";
 import { MemoryRouter } from "react-router-dom";
@@ -11,32 +10,42 @@ const mockNavigate = vi.fn();
 
 /* Override react-router's useNavigate for controlled behavior in tests */
 vi.mock("react-router-dom", async () => {
-  const actual: any = await vi.importActual<typeof import("react-router-dom")>(
-    "react-router-dom"
-  );
+  const actual: any = await vi.importActual("react-router-dom");
   return {
     ...actual,
     useNavigate: () => mockNavigate,
   };
 });
 
+/* Mock AuthContext to simulate a logged-in user */
+vi.mock("../context/AuthContext", () => ({
+  useAuth: () => ({
+    user: { uid: 100, username: "TestUser", verified: true },
+  }),
+}));
+
+/* Mock NotificationContext to prevent provider errors */
+vi.mock("../context/NotificationContext", () => ({
+  useNotification: () => ({
+    addNotification: vi.fn(),
+  }),
+}));
+
 describe("PostItem page", () => {
   beforeEach(() => {
     vi.clearAllMocks();
-    globalThis.alert = vi.fn();  /* block real alerts during tests */
+    
+    globalThis.alert = vi.fn(); 
+    globalThis.fetch = vi.fn(); 
   });
 
-  it("posts an item successfully and navigates home", async () => {
-    /* Mock backend calls: first POST success, then refreshed item list */
-    const mockFetch = vi.fn()
-      .mockResolvedValueOnce({ ok: true })
-      .mockResolvedValueOnce({
-        ok: true,
-        json: async () => [
-          { id: 1, name: "Test Chair", description: "Wooden chair", price: 25.5 },
-        ],
-      });
-    globalThis.fetch = mockFetch as any;
+  it("posts an item successfully and navigates to my listings", async () => {
+    /* Mock backend call: POST success */
+    (globalThis.fetch as any).mockResolvedValue({
+      ok: true,
+      text: async () => "Success",
+      json: async () => ({}),
+    });
 
     /* Render inside memory router so navigation works in tests */
     render(
@@ -46,14 +55,14 @@ describe("PostItem page", () => {
     );
 
     /* Fill input fields */
-    fireEvent.change(screen.getByLabelText(/Name/i), {
+    fireEvent.change(screen.getByPlaceholderText(/Enter item name/i), {
       target: { value: "Test Chair" },
     });
-    fireEvent.change(screen.getByLabelText(/Description/i), {
+    fireEvent.change(screen.getByPlaceholderText(/Enter item description/i), {
       target: { value: "Wooden chair" },
     });
-    fireEvent.change(screen.getByLabelText(/Price/i), {
-      target: { value: "25.5" },
+    fireEvent.change(screen.getByPlaceholderText(/Enter a price/i), {
+      target: { value: "25.50" },
     });
 
     /* Submit form */
@@ -61,21 +70,16 @@ describe("PostItem page", () => {
 
     /* Ensure success alert + navigation happened */
     await waitFor(() => {
-      expect(globalThis.alert).toHaveBeenCalledWith("Item posted successfully!");
-      expect(mockNavigate).toHaveBeenCalledWith("/");
+      expect(globalThis.alert).toHaveBeenCalledWith(expect.stringContaining("Item posted!"));
+      expect(mockNavigate).toHaveBeenCalledWith("/mylistings");
     });
 
     /* Verify correct API call structure */
-    expect(mockFetch).toHaveBeenCalledWith(
+    expect(globalThis.fetch).toHaveBeenCalledWith(
       "http://localhost:5000/items",
       expect.objectContaining({
         method: "POST",
-        headers: { "Content-Type": "application/json" },
-        body: JSON.stringify({
-          name: "Test Chair",
-          description: "Wooden chair",
-          price: 25.5,
-        }),
+        body: expect.any(FormData),
       })
     );
   });

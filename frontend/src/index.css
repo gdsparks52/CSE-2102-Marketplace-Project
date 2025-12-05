@@ -29,7 +29,7 @@ a:hover {
 /* Vite default body layout */
 body {
   margin: 0;
-  display: flex;            /* Centers starter content */
+  display: flex;/* Centers starter content */
   place-items: center;
   min-width: 320px;
   min-height: 100vh;

@@ -1,4 +1,4 @@
-/* --- Global layout for the Purchases page --- */
+/* Global layout for the Purchases page */
 .purchases-page {
     display: flex;
     flex-direction: column;
@@ -37,7 +37,7 @@
     margin-top: 20px;
 }
 
-/* --- Horizontal scrolling container for purchase cards --- */
+/* Horizontal scrolling container for purchase cards */
 .purchases-list {
     display: flex;
     flex-direction: row;
@@ -51,7 +51,7 @@
     white-space: nowrap;
 }
 
-/* --- Individual purchase card (same structure as Listings) --- */
+/* Individual purchase card (same structure as Listings) */
 .purchase-item-card {
     background-color: #ffffff;
     border-radius: 12px;

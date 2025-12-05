@@ -2,8 +2,137 @@
 
 import sqlite3
 import os
+import urllib.request
 
 DATABASE_FILE = 'marketplace.db'
+UPLOAD_FOLDER = 'uploads'
+
+SEED_ITEMS = [
+    {
+        "name": "Blue Backpack",
+        "description": "Used once, great condition. Perfect for books.",
+        "price": 25.00,
+        "owner_id": 100,
+        "image_path": "backpack.jpg",
+        "image_url": (
+            "https://images.footballfanatics.com/uconn-huskies/"
+            "university-of-connecticut-everywhere-backpack_ss10_p-101391014+u-"
+            "r7jiz1xdsnwbclnxmoxk+v-ydxr1u5bohsbzabodfk0.jpg?_hv=2"
+        ),
+        "tags": '["school", "bag", "blue"]'
+    },
+    {
+        "name": "Graphing Calculator",
+        "description": "TI-84 Plus, works perfectly. Includes cover.",
+        "price": 60.50,
+        "owner_id": 100,
+        "image_path": "calculator.jpg",
+        "image_url": (
+            "https://i5.walmartimages.com/seo/Texas-Instruments-TI-84-Plus-Graphing"
+            "-Calculator-10-Digit-LCD_193f9f4d-8302-4c30-aae5-d88fe408b215."
+            "c28afd0adf70ca5dea22ccb82505bd99.jpeg"
+        ),
+        "tags": '["electronics", "math", "school"]'
+    },
+    {
+        "name": "Desk Lamp",
+        "description": "LED lamp, white color. Adjustable neck.",
+        "price": 10.00,
+        "owner_id": 100,
+        "image_path": "lamp.jpg",
+        "image_url": (
+            "https://images.thdstatic.com/productImages/"
+            "cc42dee0-c0dc-49d5-b340-7ee4af649328/svn/"
+            "matte-white-globe-electric-desk-lamps-52024-64_1000.jpg"
+        ),
+        "tags": '["furniture", "light", "study"]'
+    },
+    {
+        "name": "UConn Hoodie",
+        "description": "Size M, lightly worn. Go Huskies!",
+        "price": 15.00,
+        "owner_id": 100,
+        "image_path": "hoodie.jpg",
+        "image_url": "https://bkstr.scene7.com/is/image/Bkstr/6-33-F1--G0--Navy?$HomePageRecs_ET$",
+        "tags": '["clothes", "hoodie", "uconn"]'
+    },
+    {
+        "name": "Anti-Fog Chemical Goggles",
+        "description": "Standard safety goggles. Required for CHEM 1127.",
+        "price": 15.00,
+        "owner_id": 100,
+        "image_path": "labcoat.jpg",
+        "image_url": "https://static.helixbeta.com/prod/11111/7629/11111_997629.jpg?imwidth=5000",
+        "tags": '["school", "science", "clothes"]'
+    },
+    {
+        "name": "Dorm Mini Fridge",
+        "description": (
+            "Black mini fridge with freezer compartment. Clean and works perfectly."
+            "Must pick up."
+        ),
+        "price": 120.00,
+        "owner_id": 100,
+        "image_path": "fridge.jpg",
+        "image_url": (
+            "https://encrypted-tbn3.gstatic.com/shopping?q=tbn:"
+            "ANd9GcTb9qFMOEQPpXNM20WTbypkqYVQq25GcEcAX34QeMj_sHFVyDxI"
+            "_5lcRpnrYdnrTJMwGpgS4c3sUuxPolA63GCJeo6UDEQI-o5fv8LnLFFyD3Hh_Y_9cVy4"
+        ),
+        "tags": '["furniture", "appliance", "dorm"]'
+    },
+    {
+        "name": "Box Fan",
+        "description": (
+            "20-inch white box fan. 3 speed settings. "
+            "A lifesaver for dorms without AC."
+        ),
+        "price": 25.00,
+        "owner_id": 100,
+        "image_path": "fan.jpg",
+        "image_url": (
+            "https://i5.walmartimages.com/asr/63f6da98-6f52-4bc8-b0f8-c6bd547dbef4."
+            "e077bfd091aa940f23e806cc3f0ef7d5.jpeg?odnHeight=2000&odnWidth=2000&odnBg=FFFFFF"
+        ),
+        "tags": '["furniture", "appliance", "cooling"]'
+    },
+    {
+        "name": "Discrete Mathematics and Its Applications",
+        "description": (
+            "Rosen 8th Edition. Hardcover. Good condition, "
+            "some highlighting in the first chapter."
+        ),
+        "price": 55.00,
+        "owner_id": 100,
+        "image_path": "discrete_math.jpg",
+        "image_url": "https://www.mheducation.com/cover-images/Webp_400-wide/1266045473.webp",
+        "tags": '["book", "math", "school"]'
+    },
+    {
+        "name": "Hydro Flask Water Bottle",
+        "description": "32oz Wide Mouth. Beige. Dent on the bottom but insulates perfectly.",
+        "price": 18.00,
+        "owner_id": 100,
+        "image_path": "hydroflask.jpg",
+        "image_url": (
+            "https://encrypted-tbn0.gstatic.com/"
+            "images?q=tbn:ANd9GcRVvCKNNxTC1E9vEMUHt1jFPEj5-c1tHEixTg&s"
+        ),
+        "tags": '["accessory", "bottle", "gym"]'
+    },
+    {
+        "name": "Snow Boots",
+        "description": "Timberland waterproof boots. Only worn for one winter season.",
+        "price": 65.00,
+        "owner_id": 100,
+        "image_path": "boots.jpg",
+        "image_url": (
+            "https://encrypted-tbn0.gstatic.com/images?q=tbn:"
+            "ANd9GcTb86S6JFGFtdlIxTWOCek0xwRRMesmiwjWgg&s"
+        ),
+        "tags": '["clothes", "shoes", "winter"]'
+    }
+]
 
 def get_db_connection():
     """Establishes and returns a connection to the SQLite database."""
@@ -12,8 +141,25 @@ def get_db_connection():
     conn.execute("PRAGMA foreign_keys = ON")
     return conn
 
+def ensure_seed_images():
+    """Downloads images for seed items if they don't exist locally."""
+    if not os.path.exists(UPLOAD_FOLDER):
+        os.makedirs(UPLOAD_FOLDER)
+        print(f"Created directory: {UPLOAD_FOLDER}")
+    for item in SEED_ITEMS:
+        filename = item['image_path']
+        url = item['image_url']
+        file_path = os.path.join(UPLOAD_FOLDER, filename)
+        if not os.path.exists(file_path):
+            print(f"Downloading seed image: {filename}...")
+            try:
+                urllib.request.urlretrieve(url, file_path)
+            except Exception as err:  # pylint: disable=broad-exception-caught
+                print(f"Failed to download {filename}: {err}")
+
 def initialize_database():
     """Initializes the database with required tables and seed data."""
+    ensure_seed_images()
     if not os.path.exists(DATABASE_FILE):
         print("Database not found. Initializing...")
         try:
@@ -27,7 +173,8 @@ def initialize_database():
                 username TEXT NOT NULL UNIQUE,
                 email TEXT NOT NULL UNIQUE,
                 password TEXT NOT NULL,
-                verified INTEGER DEFAULT 0
+                verified INTEGER DEFAULT 0,
+                profile_pic TEXT
             );
             ''')
 
@@ -40,6 +187,7 @@ def initialize_database():
                 price REAL NOT NULL,
                 owner_id INTEGER,
                 image_path TEXT,
+                tags TEXT,
                 status TEXT DEFAULT 'available',
                 created_at DATETIME DEFAULT CURRENT_TIMESTAMP,
                 updated_at DATETIME DEFAULT CURRENT_TIMESTAMP,
@@ -63,20 +211,21 @@ def initialize_database():
 
             # Seed sample data
             cursor.execute(
-                "INSERT INTO Users (uid, username, email, password, verified) VALUES (?, ?, ?, ?, ?)",
-                (100, 'admin', 'admin@example.com', 'admin_pass', 1)
+                "INSERT INTO Users (uid, username, email, password, verified, profile_pic) "
+                "VALUES (?, ?, ?, ?, ?, ?)",
+                (100, 'admin', 'admin@example.com', 'admin_pass', 1, None)
             )
 
-            sample_items = [
-                ('Blue Backpack', 'Used once, great condition. Perfect for books.', 25.00, 100, 'backpack.jpg'),
-                ('Graphing Calculator', 'TI-84 Plus, works perfectly. Includes cover.', 60.50, 100, 'calculator.jpg'),
-                ('Desk Lamp', 'LED lamp, white color. Adjustable neck.', 10.00, 100, 'lamp.jpg'),
-                ('UConn Hoodie', 'Size M, lightly worn. Go Huskies!', 15.00, 100, 'hoodie.jpg'),
+            db_rows = [
+                (i['name'], i['description'], i['price'], i['owner_id'], i['image_path'],
+                 i.get('tags'))
+                for i in SEED_ITEMS
             ]
-            
+
             cursor.executemany(
-                "INSERT INTO Items (name, description, price, owner_id, image_path) VALUES (?, ?, ?, ?, ?)",
-                sample_items
+                "INSERT INTO Items (name, description, price, owner_id, image_path, tags)"
+                "VALUES (?, ?, ?, ?, ?, ?)",
+                db_rows
             )
 
             conn.commit()
@@ -85,8 +234,9 @@ def initialize_database():
             print(f"SQLite error during initialization: {e}")
             if os.path.exists(DATABASE_FILE):
                 try:
-                    conn.close()
-                except:
+                    if conn:
+                        conn.close()
+                except Exception: # pylint: disable=broad-exception-caught
                     pass
                 os.remove(DATABASE_FILE)
         except OSError as e:
@@ -104,44 +254,59 @@ def migrate_database():
     try:
         conn = get_db_connection()
         cursor = conn.cursor()
-        
+
+        # Check and add new columns to Users table
+        cursor.execute("PRAGMA table_info(Users)")
+        user_columns = [column[1] for column in cursor.fetchall()]
+        if 'profile_pic' not in user_columns:
+            cursor.execute('ALTER TABLE Users ADD COLUMN profile_pic TEXT')
+            print("Added profile_pic column to Users table.")
+
         # Check and add new columns to Items table
         cursor.execute("PRAGMA table_info(Items)")
         columns = [column[1] for column in cursor.fetchall()]
-        
+
         if 'image_path' not in columns:
             cursor.execute('ALTER TABLE Items ADD COLUMN image_path TEXT')
             print("Added image_path column to Items table.")
-        
+
+        if 'tags' not in columns:
+            cursor.execute('ALTER TABLE Items ADD COLUMN tags TEXT')
+
         if 'status' not in columns:
             cursor.execute('ALTER TABLE Items ADD COLUMN status TEXT DEFAULT "available"')
             print("Added status column to Items table.")
-        
+
         if 'created_at' not in columns:
-            cursor.execute('ALTER TABLE Items ADD COLUMN created_at DATETIME DEFAULT CURRENT_TIMESTAMP')
+            cursor.execute(
+                'ALTER TABLE Items ADD COLUMN created_at DATETIME DEFAULT CURRENT_TIMESTAMP')
             print("Added created_at column to Items table.")
-        
+
         if 'updated_at' not in columns:
-            cursor.execute('ALTER TABLE Items ADD COLUMN updated_at DATETIME DEFAULT CURRENT_TIMESTAMP')
+            cursor.execute(
+                'ALTER TABLE Items ADD COLUMN updated_at DATETIME DEFAULT CURRENT_TIMESTAMP')
             print("Added updated_at column to Items table.")
-        
+
         if 'buyer_id' not in columns:
             cursor.execute('ALTER TABLE Items ADD COLUMN buyer_id INTEGER')
             print("Added buyer_id column to Items table.")
-        
+
         conn.commit()
         conn.close()
     except sqlite3.Error as e:
         print(f"Migration error: {e}")
 
-def insert_item(name: str, description: str, price: float, owner_id: int = None, image_path: str = None):
+# pylint: disable=too-many-arguments, too-many-positional-arguments
+def insert_item(name: str, description: str, price: float,
+                owner_id: int = None, image_path: str = None, tags: str = None):
     """Inserts a new item into the Items table."""
     try:
         conn = get_db_connection()
         cursor = conn.cursor()
         cursor.execute(
-            "INSERT INTO Items (name, description, price, owner_id, image_path) VALUES (?, ?, ?, ?, ?)",
-            (name, description, price, owner_id, image_path)
+            "INSERT INTO Items (name, description, price, owner_id, image_path, tags)"
+            "VALUES (?, ?, ?, ?, ?, ?)",
+            (name, description, price, owner_id, image_path, tags)
         )
         conn.commit()
         print(f"Item '{name}' added successfully.")
@@ -170,10 +335,11 @@ def add_user(username: str, email: str, password: str):
     """Insert a new user into the Users table."""
     conn = get_db_connection()
     cursor = conn.cursor()
-    
+
     cursor.execute(
-        "INSERT INTO Users (username, email, password, verified) VALUES (?, ?, ?, ?)",
-        (username, email, password, 0)
+        "INSERT INTO Users (username, email, password, verified, profile_pic) "
+        "VALUES (?, ?, ?, ?, ?)",
+        (username, email, password, 0, None)
     )
     conn.commit()
     conn.close()
@@ -188,10 +354,21 @@ def validate_user(username_or_email: str, password: str) -> bool:
     )
     user = cursor.fetchone()
     conn.close()
-    
+
     if user:
-        return dict(user)  # return the row as a dict with id, username, etc.
+        return dict(user)
     return None
+
+def update_user_profile_pic(user_id, filename):
+    """Updates the profile picture filename for a specific user."""
+    conn = get_db_connection()
+    cursor = conn.cursor()
+    cursor.execute(
+        "UPDATE Users SET profile_pic = ? WHERE uid = ?",
+        (filename, user_id)
+    )
+    conn.commit()
+    conn.close()
 
 # --- CART FUNCTIONS ---
 
@@ -199,19 +376,18 @@ def add_to_cart(user_id, item_id):
     """Adds an item to the user's cart or updates quantity."""
     conn = get_db_connection()
     cursor = conn.cursor()
-    
+
     # Check if item already in cart
     cursor.execute("SELECT * FROM Cart WHERE user_id = ? AND item_id = ?", (user_id, item_id))
     existing = cursor.fetchone()
-    
+
     if existing:
         cursor.execute("UPDATE Cart SET quantity = quantity + 1 WHERE id = ?", (existing['id'],))
     else:
         cursor.execute("INSERT INTO Cart (user_id, item_id) VALUES (?, ?)", (user_id, item_id))
-    
+
     conn.commit()
     conn.close()
-
 
 def get_user_cart(user_id):
     """Retrieves cart items joined with item details."""
@@ -228,7 +404,6 @@ def get_user_cart(user_id):
     conn.close()
     return [dict(item) for item in items]
 
-
 def remove_from_cart_db(user_id, item_id):
     """Removes a specific item from the cart."""
     conn = get_db_connection()
@@ -236,7 +411,6 @@ def remove_from_cart_db(user_id, item_id):
     cursor.execute("DELETE FROM Cart WHERE user_id = ? AND item_id = ?", (user_id, item_id))
     conn.commit()
     conn.close()
-
 
 def clear_user_cart(user_id):
     """Deletes all items in a user's cart."""

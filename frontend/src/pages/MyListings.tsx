@@ -29,7 +29,7 @@ const MyListings: React.FC = () => {
   useEffect(() => {
     const fetchMyListings = async () => {
       if (!user) return;
-
+      // Reset states
       try {
         const res = await fetch(`${API_BASE_URL}/MyListings`, {
           method: "POST",
@@ -147,7 +147,7 @@ const MyListings: React.FC = () => {
               }
             : null
         }
-        sellerUsername=""     // intentionally blank
+        sellerUsername=""     // intentionally blank as it is the user's own listing
         onRemove={() => {}}   // not implemented yet
       />
 

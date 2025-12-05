@@ -2,13 +2,13 @@ name: Backend CI/CD Pipeline
 
 on:
   push:
-    branches: [ "main", "develop", "feature-m6" ]
+    branches: [ "main", "develop"]
   pull_request:
-    branches: [ "main", "develop", "feature-m6" ]
+    branches: [ "main", "develop"]
 
 jobs:
   build-and-test:
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
     steps:
     - name: Checkout code
       uses: actions/checkout@v3

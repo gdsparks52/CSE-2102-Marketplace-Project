@@ -1,7 +1,7 @@
 /* Main page wrapper for posting an item */
 .post-item-page {
-  padding-top: 60px;          /* space for header */
-  padding-bottom: 60px;       /* space for footer */
+  padding-top: 60px; /* space for header */
+  padding-bottom: 60px; /* space for footer */
   min-height: 100vh;
   box-sizing: border-box;
 }
@@ -15,7 +15,7 @@
   justify-content: center;
 }
 
-/* --- LEFT SIDE: Image Upload Area --- */
+/* LEFT SIDE: Image Upload Area */
 .image-upload {
   flex: 1 1 250px;
   display: flex;
@@ -48,7 +48,7 @@
   object-fit: cover;
 }
 
-/* --- RIGHT SIDE: Form Fields --- */
+/* RIGHT SIDE: Form Fields */
 .post-form {
   flex: 2 1 350px;
   display: flex;
@@ -146,7 +146,7 @@
   border-radius: 12px;
   border: none;
   padding: 12px 14px;
-  padding-right: 120px;      /* room for “Max 5” text */
+  padding-right: 120px; /* room for “Max 5” text */
   font-size: 1rem;
   color: black;
   box-sizing: border-box;

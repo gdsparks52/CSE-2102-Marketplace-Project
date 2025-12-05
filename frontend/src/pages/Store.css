@@ -6,9 +6,8 @@
 /* Main scrollable body area under header/footer */
 .store-body {
     flex: 1;
-    padding-top: 60px;
+    padding-top: 10px;
     padding-bottom: 10px;
-    margin-top: 70px;
     background-color: #f8f9fa;
     box-sizing: border-box;
     overflow-y: auto;

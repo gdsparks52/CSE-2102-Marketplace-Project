@@ -2,18 +2,18 @@ name: Frontend CI/CD Pipeline
 
 on:
   push:
-    branches: [main, develop, feature-m7]
+    branches: [main, develop]
     paths:
       - 'frontend/**'
   pull_request:
-    branches: [main, develop, feature-m7]
+    branches: [main, develop]
     paths:
       - 'frontend/**'
 
 jobs:
   frontend:
     name: Frontend Build & Test
-    runs-on: ubuntu-latest
+    runs-on: self-hosted
 
     steps:
       - name: Checkout repo

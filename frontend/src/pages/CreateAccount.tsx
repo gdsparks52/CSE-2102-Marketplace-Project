@@ -45,7 +45,7 @@ const CreateAccount: React.FC = () => {
         <div className="create-box">
           <h2>Create Account</h2>
 
-          <form onSubmit={handleSubmit}>
+          <form onSubmit={handleSubmit}> {/*Account creation form*/}
             <input
               value={username}
               onChange={(e) => setUsername(e.target.value)}

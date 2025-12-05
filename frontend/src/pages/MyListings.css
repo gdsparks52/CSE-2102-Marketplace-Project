@@ -1,4 +1,4 @@
-/* --- Global Styles for the Listings Page (page layout + background) --- */
+/* Global Styles for the Listings Page (page layout + background) */
 .sales-page {
     display: flex;
     flex-direction: column;
@@ -37,7 +37,7 @@
     margin-top: 20px;
 }
 
-/* --- Horizontal Scroll Container (left-to-right card list) --- */
+/* Horizontal Scroll Container (left-to-right card list) */
 .sales-list {
     display: flex;
     flex-direction: row;
@@ -51,7 +51,7 @@
     white-space: nowrap;
 }
 
-/* --- Individual Listing Card (each sale item) --- */
+/* Individual Listing Card (each sale item) */
 .sale-item-card {
     background-color: #ffffff;
     border-radius: 12px;
@@ -119,7 +119,7 @@
     max-width: 100%;
 }
 
-/* --- Status Indicators (Available/Sold) --- */
+/* Status Indicators (Available/Sold) */
 .sale-item-status {
     padding: 5px 10px;
     border-radius: 5px;
@@ -140,7 +140,7 @@
     color: #721c24;
 }
 
-/* --- Horizontal Scrollbar Styling --- */
+/* Horizontal Scrollbar Styling */
 .sales-list::-webkit-scrollbar {
     height: 10px; /* scrollbar thickness */
 }

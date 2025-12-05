@@ -4,8 +4,10 @@ import "./RequestItem.css";
 import Header from "../components/Header";
 import Footer from "../components/Footer";
 import { useAuth } from "../context/AuthContext";
+import { useNotification } from "../context/NotificationContext";
 
 const RequestItem: React.FC = () => {
+  const { addNotification } = useNotification();
   const { user } = useAuth();
   const navigate = useNavigate();
 
@@ -51,9 +53,19 @@ const RequestItem: React.FC = () => {
       });
 
       if (res.ok) {
+        addNotification(
+          "Item Request Posted",
+          "Your item request has been posted successfully.",
+          "success"
+        );
         alert("Request posted! It will appear in your Listings.");
         navigate("/mylistings");
       } else {
+        addNotification(
+          "Item Request Failed",
+          "Your item request has failed to post.",
+          "error"
+        );
         alert("Failed to post request.");
       }
     } catch (err) {

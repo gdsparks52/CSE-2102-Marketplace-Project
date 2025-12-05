@@ -127,3 +127,16 @@
     max-width: 350px;
   }
 }
+
+/* Profile.css */
+.text-green-500 {
+    color: #22c55e !important;
+}
+
+.text-red-500 {
+    color: #ef4444 !important;
+}
+
+.text-gray-400 {
+    color: #9ca3af;
+}
