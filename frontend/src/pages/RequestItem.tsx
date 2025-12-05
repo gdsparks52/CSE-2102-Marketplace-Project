@@ -18,6 +18,10 @@ const RequestItem: React.FC = () => {
   const [tagInput, setTagInput] = useState("");
   const [tags, setTags] = useState<string[]>([]);
 
+  /* IMAGE STATE (Added) */
+  const [image, setImage] = useState<File | null>(null);
+  const [imagePreview, setImagePreview] = useState<string | null>(null);
+
   /* Tag entry logic */
   const handleTagKeyDown = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter" && tagInput.trim()) {
@@ -31,9 +35,19 @@ const RequestItem: React.FC = () => {
     }
   };
 
-  /* Remove tag */
   const removeTag = (tag: string) => {
     setTags(tags.filter((t) => t !== tag));
+  };
+
+  /* IMAGE HANDLER (Added) */
+  const handleImageChange = (e: React.ChangeEvent<HTMLInputElement>) => {
+    const file = e.target.files?.[0];
+    if (file) {
+      setImage(file);
+      const reader = new FileReader();
+      reader.onloadend = () => setImagePreview(reader.result as string);
+      reader.readAsDataURL(file);
+    }
   };
 
   /* Submit request */
@@ -44,7 +58,14 @@ const RequestItem: React.FC = () => {
     formData.append("name", `[REQUEST] ${name}`);
     formData.append("price", price);
     formData.append("description", description);
+    // Send tags as JSON string to match backend expectation
+    formData.append("tags", JSON.stringify(tags));
     formData.append("owner_id", user.uid.toString());
+    
+    // Append Image if selected (Added)
+    if (image) {
+        formData.append("image", image);
+    }
 
     try {
       const res = await fetch("http://localhost:5000/items", {
@@ -79,11 +100,20 @@ const RequestItem: React.FC = () => {
 
       <main className="request-content">
 
-        {/* Left: upload placeholder */}
+        {/* Left: upload placeholder (Updated to show preview) */}
         <div className="image-upload">
           <label className="image-placeholder">
-            +
-            <input type="file" accept="image/*" style={{ display: "none" }} />
+            {imagePreview ? (
+                <img src={imagePreview} alt="Preview" className="image-preview" style={{width: '100%', height: '100%', objectFit: 'cover', borderRadius: '8px'}} />
+            ) : (
+                "+"
+            )}
+            <input 
+                type="file" 
+                accept="image/*" 
+                onChange={handleImageChange} // Connected handler
+                style={{ display: "none" }} 
+            />
           </label>
         </div>
 

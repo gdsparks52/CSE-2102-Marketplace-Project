@@ -127,7 +127,7 @@
 .hover-remove-btn { /*Delete button*/
     width: 175px;
     height: 40px;
-    background-color: #e74c3c;
+    background-color: white;
     color: white;
     font-weight: 700;
     border-radius: 6px;
@@ -141,7 +141,7 @@
 .hover-edit-btn { /*Edit button*/
     width: 150px;
     height: 40px;
-    background-color: #3498db;
+    background-color: white;
     color: white;
     font-weight: 700;
     border-radius: 6px;

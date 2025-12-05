@@ -38,7 +38,11 @@ const Home: React.FC = () => {
 
   /* Fetch recommended items from backend */
   useEffect(() => {
-    fetch("http://localhost:5000/items")
+    const baseUrl = "http://localhost:5000/items";
+    const url = user
+      ? `${baseUrl}?exclude_owner_id=${user.uid}`
+      : baseUrl;
+    fetch(url)
       .then((res) => res.json())
       .then((data) => {
         setRecommendedItems(data.slice(0, 2)); // show first 2 items
@@ -46,7 +50,7 @@ const Home: React.FC = () => {
       .catch((err) =>
         console.error("Error fetching recommended items:", err)
       );
-  }, []);
+  }, [user]);
 
   /* Fetch user’s last 3 purchases */
   useEffect(() => {
