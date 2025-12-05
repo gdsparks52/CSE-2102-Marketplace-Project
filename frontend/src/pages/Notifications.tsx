@@ -7,10 +7,10 @@ import { useNotification } from "../context/NotificationContext"; // Import Cont
 const Notifications: React.FC = () => {
   const { notifications, markAllAsRead, clearNotifications } = useNotification();
 
-  // Optional: Mark as read automatically when visiting the page
+  // Mark as read automatically when visiting the page
   useEffect(() => {
     markAllAsRead();
-  }, []); // eslint-disable-line react-hooks/exhaustive-deps
+  }, []); 
 
   return (
     <div className="notifications-page">
@@ -30,7 +30,7 @@ const Notifications: React.FC = () => {
                 </button>
             )}
         </div>
-
+  {/* When no notifications exist */}
         {notifications.length === 0 ? (
             <p style={{textAlign: 'center', marginTop: '50px', color: '#666'}}>
                 No new notifications.

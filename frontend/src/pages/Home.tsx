@@ -109,9 +109,7 @@ const Home: React.FC = () => {
       <Header title="Home" />
 
       <main className="home-body">
-        {/* =======================
-            TOP: Recommended Listings
-            ======================= */}
+        {/*TOP: Recommended Listings*/}
         <div className="home-recommended-section">
           <p className="recommended-label">Recommended Listings For You:</p>
 
@@ -161,9 +159,7 @@ const Home: React.FC = () => {
           </div>
         </div>
 
-        {/* =======================
-            BOTTOM SECTION (Purchases + Notifs)
-            ======================= */}
+        {/*BOTTOM SECTION (Purchases + Notifs)*/}
         <div className="home-other-section">
           {/* ---- Left column: Latest purchases ---- */}
           <div className="home-latest-purchases">
@@ -199,7 +195,7 @@ const Home: React.FC = () => {
             </div>
           </div>
 
-          {/* ---- Right column: Notifications ---- */}
+          {/*Right column: Notifications*/}
           <div className="home-notifications">
             <p className="notifications-label">Notifications:</p>
 

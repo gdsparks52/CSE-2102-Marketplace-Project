@@ -21,7 +21,7 @@ const Store: React.FC = () => {
   const { user } = useAuth();
   const { addToCart, buyItems } = useCart();
   
-  // --- FILTER STATES ---
+  // FILTER STATES
   const [search, setSearch] = useState("");
   const [minPrice, setMinPrice] = useState("");
   const [maxPrice, setMaxPrice] = useState("");
@@ -98,7 +98,7 @@ const Store: React.FC = () => {
     <div style={{ minHeight: "100vh", display: "flex", flexDirection: "column" }}>
       <Header title="Store" />
       
-      {/* --- FILTER BAR --- */}
+      {/* FILTER BAR */}
       <div className="filter-bar" style={{ marginTop: "60px", padding: "40px 40px 30px 40px", background: "#f8f9fa", display: "flex", gap: "10px", flexWrap: "wrap", justifyContent: "center" }}>
         
         <input

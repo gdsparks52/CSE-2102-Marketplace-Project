@@ -1,14 +1,16 @@
 import React, { createContext, useContext, useState, useEffect, type ReactNode } from 'react';
 
+//define Notification Type
 export interface AppNotification {
   id: number;
-  sender: string; // e.g., "System", "StoreBot", "Order Update"
+  sender: string; //"System", "StoreBot", "Order Update"
   message: string;
   date: string;
   unread: boolean;
   type?: 'success' | 'error' | 'info';
 }
 
+//define Context Type
 interface NotificationContextType {
   notifications: AppNotification[];
   addNotification: (sender: string, message: string, type?: 'success' | 'error' | 'info') => void;
@@ -28,7 +30,7 @@ export const useNotification = () => {
 export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ children }) => {
   const [notifications, setNotifications] = useState<AppNotification[]>([]);
 
-  // 1. Load from LocalStorage on mount
+  //Load from LocalStorage on mount
   useEffect(() => {
     const stored = localStorage.getItem('app_notifications');
     if (stored) {
@@ -36,12 +38,12 @@ export const NotificationProvider: React.FC<{ children: ReactNode }> = ({ childr
     }
   }, []);
 
-  // 2. Save to LocalStorage whenever notifications change
+  //Save to LocalStorage whenever notifications change
   useEffect(() => {
     localStorage.setItem('app_notifications', JSON.stringify(notifications));
   }, [notifications]);
 
-  // 3. Function to add a new notification
+  //Function to add a new notification
   const addNotification = (sender: string, message: string, type: 'success' | 'error' | 'info' = 'info') => {
     const newNote: AppNotification = {
       id: Date.now(), // Unique ID based on timestamp

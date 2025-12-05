@@ -1,6 +1,4 @@
-/* ============================
-   HOME PAGE LAYOUT CONTAINER
-   ============================ */
+/*HOME PAGE LAYOUT CONTAINER*/
    .home-page {
     display: flex;
     flex-direction: column;
@@ -22,9 +20,7 @@
     overflow: hidden;
   }
   
-  /* ============================
-     TOP: RECOMMENDED SECTION
-     ============================ */
+  /* TOP: RECOMMENDED SECTION */
   .home-recommended-section {
     flex: 0 0 45%; /* Fixed 45% vertical space */
     padding: 20px;
@@ -300,9 +296,7 @@
     -webkit-box-orient: vertical;
   }
   
-  /* ============================
-     RIGHT COLUMN: NOTIFICATIONS
-     ============================ */
+  /*RIGHT COLUMN: NOTIFICATIONS*/
   .home-notifications {
     flex: 0.45;
     background-color: white;

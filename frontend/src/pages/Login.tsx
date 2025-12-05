@@ -4,13 +4,13 @@ import { useAuth } from "../context/AuthContext";
 import "./Login.css";
 
 const Login: React.FC = () => {
-  const [usernameOrEmail, setUsernameOrEmail] = useState("");   /*Login input*/
-  const [password, setPassword] = useState("");                 /*Password input*/
+  const [usernameOrEmail, setUsernameOrEmail] = useState(""); /*Login input*/
+  const [password, setPassword] = useState(""); /*Password input*/
   const navigate = useNavigate();
-  const { login } = useAuth();                                  /*Auth handler*/
+  const { login } = useAuth(); /*Auth handler*/
 
   const handleSubmit = async (e: React.FormEvent) => {
-    e.preventDefault();                                         /*Stop page reload*/
+    e.preventDefault(); /*Stop page reload*/
     console.log("Attempting login...");
 
     try {
