@@ -358,17 +358,13 @@ def verify_user_email(user_id):
 
     email = user['email']
 
-    REQUIRED_DOMAIN = "@uconn.edu"
+    require_domain = "@uconn.edu"
 
-    if email.endswith(REQUIRED_DOMAIN):
-        cursor.execute('UPDATE Users SET verified = 1 WHERE uid = ?', (user_id,))
-        conn.commit()
-        conn.close()
-        return jsonify({"message": "Approved", "verified": True}), 200
-    else:
-        conn.close()
-        return jsonify({"message": f"Not Approved. Email must end in {REQUIRED_DOMAIN}", 
-                        "verified": False}), 400
+    if email.endswith(require_domain):
+      cursor.execute('UPDATE Users SET verified = 1 WHERE uid = ?', (user_id,))
+      conn.commit()
+      conn.close()
+      return jsonify({"message": "Approved", "verified": True}), 200
 
 @app.route('/items', methods=['POST'])
 def create_item():

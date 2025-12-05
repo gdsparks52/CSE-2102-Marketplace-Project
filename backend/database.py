@@ -272,7 +272,7 @@ def migrate_database():
 
         if 'tags' not in columns:
             cursor.execute('ALTER TABLE Items ADD COLUMN tags TEXT')
-        
+
         if 'status' not in columns:
             cursor.execute('ALTER TABLE Items ADD COLUMN status TEXT DEFAULT "available"')
             print("Added status column to Items table.")
@@ -296,6 +296,7 @@ def migrate_database():
     except sqlite3.Error as e:
         print(f"Migration error: {e}")
 
+# pylint: disable=too-many-arguments, too-many-positional-arguments
 def insert_item(name: str, description: str, price: float,
                 owner_id: int = None, image_path: str = None, tags: str = None):
     """Inserts a new item into the Items table."""
